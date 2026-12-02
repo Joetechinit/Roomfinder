@@ -89,7 +89,8 @@ export default async function DestinationPage({
           </h1>
           <p className="mt-2 max-w-2xl text-lg text-white/85">{destination.tagline}</p>
           <p className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1.5 text-sm font-semibold text-white backdrop-blur">
-            {destination.propertiesCount.toLocaleString()} properties
+            {destination.propertiesCount.toLocaleString()} propert
+            {destination.propertiesCount === 1 ? "y" : "ies"}
             <span className="font-normal text-white/70">· demo data</span>
           </p>
         </div>

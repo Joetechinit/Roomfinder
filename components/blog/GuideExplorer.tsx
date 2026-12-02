@@ -95,7 +95,7 @@ export function GuideExplorer({ articles }: { articles: Article[] }) {
         <article className="group mt-4 grid overflow-hidden rounded-3xl border border-mist-200 bg-white shadow-sm transition-shadow hover:shadow-xl lg:grid-cols-2">
           <Link
             href={`/travel-guide/${featured.slug}`}
-            className="relative block min-h-64 overflow-hidden lg:min-h-full"
+            className="relative block min-h-64 overflow-hidden bg-mist-100 lg:min-h-full"
           >
             <Image
               src={featured.image}

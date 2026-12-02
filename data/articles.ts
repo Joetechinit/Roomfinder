@@ -215,7 +215,7 @@ export const articles: Article[] = [
     title: "Best Weekend Getaways in Nigeria for a Quick Reset",
     category: "Weekend Escapes",
     date: "14 November 2026",
-    image: img("photo-1506905925346-21bda4d32df4"),
+    image: img("photo-1507525428034-b723cf961d3e"),
     excerpt:
       "Beaches, hills, resorts and quiet towns — six short trips from Lagos and Abuja that feel like a real holiday.",
     readTime: "9 min read",
@@ -278,7 +278,7 @@ export const articles: Article[] = [
     title: "Things to Know Before Booking a Hotel in Nigeria",
     category: "Travel Tips",
     date: "9 November 2026",
-    image: img("photo-1503220317375-aaad61436b1b"),
+    image: img("photo-1590490360182-c33d57733427"),
     excerpt:
       "Check-in times, deposits, power, location and cancellation terms — the small print that saves you surprises at the front desk.",
     readTime: "5 min read",

@@ -34,9 +34,16 @@ export function StatCard({
   return (
     <div className="rounded-2xl border border-mist-200 bg-white p-5 shadow-sm transition-shadow hover:shadow-md">
       <div className="flex items-start justify-between gap-3">
-        <div>
+        <div className="min-w-0">
           <p className="text-xs font-bold uppercase tracking-wide text-slate-500">{label}</p>
-          <p className="mt-2 text-2xl font-extrabold leading-none text-navy-900 sm:text-3xl">
+          {/* Long values (e.g. ₦48,200,000) step down a size so the text
+              never runs into the icon on narrow cards. */}
+          <p
+            className={cn(
+              "mt-2 font-extrabold leading-none text-navy-900",
+              value.length > 9 ? "text-xl sm:text-2xl" : "text-2xl sm:text-3xl"
+            )}
+          >
             {value}
           </p>
           {sub && <p className="mt-2 text-xs font-medium text-slate-500">{sub}</p>}

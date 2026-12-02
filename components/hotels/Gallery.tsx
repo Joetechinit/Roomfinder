@@ -28,7 +28,7 @@ export function Gallery({ images, hotelName }: { images: string[]; hotelName: st
   return (
     <div>
       {/* Main image */}
-      <div className="relative h-72 overflow-hidden rounded-2xl sm:h-96">
+      <div className="relative h-72 overflow-hidden rounded-2xl bg-mist-100 sm:h-96">
         <Image
           src={images[active]}
           alt={`${hotelName} — photo ${active + 1} of ${images.length}`}

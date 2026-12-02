@@ -38,11 +38,21 @@ export function BookingCard({
 
   const handleCheckInChange = (value: string) => {
     setCheckIn(value);
+    let nextOut = checkOut;
     if (value && checkOut <= value) {
       const next = new Date(`${value}T00:00:00`);
       next.setDate(next.getDate() + 2);
-      setCheckOut(next.toISOString().split("T")[0]);
+      nextOut = next.toISOString().split("T")[0];
+      setCheckOut(nextOut);
     }
+    // A date error shown by an earlier Reserve attempt must clear as soon
+    // as the guest picks a valid pair — it must not linger under the price.
+    if (value && nextOut && nextOut > value && value >= todayISO()) setError("");
+  };
+
+  const handleCheckOutChange = (value: string) => {
+    setCheckOut(value);
+    if (checkIn && value && value > checkIn && checkIn >= todayISO()) setError("");
   };
 
   const handleReserve = () => {
@@ -160,7 +170,7 @@ export function BookingCard({
             id="booking-checkout"
             type="date"
             value={checkOut}
-            onChange={(e) => setCheckOut(e.target.value)}
+            onChange={(e) => handleCheckOutChange(e.target.value)}
             className="w-full bg-transparent text-sm font-medium text-navy-900 outline-none"
           />
         </div>

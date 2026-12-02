@@ -173,11 +173,10 @@ export const destinations: Destination[] = [
  */
 export function getDestinationHotels(slug: string, count = 4): Hotel[] {
   const area = slug.replace(/-/g, " ");
+  // Only stays actually in this area — never pad with hotels from other
+  // areas, or the "Featured stays in X" list contradicts the area's count.
   const inArea = hotels.filter((h) => h.area.toLowerCase().includes(area));
-  const rest = hotels
-    .filter((h) => !inArea.includes(h))
-    .sort((a, b) => b.rating - a.rating);
-  return [...inArea, ...rest].slice(0, count);
+  return inArea.slice(0, count);
 }
 
 export function getDestinationBySlug(slug: string): Destination | undefined {
