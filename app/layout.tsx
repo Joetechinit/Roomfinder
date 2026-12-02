@@ -17,12 +17,12 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "RoomFinder — Find Your Perfect Stay",
   description:
-    "Discover amazing hotels, apartments and places to stay across Nigeria. Easy discovery, honest prices in naira, and support when you need it.",
+    "Discover amazing hotels and apartments in Lagos. Easy discovery, honest prices in naira, and support when you need it.",
   metadataBase: new URL("https://roomfinder.ng"),
   openGraph: {
     title: "RoomFinder — Find Your Perfect Stay",
     description:
-      "Discover amazing hotels, apartments and places to stay across Nigeria.",
+      "Discover amazing hotels and apartments in Lagos.",
     url: "https://roomfinder.ng",
     siteName: "RoomFinder",
     type: "website",

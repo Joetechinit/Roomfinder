@@ -240,10 +240,10 @@ export function seedPartnerReservations(today: string): DemoReservation[] {
 
 /** Demo properties awaiting approval in the admin queue. */
 export const demoPendingProperties: DemoPendingProperty[] = [
-  { id: 1, name: "Uyo Grand Suites", owner: "Grace Etim", city: "Uyo", area: "Ewet Housing", type: "Luxury", rooms: 42, submitted: "2026-11-30", status: "Pending" },
-  { id: 2, name: "Abeokuta Heritage Lodge", owner: "Tolu Adeyemi", city: "Abeokuta", area: "Iberekodo", type: "Boutique", rooms: 18, submitted: "2026-11-28", status: "Pending" },
-  { id: 3, name: "Jos Plateau View Hotel", owner: "Ibrahim Musa", city: "Jos", area: "Rayfield", type: "Resort", rooms: 56, submitted: "2026-11-25", status: "Pending" },
-  { id: 4, name: "Onitsha Riverside Inn", owner: "Ngozi Obi", city: "Onitsha", area: "GRA", type: "Budget", rooms: 30, submitted: "2026-11-22", status: "Approved" },
+  { id: 1, name: "Lekki Palms Hotel", owner: "Grace Etim", city: "Lagos", area: "Lekki", type: "Luxury", rooms: 42, submitted: "2026-11-30", status: "Pending" },
+  { id: 2, name: "Surulere Heritage Lodge", owner: "Tolu Adeyemi", city: "Lagos", area: "Surulere", type: "Boutique", rooms: 18, submitted: "2026-11-28", status: "Pending" },
+  { id: 3, name: "Yaba Tech Hub Suites", owner: "Ibrahim Musa", city: "Lagos", area: "Yaba", type: "Budget", rooms: 56, submitted: "2026-11-25", status: "Pending" },
+  { id: 4, name: "Ikorodu Marina Inn", owner: "Ngozi Obi", city: "Lagos", area: "Ikorodu", type: "Budget", rooms: 30, submitted: "2026-11-22", status: "Approved" },
 ];
 
 /** Demo promotion codes — mirrors every code on the Deals page. */
@@ -253,15 +253,15 @@ export const demoPromos: DemoPromo[] = [
   { id: 3, code: "DECEMBER15", discountPct: 15, description: "15% off December getaways", expiry: "2026-12-31", uses: 91, active: true },
   { id: 4, code: "ABUJA25", discountPct: 25, description: "25% off Abuja hotels, midweek only", expiry: "2026-10-31", uses: 37, active: false },
   { id: 5, code: "LAGOS30", discountPct: 30, description: "30% off Lagos Continental Suites", expiry: "2026-12-31", uses: 73, active: true },
-  { id: 6, code: "ENUGU15", discountPct: 15, description: "15% off Enugu Hills Resort", expiry: "2027-02-28", uses: 42, active: true },
-  { id: 7, code: "CALABAR20", discountPct: 20, description: "20% off Calabar Marina Resort", expiry: "2027-01-31", uses: 58, active: true },
+  { id: 6, code: "AJAH15", discountPct: 15, description: "15% off Ajah Lagoon Resort", expiry: "2027-02-28", uses: 42, active: true },
+  { id: 7, code: "IKORODU20", discountPct: 20, description: "20% off Ikorodu Riverside Hotel", expiry: "2027-01-31", uses: 58, active: true },
 ];
 
 /** Demo notifications for the customer dashboard. */
 export const demoNotifications: DemoNotification[] = [
   { id: 1, title: "Your Lagos stay is coming up", body: "Check-in at Lagos Continental Suites is in 12 days. Your Deluxe Room is ready — free cancellation until 48 hours before check-in.", date: "2026-12-01", read: false, kind: "booking" },
-  { id: 2, title: "Price drop in Abuja", body: "Abuja Hillside Hotel is 15% cheaper for your saved dates. Your Executive Suite now starts from ₦178,500 per night.", date: "2026-11-29", read: false, kind: "offer" },
-  { id: 3, title: "Booking confirmed — Enugu Hills Resort", body: "Your 3-night stay at Enugu Hills Resort is confirmed. Reference RF-DEMO03. We hope you enjoyed the hills!", date: "2026-11-10", read: true, kind: "booking" },
+  { id: 2, title: "Price drop in Lekki", body: "Lekki Crest Hotel is 20% cheaper for your saved dates. Your Deluxe Room now starts from ₦78,400 per night.", date: "2026-11-29", read: false, kind: "offer" },
+  { id: 3, title: "Booking confirmed — Ajah Lagoon Resort", body: "Your 3-night stay at Ajah Lagoon Resort is confirmed. Reference RF-DEMO03. Enjoy the lagoon breeze!", date: "2026-11-10", read: true, kind: "booking" },
   { id: 4, title: "Welcome to RoomFinder", body: "Your account is set up. Save hotels you love, track bookings and earn loyalty points on every stay.", date: "2026-11-05", read: true, kind: "info" },
 ];
 

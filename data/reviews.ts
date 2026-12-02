@@ -97,143 +97,143 @@ export const reviews: Review[] = [
     comment:
       "I was in Lagos for a conference and this was ideal — short drive to the venue, strong Wi-Fi and a comfortable bed after long days.",
   },
-  // Abuja Hillside Hotel
+  // Ikoyi Palms Hotel
   {
     id: 9,
-    hotelSlug: "abuja-hillside-hotel",
+    hotelSlug: "ikoyi-palms-hotel",
     guestName: "Ibrahim S.",
     country: "Nigeria",
     rating: 10,
     date: "2026-11-12",
-    title: "The best stay in Abuja",
+    title: "The calmest stay in Lagos",
     comment:
       "The gardens are beautiful, the spa is excellent and dinner at the restaurant was outstanding. It felt like a proper retreat from the city.",
   },
   {
     id: 10,
-    hotelSlug: "abuja-hillside-hotel",
+    hotelSlug: "ikoyi-palms-hotel",
     guestName: "Laura P.",
     country: "United States",
     rating: 9,
     date: "2026-09-28",
     title: "Serene and elegant",
     comment:
-      "Quiet rooms, lovely staff and a pool area that is perfect for relaxing. Maitama is a great neighbourhood and everywhere felt safe.",
+      "Quiet rooms, lovely staff and a pool area that is perfect for relaxing. Ikoyi is a great neighbourhood and everywhere felt safe.",
   },
-  // Port Harcourt Marina Hotel
+  // Ajah Lagoon Resort
   {
     id: 11,
-    hotelSlug: "port-harcourt-marina-hotel",
+    hotelSlug: "ajah-lagoon-resort",
     guestName: "Tamuno D.",
     country: "Nigeria",
     rating: 8,
     date: "2026-11-20",
     title: "Good location, good food",
     comment:
-      "The restaurant is the star here — fresh fish and a lively atmosphere. Rooms are clean and the staff are friendly and helpful.",
+      "The restaurant is the star here — fresh fish and a lively atmosphere. Rooms are clean and the lagoon breeze in the evening is lovely.",
   },
   {
     id: 12,
-    hotelSlug: "port-harcourt-marina-hotel",
+    hotelSlug: "ajah-lagoon-resort",
     guestName: "David O.",
     country: "Nigeria",
     rating: 9,
     date: "2026-08-05",
-    title: "Comfortable and central",
+    title: "Comfortable and breezy",
     comment:
-      "Easy to reach from anywhere in the city. The bar is a nice place to unwind in the evening and the rooms are quiet at night.",
+      "Easy to reach from Lekki and the gardens are a nice place to unwind. The pool is clean and the rooms are quiet at night.",
   },
-  // Enugu Hills Resort
+  // Surulere City Hotel
   {
     id: 13,
-    hotelSlug: "enugu-hills-resort",
+    hotelSlug: "surulere-city-hotel",
     guestName: "Ngozi U.",
     country: "Nigeria",
     rating: 9,
     date: "2026-11-15",
-    title: "Fresh air and calm",
+    title: "Honest value on the mainland",
     comment:
-      "Waking up to the hills and the gardens was wonderful. The resort is peaceful and the food tastes homemade. A lovely weekend escape.",
+      "Clean rooms, good food and staff who treat you like family. Surulere is full of life and this hotel is right in the middle of it.",
   },
   {
     id: 14,
-    hotelSlug: "enugu-hills-resort",
+    hotelSlug: "surulere-city-hotel",
     guestName: "Peter A.",
     country: "Nigeria",
     rating: 8,
     date: "2026-10-19",
-    title: "Great for a getaway",
+    title: "Great for a quick stay",
     comment:
-      "Spacious rooms and a beautiful garden to walk in. The pool is clean and the staff go out of their way to make you comfortable.",
+      "Spacious rooms and a restaurant that serves proper local food. The price is fair and the staff go out of their way to help.",
   },
-  // Calabar Marina Resort
+  // Yaba Heritage Inn
   {
     id: 15,
-    hotelSlug: "calabar-marina-resort",
-    guestName: "Ekaette I.",
-    country: "Nigeria",
-    rating: 9,
-    date: "2026-11-02",
-    title: "Beautiful waterfront stay",
-    comment:
-      "The river view from our room was lovely and the breeze in the evening was perfect. Calabar hospitality is real — everyone was warm.",
-  },
-  {
-    id: 16,
-    hotelSlug: "calabar-marina-resort",
-    guestName: "Michael T.",
-    country: "Ghana",
-    rating: 8,
-    date: "2026-09-09",
-    title: "Relaxed and scenic",
-    comment:
-      "A calm resort with nice rooms and good food. The boat ride at the marina is worth doing, especially at sunset.",
-  },
-  // Ibadan Heritage Hotel
-  {
-    id: 17,
-    hotelSlug: "ibadan-heritage-hotel",
+    hotelSlug: "yaba-heritage-inn",
     guestName: "Yetunde F.",
     country: "Nigeria",
     rating: 8,
     date: "2026-11-22",
     title: "Clean and great value",
     comment:
-      "For the price, this is hard to beat in Ibadan. Clean rooms, working air conditioning and a restaurant that serves good local food.",
+      "For the price, this is hard to beat in Lagos. Clean rooms, working air conditioning and a restaurant that serves good local food.",
   },
   {
-    id: 18,
-    hotelSlug: "ibadan-heritage-hotel",
+    id: 16,
+    hotelSlug: "yaba-heritage-inn",
     guestName: "Samuel O.",
     country: "Nigeria",
     rating: 8,
     date: "2026-10-06",
     title: "Good base for exploring",
     comment:
-      "Bodija is a convenient area and the hotel is easy to find. Staff were polite and the room was quiet enough for a good sleep.",
+      "Yaba is a convenient area and the inn is easy to find. Staff were polite and the room was quiet enough for a good sleep.",
   },
-  // Owerri Palm Court
+  // Lekki Shoreline Apartments
   {
-    id: 19,
-    hotelSlug: "owerri-palm-court",
+    id: 17,
+    hotelSlug: "lekki-shoreline-apartments",
     guestName: "Chinwe M.",
     country: "Nigeria",
     rating: 8,
     date: "2026-11-27",
     title: "Modern and homely",
     comment:
-      "The suite felt like a small apartment — kitchen, sitting area and fast Wi-Fi. Perfect for a work trip that lasted a few days.",
+      "The apartment felt like a small home — kitchen, sitting area and fast Wi-Fi. Perfect for a work trip that lasted a few days.",
   },
   {
-    id: 20,
-    hotelSlug: "owerri-palm-court",
+    id: 18,
+    hotelSlug: "lekki-shoreline-apartments",
     guestName: "Kofi A.",
     country: "Ghana",
     rating: 9,
     date: "2026-09-17",
-    title: "Impressive shortlet style",
+    title: "Beachside comfort",
     comment:
-      "I liked having my own kitchen and space. The place is new, clean and the staff respond quickly to requests. Will book again.",
+      "I liked having my own kitchen and space, and the beach is a short walk away. The place is new, clean and the staff respond quickly.",
+  },
+  // Ikoyi Terrace Apartments
+  {
+    id: 19,
+    hotelSlug: "ikoyi-terrace-apartments",
+    guestName: "Ekaette I.",
+    country: "Nigeria",
+    rating: 9,
+    date: "2026-11-02",
+    title: "Elegant and private",
+    comment:
+      "The living room is large, the kitchen is properly fitted and the whole place feels calm. Ikoyi is quiet at night and very secure.",
+  },
+  {
+    id: 20,
+    hotelSlug: "ikoyi-terrace-apartments",
+    guestName: "Michael T.",
+    country: "Ghana",
+    rating: 8,
+    date: "2026-09-09",
+    title: "A proper home in Ikoyi",
+    comment:
+      "Spacious rooms, a lovely terrace and staff who check in without hovering. Ideal for a longer stay with family.",
   },
 ];
 

@@ -80,7 +80,7 @@ export default function AboutPage() {
               honest. RoomFinder brings it together: verified-style listings,
               clear naira pricing, guest reviews and filters that match how
               Nigerians actually travel — whether it is a weekend in Lekki, a
-              business trip to Abuja or a family holiday in Calabar.
+              business trip to Ikeja or a family holiday in Ajah.
             </p>
             <p className="mt-4 text-lg leading-relaxed text-slate-700">
               We are launching in Nigeria, and the plan is to carry the same
@@ -133,8 +133,8 @@ export default function AboutPage() {
                 Live in Nigeria today, expanding across Africa tomorrow.
               </h2>
               <p className="mt-3 leading-relaxed text-white/75">
-                Our demo covers eight Nigerian cities — Lagos, Abuja, Port
-                Harcourt, Enugu, Calabar, Ibadan, Owerri and Uyo — with more
+                Our demo covers eight Lagos areas — Lekki, Victoria Island,
+                Ikoyi, Ikeja, Ajah, Surulere, Yaba and Ikorodu — with more
                 destinations joining as the platform grows. The next stops on
                 our expansion map:
               </p>
@@ -168,7 +168,8 @@ export default function AboutPage() {
               Ready to find your perfect stay?
             </h2>
             <p className="mt-1 text-sm leading-relaxed text-slate-600">
-              Browse hotels across Nigeria — search by city, date and budget.
+              Browse hotels and apartments in Lagos — search by area, name
+              and budget.
             </p>
           </div>
           <Link

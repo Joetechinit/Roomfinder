@@ -12,7 +12,7 @@ import {
   Search,
   UsersRound,
 } from "lucide-react";
-import { nigerianCities } from "@/data/hotels";
+import { lagosAreas } from "@/data/hotels";
 import { todayISO } from "@/lib/utils";
 import { cn } from "@/lib/utils";
 
@@ -32,7 +32,7 @@ export function SearchBar({ variant = "hero" }: { variant?: "hero" | "plain" }) 
   const [error, setError] = useState("");
   const destRef = useRef<HTMLDivElement>(null);
 
-  const suggestions = nigerianCities.filter((c) =>
+  const suggestions = lagosAreas.filter((c) =>
     c.toLowerCase().includes(destination.trim().toLowerCase())
   );
 
@@ -269,7 +269,7 @@ export function SearchBar({ variant = "hero" }: { variant?: "hero" | "plain" }) 
           <BedDouble className="h-4 w-4" aria-hidden />
           Popular:
         </span>
-        {["Lagos", "Abuja", "Enugu", "Calabar", "Port Harcourt"].map((city) => (
+        {["Lekki", "Victoria Island", "Ikoyi", "Ikeja", "Ajah"].map((city) => (
           <button
             key={city}
             type="button"

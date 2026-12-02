@@ -3,7 +3,6 @@ import Link from "next/link";
 import {
   Building2,
   Crown,
-  KeyRound,
   Palmtree,
   Sparkles,
   Wallet,
@@ -44,12 +43,6 @@ const CATEGORIES: {
     image: img("photo-1502672260266-1c1ef2d93688"),
   },
   {
-    type: "Shortlet",
-    description: "Flexible stays, home-style living",
-    icon: KeyRound,
-    image: img("photo-1522708323590-d24dbb6b0267"),
-  },
-  {
     type: "Boutique",
     description: "Small stays with big character",
     icon: Sparkles,
@@ -83,7 +76,7 @@ export function Categories() {
             >
               <Image
                 src={image}
-                alt={`${type} accommodation in Nigeria`}
+                alt={`${type} accommodation in Lagos`}
                 fill
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                 className="object-cover transition-transform duration-500 group-hover:scale-105"
@@ -95,7 +88,7 @@ export function Categories() {
                 </span>
                 <span>
                   <span className="block text-lg font-bold text-white">
-                    {type} Hotels
+                    {type === "Apartment" ? "Apartments" : `${type} Hotels`}
                   </span>
                   <span className="block text-sm text-white/80">{description}</span>
                 </span>

@@ -17,9 +17,9 @@ export function PromoBanner() {
                 Weekend escapes, up to 30% off
               </h2>
               <p className="mt-3 max-w-md text-base leading-relaxed text-white/80">
-                Book a Friday-to-Sunday stay in Lagos, Abuja or Calabar and
-                save on selected hotels and apartments. No code needed — the
-                discount is applied at checkout.
+                Book a Friday-to-Sunday stay in Lagos and save on selected
+                hotels and apartments. No code needed — the discount is
+                applied at checkout.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <Link

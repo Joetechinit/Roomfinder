@@ -26,6 +26,49 @@ export function getRoomsForHotel(hotel: Hotel): Room[] {
   const base = hotel.pricePerNight;
   const imageFor = (offset: number) =>
     ROOM_IMAGES[(hotel.id + offset) % ROOM_IMAGES.length];
+
+  // Apartments book by unit size, not by hotel room type.
+  if (hotel.type === "Apartment") {
+    return [
+      {
+        id: `${hotel.slug}-one-bedroom`,
+        name: "One Bedroom Apartment",
+        description:
+          "A comfortable one-bedroom unit with a living room, a fitted kitchen and everything you need for a relaxed stay.",
+        capacity: 2,
+        bedType: "Queen bed",
+        sizeSqm: 45,
+        pricePerNight: roundToThousand(base * 0.85),
+        image: imageFor(0),
+        facilities: ["Free Wi-Fi", "Air conditioning", "Full kitchen", "Flat-screen TV", "Tea & coffee"],
+      },
+      {
+        id: `${hotel.slug}-two-bedroom`,
+        name: "Two Bedroom Apartment",
+        description:
+          "More space for families or small groups — two bedrooms, a large living room and a full kitchen.",
+        capacity: 4,
+        bedType: "2 bedrooms · King + Queen",
+        sizeSqm: 70,
+        pricePerNight: base,
+        image: imageFor(1),
+        facilities: ["Free Wi-Fi", "Air conditioning", "Full kitchen", "Living room", "Work desk", "Balcony"],
+      },
+      {
+        id: `${hotel.slug}-three-bedroom`,
+        name: "Three Bedroom Duplex",
+        description:
+          "The largest unit — three bedrooms over two floors, a dining area and a terrace, ideal for families or longer stays.",
+        capacity: 6,
+        bedType: "3 bedrooms · King + 2 Queens",
+        sizeSqm: 110,
+        pricePerNight: roundToThousand(base * 1.6),
+        image: imageFor(2),
+        facilities: ["Free Wi-Fi", "Air conditioning", "Full kitchen", "Dining area", "Terrace", "Washer/dryer"],
+      },
+    ];
+  }
+
   return [
     {
       id: `${hotel.slug}-standard`,
@@ -95,47 +138,57 @@ const ATTRACTIONS: Record<string, Attraction[]> = {
     { name: "Kalakuta Museum", distanceKm: 4, note: "Fela Kuti's former home" },
     { name: "Johnson Jakande Tinubu Park", distanceKm: 3, note: "Green park in central Ikeja" },
   ],
-  Abuja: [
-    { name: "Aso Rock", distanceKm: 6, note: "Iconic rock formation and views" },
-    { name: "Millennium Park", distanceKm: 4, note: "The capital's largest green space" },
-    { name: "National Mosque", distanceKm: 3, note: "One of Abuja's landmarks" },
-    { name: "Arts & Crafts Village", distanceKm: 5, note: "Local crafts and souvenirs" },
+  "Lekki Phase 1": [
+    { name: "Lekki Conservation Centre", distanceKm: 6, note: "Canopy walkway and nature trails" },
+    { name: "Elegushi Beach", distanceKm: 9, note: "Lively beachfront with food stalls" },
+    { name: "Nike Art Gallery", distanceKm: 7, note: "Five floors of Nigerian art" },
   ],
-  "Port Harcourt": [
-    { name: "Port Harcourt Tourist Beach", distanceKm: 6, note: "Riverside beach and events" },
-    { name: "Isaac Boro Park", distanceKm: 3, note: "Gardens and memorial" },
-    { name: "Rivers State Museum", distanceKm: 5, note: "Local history and culture" },
+  Ikoyi: [
+    { name: "Ikoyi Golf Club", distanceKm: 2, note: "Green fairways in the heart of Ikoyi" },
+    { name: "Banana Island", distanceKm: 3, note: "Waterfront living and quiet streets" },
+    { name: "Falomo Ikoyi", distanceKm: 2, note: "Restaurants, shops and the lagoon bridge" },
   ],
-  Enugu: [
-    { name: "Ngwo Pine Forest", distanceKm: 9, note: "Pine trees, caves and a waterfall" },
-    { name: "Miliken Hill", distanceKm: 7, note: "Panoramic views of the city" },
-    { name: "National Museum Enugu", distanceKm: 4, note: "Igbo history and artefacts" },
+  "Ikeja GRA": [
+    { name: "Ikeja City Mall", distanceKm: 2, note: "Shopping, cinema and food court" },
+    { name: "Kalakuta Museum", distanceKm: 4, note: "Fela Kuti's former home" },
+    { name: "Johnson Jakande Tinubu Park", distanceKm: 3, note: "Green park in central Ikeja" },
   ],
-  Calabar: [
-    { name: "Marina Resort", distanceKm: 2, note: "Waterfront rides and cinema" },
-    { name: "Tinapa Resort", distanceKm: 8, note: "Business and leisure resort" },
-    { name: "Cross River National Park", distanceKm: 25, note: "Rainforest and wildlife" },
+  Ajah: [
+    { name: "Lakowe Lakes Golf Course", distanceKm: 6, note: "Golf and lakeside calm" },
+    { name: "Badore Waterfront", distanceKm: 4, note: "Lagoon views and fishing boats" },
+    { name: "Novare Mall", distanceKm: 8, note: "Shopping and cinema on the Lekki–Epe corridor" },
   ],
-  Ibadan: [
-    { name: "Cocoa House", distanceKm: 5, note: "Historic high-rise and museum" },
-    { name: "University of Ibadan Zoo", distanceKm: 6, note: "Family-friendly wildlife park" },
-    { name: "Bower's Tower", distanceKm: 7, note: "Hilltop views over Ibadan" },
+  Surulere: [
+    { name: "National Stadium Lagos", distanceKm: 2, note: "Historic stadium and sports grounds" },
+    { name: "National Theatre", distanceKm: 4, note: "Iconic arts venue by the lagoon" },
+    { name: "Teslim Balogun Stadium", distanceKm: 3, note: "Football and athletics in Surulere" },
   ],
-  Owerri: [
-    { name: "Mbari Cultural Centre", distanceKm: 4, note: "Igbo art and open-air museum" },
-    { name: "Oguta Lake", distanceKm: 25, note: "Blue lake and boat rides" },
-    { name: "Dan Anyiam Stadium", distanceKm: 3, note: "Sports and events venue" },
+  Yaba: [
+    { name: "University of Lagos", distanceKm: 2, note: "Campus, lagoon front and student life" },
+    { name: "Yaba Market", distanceKm: 1, note: "Bustling market for food, fabric and finds" },
+    { name: "National Library of Nigeria", distanceKm: 3, note: "Quiet reading rooms in Yaba" },
   ],
-  Uyo: [
-    { name: "Ibom Plaza", distanceKm: 3, note: "City centre square and events" },
-    { name: "National Museum Uyo", distanceKm: 5, note: "Local history and crafts" },
-    { name: "Ibeno Beach", distanceKm: 30, note: "Long sandy Atlantic beach" },
+  Ikorodu: [
+    { name: "Ikorodu Waterfront", distanceKm: 2, note: "Boats, breeze and the lagoon" },
+    { name: "Ijede Waterfront", distanceKm: 8, note: "Riverside calm and fishing villages" },
+    { name: "Ikorodu Town Hall", distanceKm: 3, note: "The heart of the old town" },
+  ],
+  "Festac Town": [
+    { name: "Festac Trade Fair Complex", distanceKm: 3, note: "Exhibitions and the famous trade fair" },
+    { name: "National Theatre", distanceKm: 6, note: "Iconic arts venue by the lagoon" },
+    { name: "Mile 2", distanceKm: 4, note: "Markets and the Apapa corridor" },
+  ],
+  Magodo: [
+    { name: "Magodo Green Belt", distanceKm: 2, note: "Leafy walks in the estates" },
+    { name: "Ikeja City Mall", distanceKm: 5, note: "Shopping, cinema and food court" },
+    { name: "Alausa Secretariat", distanceKm: 4, note: "Government offices and gardens" },
   ],
 };
 
 export function getAttractionsForCity(city: string): Attraction[] {
   return (
-    ATTRACTIONS[city] ?? [
+    ATTRACTIONS[city] ??
+    ATTRACTIONS["Lagos"] ?? [
       { name: "City centre", distanceKm: 2, note: "Shops, food and local life" },
       { name: "Central park", distanceKm: 4, note: "Green space for walks" },
       { name: "Local market", distanceKm: 3, note: "Crafts, food and souvenirs" },

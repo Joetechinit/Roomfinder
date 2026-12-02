@@ -4,9 +4,9 @@ import { BedDouble } from "lucide-react";
 import { HotelsResults } from "@/components/hotels/HotelsResults";
 
 export const metadata: Metadata = {
-  title: "Find Hotels — RoomFinder",
+  title: "Find Hotels & Apartments in Lagos — RoomFinder",
   description:
-    "Search hotels, apartments and resorts across Nigeria. Filter by price, stars, rating and amenities.",
+    "Search hotels and apartments in Lagos by area, name or budget. Filter by price, stars, rating and amenities.",
 };
 
 function first(value: string | string[] | undefined): string {
@@ -36,6 +36,7 @@ async function HotelsResultsLoader({
       checkOut={first(params.checkOut)}
       guests={num(params.guests, 2)}
       rooms={num(params.rooms, 1)}
+      initialType={first(params.type)}
     />
   );
 }
@@ -77,10 +78,11 @@ export default function HotelsPage({
       <div className="bg-navy-900 py-8">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h1 className="text-2xl font-extrabold text-white sm:text-3xl">
-            Find hotels in Nigeria
+            Hotels &amp; apartments in Lagos
           </h1>
           <p className="mt-1 text-sm text-white/70">
-            Compare stays, prices and guest ratings — then book the one that fits you.
+            Search by area, hotel name or budget — then book the stay that
+            fits you.
           </p>
         </div>
       </div>

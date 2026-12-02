@@ -48,7 +48,6 @@ export const TYPE_OPTIONS: AccommodationType[] = [
   "Budget",
   "Resort",
   "Apartment",
-  "Shortlet",
   "Boutique",
 ];
 

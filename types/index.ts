@@ -3,7 +3,6 @@ export type AccommodationType =
   | "Budget"
   | "Resort"
   | "Apartment"
-  | "Shortlet"
   | "Boutique";
 
 export interface Hotel {

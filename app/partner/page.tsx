@@ -48,7 +48,7 @@ import {
   getOwnerProperty,
   seedPartnerReservations,
 } from "@/data/dashboard";
-import { hotels, nigerianCities } from "@/data/hotels";
+import { hotels, lagosAreas } from "@/data/hotels";
 import { getRoomsForHotel } from "@/data/rooms";
 import { cn, formatDateShort, formatNaira, getTodayServerSnapshot, getTodaySnapshot } from "@/lib/utils";
 import type { AccommodationType, OwnerProperty } from "@/types";
@@ -107,7 +107,6 @@ const PROPERTY_TYPES: AccommodationType[] = [
   "Budget",
   "Resort",
   "Apartment",
-  "Shortlet",
   "Boutique",
 ];
 
@@ -669,7 +668,7 @@ export default function PartnerPage() {
                   onChange={(e) => setFormCity(e.target.value)}
                   className={inputCls}
                 >
-                  {nigerianCities.map((city) => (
+                  {lagosAreas.map((city) => (
                     <option key={city} value={city}>{city}</option>
                   ))}
                 </select>

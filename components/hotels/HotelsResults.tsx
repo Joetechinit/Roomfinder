@@ -7,13 +7,14 @@ import {
   CalendarDays,
   ChevronDown,
   MapPin,
+  Search,
   SearchX,
   SlidersHorizontal,
   UsersRound,
   X,
 } from "lucide-react";
 import { hotels } from "@/data/hotels";
-import type { Hotel } from "@/types";
+import type { AccommodationType, Hotel } from "@/types";
 import { formatDateShort, formatNaira, nightsBetween } from "@/lib/utils";
 import { cn } from "@/lib/utils";
 import { HotelCard } from "@/components/homepage/HotelCard";
@@ -22,6 +23,7 @@ import {
   countActiveFilters,
   DEFAULT_FILTERS,
   FilterSidebar,
+  TYPE_OPTIONS,
   type FilterState,
 } from "@/components/hotels/FilterSidebar";
 
@@ -47,9 +49,33 @@ function matchesDestination(hotel: Hotel, destination: string): boolean {
   return false;
 }
 
-function applyFilters(list: Hotel[], f: FilterState, destination: string): Hotel[] {
+/** Hotel-only types — apartments are their own stream. */
+const HOTEL_TYPES: AccommodationType[] = ["Luxury", "Budget", "Resort", "Boutique"];
+
+type StayKind = "all" | "hotels" | "apartments";
+
+function kindOfTypes(types: AccommodationType[]): StayKind {
+  if (types.length === 1 && types[0] === "Apartment") return "apartments";
+  if (
+    types.length === HOTEL_TYPES.length &&
+    HOTEL_TYPES.every((t) => types.includes(t))
+  ) {
+    return "hotels";
+  }
+  return "all";
+}
+
+function applyFilters(list: Hotel[], f: FilterState, destination: string, query: string): Hotel[] {
+  const q = query.trim().toLowerCase();
   return list.filter((h) => {
     if (!matchesDestination(h, destination)) return false;
+    if (
+      q &&
+      !h.name.toLowerCase().includes(q) &&
+      !h.area.toLowerCase().includes(q)
+    ) {
+      return false;
+    }
     if (h.pricePerNight < f.minPrice || h.pricePerNight > f.maxPrice) return false;
     if (f.stars.length > 0 && !f.stars.includes(h.stars)) return false;
     if (f.minRating !== null && h.rating < f.minRating) return false;
@@ -81,15 +107,24 @@ export function HotelsResults({
   checkOut,
   guests,
   rooms,
+  initialType,
 }: {
   destination: string;
   checkIn: string;
   checkOut: string;
   guests: number;
   rooms: number;
+  initialType?: string;
 }) {
-  const [filters, setFilters] = useState<FilterState>(DEFAULT_FILTERS);
+  const initialFilters = useMemo<FilterState>(() => {
+    const t = (initialType ?? "") as AccommodationType;
+    return TYPE_OPTIONS.includes(t)
+      ? { ...DEFAULT_FILTERS, types: [t] }
+      : DEFAULT_FILTERS;
+  }, [initialType]);
+  const [filters, setFilters] = useState<FilterState>(initialFilters);
   const [sort, setSort] = useState<SortOption>("recommended");
+  const [query, setQuery] = useState("");
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [editSearchOpen, setEditSearchOpen] = useState(false);
@@ -97,17 +132,32 @@ export function HotelsResults({
 
   const nights = nightsBetween(checkIn, checkOut);
   const activeFilterCount = countActiveFilters(filters);
+  const stayKind = kindOfTypes(filters.types);
+
+  const setStayKind = (kind: StayKind) => {
+    setFilters({
+      ...filters,
+      types:
+        kind === "apartments"
+          ? ["Apartment"]
+          : kind === "hotels"
+            ? [...HOTEL_TYPES]
+            : [],
+    });
+    setVisibleCount(PAGE_SIZE);
+  };
 
   const results = useMemo(() => {
-    const filtered = applyFilters(hotels, filters, destination);
+    const filtered = applyFilters(hotels, filters, destination, query);
     return applySort(filtered, sort);
-  }, [filters, sort, destination]);
+  }, [filters, sort, destination, query]);
 
   const visible = results.slice(0, visibleCount);
   const activeSortLabel = SORT_OPTIONS.find((o) => o.value === sort)?.label ?? "Recommended";
 
   const clearFilters = () => {
     setFilters(DEFAULT_FILTERS);
+    setQuery("");
     setVisibleCount(PAGE_SIZE);
   };
 
@@ -118,7 +168,7 @@ export function HotelsResults({
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
           <span className="flex items-center gap-2 text-sm font-bold text-navy-900">
             <MapPin className="h-5 w-5 text-royal-600" aria-hidden />
-            {destination || "All destinations"}, Nigeria
+            {destination || "Lagos"}, Nigeria
           </span>
           <span className="flex items-center gap-2 text-sm font-medium text-slate-600">
             <CalendarDays className="h-5 w-5 text-royal-600" aria-hidden />
@@ -156,8 +206,65 @@ export function HotelsResults({
 
         {/* Results */}
         <div className="min-w-0 flex-1">
+          {/* Search by name + Hotels / Apartments toggle */}
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+            <label className="relative flex-1">
+              <span className="sr-only">Search by hotel or apartment name</span>
+              <Search className="pointer-events-none absolute left-4 top-1/2 h-4.5 w-4.5 -translate-y-1/2 text-slate-400" aria-hidden />
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  setVisibleCount(PAGE_SIZE);
+                }}
+                placeholder="Search by hotel or apartment name — try “Lekki Crest”"
+                className="w-full rounded-full border border-mist-300 bg-white py-3 pl-11 pr-10 text-sm font-medium text-navy-900 shadow-sm outline-none placeholder:text-slate-400 focus:border-royal-600"
+              />
+              {query && (
+                <button
+                  type="button"
+                  aria-label="Clear name search"
+                  onClick={() => setQuery("")}
+                  className="absolute right-3 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full bg-mist-100 text-slate-500 hover:bg-mist-200"
+                >
+                  <X className="h-3.5 w-3.5" aria-hidden />
+                </button>
+              )}
+            </label>
+            <div
+              className="inline-flex shrink-0 rounded-full border border-mist-300 bg-white p-1 shadow-sm"
+              role="tablist"
+              aria-label="Stay type"
+            >
+              {(
+                [
+                  { value: "all", label: "All stays" },
+                  { value: "hotels", label: "Hotels" },
+                  { value: "apartments", label: "Apartments" },
+                ] as { value: StayKind; label: string }[]
+              ).map(({ value, label }) => (
+                <button
+                  key={value}
+                  type="button"
+                  role="tab"
+                  aria-selected={stayKind === value}
+                  onClick={() => setStayKind(value)}
+                  className={cn(
+                    "rounded-full px-4 py-2 text-sm font-bold transition-colors",
+                    stayKind === value
+                      ? "bg-navy-900 text-white shadow-sm"
+                      : "text-slate-600 hover:text-navy-900"
+                  )}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          </div>
+
           {/* Toolbar */}
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="mt-4 flex flex-wrap items-center gap-3">
             <p className="text-sm font-medium text-slate-600" aria-live="polite">
               <span className="font-bold text-navy-900">{results.length}</span>{" "}
               {results.length === 1 ? "property" : "properties"} found
@@ -290,9 +397,10 @@ export function HotelsResults({
               <span className="flex h-16 w-16 items-center justify-center rounded-full bg-royal-50">
                 <SearchX className="h-8 w-8 text-royal-600" aria-hidden />
               </span>
-              <h2 className="mt-4 text-xl font-bold text-navy-900">No properties match your filters</h2>
+              <h2 className="mt-4 text-xl font-bold text-navy-900">No properties match your search</h2>
               <p className="mt-2 max-w-md text-sm text-slate-500">
-                Try widening your price range, removing a star or amenity filter, or searching a different destination.
+                Try a different hotel or apartment name, widening your price
+                range, or removing a star, type or amenity filter.
               </p>
               <button
                 type="button"

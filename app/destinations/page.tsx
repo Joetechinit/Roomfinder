@@ -5,9 +5,9 @@ import { destinations } from "@/data/destinations";
 import { DestinationCard } from "@/components/destinations/DestinationCard";
 
 export const metadata: Metadata = {
-  title: "Destinations in Nigeria — RoomFinder",
+  title: "Destinations in Lagos — RoomFinder",
   description:
-    "Explore Nigeria's best cities to stay in — Lagos, Abuja, Port Harcourt, Enugu, Calabar, Ibadan, Owerri and Uyo.",
+    "Explore the best Lagos areas to stay in — Lekki, Victoria Island, Ikoyi, Ikeja, Ajah, Surulere, Yaba and Ikorodu.",
 };
 
 export default function DestinationsPage() {
@@ -20,11 +20,11 @@ export default function DestinationsPage() {
             Destinations
           </p>
           <h1 className="mt-3 max-w-2xl text-3xl font-extrabold leading-tight text-white sm:text-4xl">
-            Where in Nigeria will you stay?
+            Where in Lagos will you stay?
           </h1>
           <p className="mt-3 max-w-2xl text-base leading-relaxed text-white/75">
-            From the buzz of Lagos to the cool hills of Enugu — pick a city
-            and find a stay that fits your trip.
+            From the beaches of Lekki to the calm streets of Ikoyi — pick an
+            area and find a stay that fits your trip.
           </p>
         </div>
       </div>

@@ -19,18 +19,18 @@ export function PopularDestinations() {
               id="destinations-heading"
               className="mt-2 text-3xl font-extrabold tracking-tight text-navy-900 sm:text-4xl"
             >
-              Popular destinations
+              Explore Lagos
             </h2>
             <p className="mt-2 max-w-xl text-slate-600">
-              From the buzz of Lagos to the calm hills of Enugu — find a stay
-              in the city that fits your trip.
+              From the beaches of Lekki to the calm streets of Ikoyi — find a
+              stay in the Lagos area that fits your trip.
             </p>
           </div>
           <Link
             href="/destinations"
             className="flex items-center gap-1.5 rounded-full border border-mist-300 bg-white px-4 py-2.5 text-sm font-semibold text-navy-900 transition-colors hover:border-navy-900"
           >
-            All destinations
+            All Lagos areas
             <ArrowRight className="h-4 w-4" aria-hidden />
           </Link>
         </div>

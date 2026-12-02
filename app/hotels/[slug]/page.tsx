@@ -39,7 +39,7 @@ export default async function HotelDetailsPage({
 
   const rooms = getRoomsForHotel(hotel);
   const reviews = getReviewsForHotel(hotel.slug);
-  const attractions = getAttractionsForCity(hotel.city);
+  const attractions = getAttractionsForCity(hotel.area);
   const similar = hotels
     .filter((h) => h.slug !== hotel.slug)
     .sort((a, b) => {

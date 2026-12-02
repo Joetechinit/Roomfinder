@@ -11,8 +11,8 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <PopularDestinations />
       <FeaturedHotels />
+      <PopularDestinations />
       <Categories />
       <PromoBanner />
       <WhyRoomFinder />

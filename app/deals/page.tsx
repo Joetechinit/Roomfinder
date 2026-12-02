@@ -9,7 +9,7 @@ import { DealCard } from "@/components/deals/DealCard";
 export const metadata: Metadata = {
   title: "Deals & Offers — RoomFinder",
   description:
-    "Save on hotels across Nigeria with RoomFinder promo codes — up to 30% off selected stays.",
+    "Save on hotels and apartments in Lagos with RoomFinder promo codes — up to 30% off selected stays.",
 };
 
 const HOW_IT_WORKS = [
@@ -61,8 +61,8 @@ export default function DealsPage() {
             Save up to {maxDiscount}% on your next stay
           </h1>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-white/80">
-            Hand-picked discounts on hotels across Nigeria. Copy a promo code,
-            apply it at checkout, and keep the difference.
+            Hand-picked discounts on hotels and apartments in Lagos. Copy a
+            promo code, apply it at checkout, and keep the difference.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-2 text-sm font-semibold text-white backdrop-blur">

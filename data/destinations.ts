@@ -5,184 +5,179 @@ const img = (id: string, w = 1200) =>
   `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=80`;
 
 /**
- * DEMONSTRATION DATA — property counts are illustrative examples,
- * not real inventory figures. Destination write-ups are general
- * travel guidance from the RoomFinder team.
+ * DEMONSTRATION DATA — property counts are the demo inventory on
+ * this site, not real Lagos figures. Destination write-ups are
+ * general travel guidance from the RoomFinder team. RoomFinder
+ * launches in Lagos first: every destination below is a Lagos area.
  */
 export const destinations: Destination[] = [
   {
     id: 1,
-    slug: "lagos",
-    name: "Lagos",
-    tagline: "Nigeria's buzzing commercial capital",
-    image: img("photo-1477959858617-67f85cf4f1df"),
-    propertiesCount: 1240,
+    slug: "lekki",
+    name: "Lekki",
+    tagline: "Beaches, boutiques and Lagos nightlife",
+    image: img("photo-1507525428034-b723cf961d3e"),
+    propertiesCount: 2,
     intro:
-      "Lagos is Nigeria at full volume — Africa's largest city, its commercial heart, and a place where the beach, the boardroom and the party never sleep. Stay on the Island for the hotels and the lagoon, or on the mainland for the markets, the history and the real Lagos.",
+      "Lekki is Lagos at play — beaches, boutiques, lounges and the weekend crowd. Stay in Phase 1 for the hotels and the buzz, or further out towards Ajah for space, quiet and better prices.",
     neighbourhoods: [
-      { name: "Victoria Island", note: "Five-star hotels, offices and lagoon views — the city's polished face." },
-      { name: "Lekki", note: "Beaches, boutiques and nightlife — the weekend side of Lagos." },
-      { name: "Ikeja", note: "The airport, GRA hotels and the mainland's business base." },
-      { name: "Ikoyi", note: "Quiet, leafy and residential — Lagos at its most refined." },
+      { name: "Lekki Phase 1", note: "Hotels, restaurants and nightlife — the heart of modern Lekki." },
+      { name: "Ikate", note: "Elegant streets with apartments, cafes and easy beach access." },
+      { name: "Chevron", note: "Quieter residential side, with family apartments and good value." },
+      { name: "Agungi", note: "Up-and-coming streets with new apartments and fair prices." },
     ],
-    bestTime: "November to March is the dry season — warm, sunny and festive, with December at its busiest and priciest. The rainy season (June to September) is quieter and cheaper.",
-    gettingThere: "Fly into Murtala Muhammed International Airport (LOS). The Island is 45–90 minutes from the airport depending on traffic; book an airport transfer or ride-hailing in advance.",
-    gettingAround: "Ride-hailing is the easiest way to move. Allow generous time for traffic, especially the Island–mainland bridges at rush hour.",
+    bestTime: "November to March is dry and sunny — the beaches are at their best. December is the busiest month, so book early.",
+    gettingThere: "From Murtala Muhammed International Airport (LOS) it is 60–90 minutes by road, depending on traffic. Ride-hailing is easy from the airport.",
+    gettingAround: "Ride-hailing covers Lekki well. Allow extra time on the Lekki–Epe Expressway at rush hour, especially near the toll gate.",
   },
   {
     id: 2,
-    slug: "abuja",
-    name: "Abuja",
-    tagline: "The calm, green federal capital",
-    image: img("photo-1480714378408-67cf0d13bc1b"),
-    propertiesCount: 860,
+    slug: "victoria-island",
+    name: "Victoria Island",
+    tagline: "Five-star hotels and lagoon views",
+    image: img("photo-1477959858617-67f85cf4f1df"),
+    propertiesCount: 2,
     intro:
-      "Abuja is the opposite of Lagos — wide roads, green hills, calm streets and some of the best hotels in the country. The capital is built for business and diplomacy, but its gardens, markets and views make it a fine place to slow down too.",
+      "Victoria Island is the polished face of Lagos — five-star hotels, offices, fine dining and the lagoon. It is the natural first stop for business travellers and anyone who wants the city's best hotels in one place.",
     neighbourhoods: [
-      { name: "Maitama", note: "Embassies, fine hotels and the quietest streets in the capital." },
-      { name: "Wuse 2", note: "Restaurants, lounges and hotels — the lively heart of the city." },
-      { name: "Garki", note: "Government offices and the best-value hotels in central Abuja." },
-      { name: "Asokoro", note: "Hillside views and the presidential district — calm and exclusive." },
+      { name: "Oniru", note: "Beachfront hotels and apartments, with the private beach close by." },
+      { name: "Eko Atlantic", note: "The new waterfront district — modern towers and wide boulevards." },
+      { name: "Bar Beach", note: "The classic evening hangout, with the ocean on one side and the city on the other." },
+      { name: "Adeola Odeku", note: "The hotel strip — big names, restaurants and the Island's busiest corner." },
     ],
-    bestTime: "October to March is dry and pleasant. The harmattan months (December–January) bring hazy mornings and cool evenings.",
-    gettingThere: "Fly into Nnamdi Azikiwe International Airport (ABV), about 40 minutes from the city centre. Most hotels offer an airport shuttle — ask when you book.",
-    gettingAround: "Ride-hailing and hotel cars are the norm. Traffic is light by Nigerian standards and the roads are wide and well kept.",
+    bestTime: "November to March is dry and pleasant. December is peak season — prices rise and the Island fills up.",
+    gettingThere: "From the airport it is 45–90 minutes by road depending on traffic. Book an airport transfer or ride-hailing in advance.",
+    gettingAround: "Ride-hailing is the easiest way to move. The Island is compact, but traffic builds up on the main roads at rush hour.",
   },
   {
     id: 3,
-    slug: "port-harcourt",
-    name: "Port Harcourt",
-    tagline: "The Garden City of the Niger Delta",
-    image: img("photo-1449824913935-59a10b8d2000"),
-    propertiesCount: 540,
+    slug: "ikoyi",
+    name: "Ikoyi",
+    tagline: "Quiet, leafy and refined",
+    image: img("photo-1480714378408-67cf0d13bc1b"),
+    propertiesCount: 2,
     intro:
-      "Port Harcourt is the energy capital of Nigeria — a working city with a warm side. Tree-lined GRAs, riverside resorts, and some of the friendliest hotel staff in the country make it an easy place to stay, whether you are here for business or a weekend by the water.",
+      "Ikoyi is Lagos at its most refined — quiet, leafy streets, old houses and some of the city's calmest hotels and apartments. It suits travellers who want comfort and privacy, close to the Island's business district.",
     neighbourhoods: [
-      { name: "Old GRA", note: "The classic hotel quarter — grand properties, old trees and fine dining." },
-      { name: "New GRA", note: "Modern hotels, wider roads and the city's newer restaurants." },
-      { name: "Trans Amadi", note: "The industrial and business belt, close to the ports." },
-      { name: "Rumuola", note: "Busy, central and convenient for moving around the city." },
+      { name: "Old Ikoyi", note: "Grand old houses and the calmest streets in Lagos." },
+      { name: "Banana Island", note: "Gated waterfront living — exclusive and very quiet." },
+      { name: "Parkview", note: "Green streets with elegant apartments and easy Island access." },
+      { name: "Osborne", note: "Waterfront towers with lagoon views and a residential feel." },
     ],
-    bestTime: "November to February is the driest and most comfortable. The rainy season (June–September) brings heavy downpours — pack accordingly.",
-    gettingThere: "Fly into Port Harcourt International Airport (PHC), about 45 minutes from the GRA areas. Pre-book a car — the airport is outside the city.",
-    gettingAround: "Ride-hailing works well in the GRA areas. Allow extra time in the evening rush, especially around the bridges.",
+    bestTime: "Ikoyi is pleasant all year. The dry months (November–March) are the most comfortable for walking its green streets.",
+    gettingThere: "From the airport it is 45–75 minutes by road. Ikoyi sits between the Island and the mainland, so most routes pass through it.",
+    gettingAround: "Ride-hailing works well. The streets are quiet enough for short walks in the daytime.",
   },
   {
     id: 4,
-    slug: "enugu",
-    name: "Enugu",
-    tagline: "The cool hills of the Coal City",
-    image: img("photo-1470071459604-3b5ec3a7fe05"),
-    propertiesCount: 320,
+    slug: "ikeja",
+    name: "Ikeja",
+    tagline: "The airport, GRA hotels and business Lagos",
+    image: img("photo-1449824913935-59a10b8d2000"),
+    propertiesCount: 2,
     intro:
-      "Enugu is the gentle surprise of Nigerian travel — cool air, green hills, and a city that moves at a human pace. The Coal City is the gateway to the East, with hillside resorts, quiet streets and some of the best-value hotels in the country.",
+      "Ikeja is the mainland's business base — the airport, the GRA hotels, the malls and the government offices. It is the practical choice for short trips, early flights and anyone doing business in Lagos.",
     neighbourhoods: [
-      { name: "Independence Layout", note: "The smartest quarter — resorts, gardens and the city's best hotels." },
-      { name: "GRA", note: "Quiet, leafy streets and comfortable mid-range stays." },
-      { name: "New Haven", note: "Central and lively, close to the markets and restaurants." },
-      { name: "Thinkers Corner", note: "The university side — affordable stays and a young, buzzing feel." },
+      { name: "GRA", note: "The hotel quarter — the best hotels and apartments on the mainland." },
+      { name: "Allen Avenue", note: "Shops, restaurants and hotels along Ikeja's busiest avenue." },
+      { name: "Maryland", note: "A handy crossroads between Ikeja, the Island and the mainland." },
+      { name: "Alausa", note: "The government secretariat area — quiet streets and mid-range stays." },
     ],
-    bestTime: "November to February is dry and cool — the hills are at their best. The rainy season is green and lush, and prices dip.",
-    gettingThere: "Fly into Akanu Ibiam International Airport (ENU), about 25 minutes from the city centre. By road, Enugu is about 4–5 hours from Onitsha and 6 hours from Lagos.",
-    gettingAround: "Taxis and ride-hailing cover the city easily. Distances are short and traffic is light.",
+    bestTime: "Ikeja works all year. The dry season (November–March) is the most comfortable, and December brings the festive rush.",
+    gettingThere: "Fly into Murtala Muhammed International Airport (LOS) — Ikeja GRA is 10–20 minutes from the terminal, the closest hotels to the airport.",
+    gettingAround: "Ride-hailing and hotel cars are the norm. The GRA roads are wide and traffic is lighter than on the Island.",
   },
   {
     id: 5,
-    slug: "calabar",
-    name: "Calabar",
-    tagline: "Festivals, rivers and warm smiles",
-    image: img("photo-1507525428034-b723cf961d3e"),
-    propertiesCount: 210,
+    slug: "ajah",
+    name: "Ajah",
+    tagline: "Lagoon breezes and room to breathe",
+    image: img("photo-1470071459604-3b5ec3a7fe05"),
+    propertiesCount: 2,
     intro:
-      "Calabar is famous for two things: the friendliest people in Nigeria and the biggest street party in Africa. Outside carnival season it is a calm riverside city of marina resorts, good food and warm welcomes — and one of the most affordable places to stay well.",
+      "Ajah is where Lagos slows down — lagoon breezes, resorts and apartments with space, at prices the Island cannot match. It suits weekend escapes, families and anyone who wants a quieter stay with the beach nearby.",
     neighbourhoods: [
-      { name: "Marina Resort Area", note: "Waterfront hotels, river views and the best base for visitors." },
-      { name: "Calabar Municipality", note: "The city centre — markets, restaurants and mid-range hotels." },
-      { name: "State Housing", note: "Quiet residential streets with comfortable guest houses." },
-      { name: "8 Miles", note: "The gateway into the city, with budget stays and easy road access." },
+      { name: "Sangotedo", note: "New apartments and resorts along the Lekki–Epe corridor." },
+      { name: "Badore", note: "Waterfront streets with lagoon views and a village feel." },
+      { name: "Abraham Adesanya", note: "Modern estates with comfortable apartments and easy road access." },
+      { name: "Lakowe", note: "Golf, lakes and calm — the quietest corner of Ajah." },
     ],
-    bestTime: "December is carnival season — book weeks ahead and expect festive prices. The rest of the year is calm, warm and great value.",
-    gettingThere: "Fly into Margaret Ekpo International Airport (CBQ), about 20 minutes from the marina. By road, Calabar is about 4–5 hours from Uyo.",
-    gettingAround: "Taxis and keke (tricycles) are everywhere. The marina area is walkable in the evenings.",
+    bestTime: "November to March is dry and sunny — the lagoon is at its best. The rainy season is green and quiet, and prices dip.",
+    gettingThere: "From the airport it is 60–100 minutes by road, depending on traffic. Ride-hailing is easy; allow generous time at rush hour.",
+    gettingAround: "Ride-hailing covers Ajah well. Distances are longer here, so plan trips rather than walking.",
   },
   {
     id: 6,
-    slug: "ibadan",
-    name: "Ibadan",
-    tagline: "History and hills in the South-West",
-    image: img("photo-1444723121867-7a241cacace9"),
-    propertiesCount: 380,
+    slug: "surulere",
+    name: "Surulere",
+    tagline: "The real Lagos — markets, food and warmth",
+    image: img("photo-1514565131-fce0801e5785"),
+    propertiesCount: 2,
     intro:
-      "Ibadan is one of Africa's largest cities and one of its oldest — a city of hills, history and the famous brown roofs. It is also one of the best-value places to stay in the South-West, with comfortable hotels at prices that make Lagos travellers smile.",
+      "Surulere is the real Lagos — markets, street food, music and some of the friendliest people in the city. Its hotels and apartments are honest, comfortable and kind to the budget, with the stadium and the mainland's best food close by.",
     neighbourhoods: [
-      { name: "Bodija", note: "The smartest quarter — good hotels, restaurants and the university nearby." },
-      { name: "Ring Road", note: "Central and busy, with budget hotels and easy transport links." },
-      { name: "Jericho", note: "Quiet and residential, with comfortable mid-range stays." },
-      { name: "Oluyole Estate", note: "The industrial and business side, with modern hotels." },
+      { name: "Aguda", note: "Residential streets with family apartments and local markets." },
+      { name: "Ijesha", note: "A lively quarter with budget hotels and great street food." },
+      { name: "Ojuelegba", note: "The famous crossroads — busy, central and full of life." },
+      { name: "Bode Thomas", note: "The smartest street in Surulere, with hotels and restaurants." },
     ],
-    bestTime: "October to March is dry and pleasant for exploring the hills. The city is a year-round destination — prices stay fair in every season.",
-    gettingThere: "By road from Lagos (about 2 hours on the expressway) or by the Lagos–Ibadan rail line. Ibadan's own airport serves a small number of domestic flights.",
-    gettingAround: "Taxis and ride-hailing cover the city. The hills make some walks steep — take a car to the viewpoints.",
+    bestTime: "Surulere is a year-round stay. December is festive and busy; the rainy season is quieter and cheaper.",
+    gettingThere: "From the airport it is 30–60 minutes by road. Surulere sits on the mainland, close to Ikeja and the Island bridges.",
+    gettingAround: "Ride-hailing and yellow buses cover Surulere cheaply. The streets are busy — allow time for traffic.",
   },
   {
     id: 7,
-    slug: "owerri",
-    name: "Owerri",
-    tagline: "The entertainment heart of the East",
-    image: img("photo-1514565131-fce0801e5785"),
-    propertiesCount: 260,
+    slug: "yaba",
+    name: "Yaba",
+    tagline: "Tech, students and the city's young energy",
+    image: img("photo-1444723121867-7a241cacace9"),
+    propertiesCount: 1,
     intro:
-      "Owerri is the East's party city — hotels, lounges and nightlife that run late, with a relaxed daytime pace. It is also one of the best bases for exploring the South-East, with modern shortlets and hotels at friendly prices.",
+      "Yaba is the young side of Lagos — tech hubs, the university, markets and music. Its small hotels and inns are simple, friendly and some of the best value in the city, a short ride from the Island.",
     neighbourhoods: [
-      { name: "New Owerri", note: "Modern hotels and shortlets — the best base for visitors." },
-      { name: "Ikenegbu Layout", note: "The hotel strip — lively, central and full of options." },
-      { name: "World Bank Housing", note: "Quiet residential streets with comfortable guest houses." },
-      { name: "Aladinma", note: "The old city — markets, local food and budget stays." },
+      { name: "Sabo", note: "The market heart of Yaba — busy, colourful and full of food." },
+      { name: "Akoka", note: "The university quarter, with student life and budget stays." },
+      { name: "Onike", note: "Quiet streets near the campus, with small hotels and guest houses." },
+      { name: "Alagomeji", note: "Residential and calm, close to the railway and the mainland." },
     ],
-    bestTime: "November to February is dry and comfortable. December is the liveliest month, when the city fills with returnees — book early.",
-    gettingThere: "Fly into Sam Mbakwe Airport (QOW), about 30 minutes from the city. By road, Owerri is about 1.5 hours from Onitsha and 2 hours from Enugu.",
-    gettingAround: "Taxis and keke are everywhere and cheap. Most hotels are a short ride from the nightlife areas.",
+    bestTime: "Yaba is a year-round destination. The dry months (November–March) are the most comfortable for exploring on foot.",
+    gettingThere: "From the airport it is 30–50 minutes by road. Yaba is on the mainland, between Ikeja and the Island.",
+    gettingAround: "Ride-hailing is easy and cheap. The area is walkable in the daytime, with markets and food on every corner.",
   },
   {
     id: 8,
-    slug: "uyo",
-    name: "Uyo",
-    tagline: "Clean streets and quiet comfort",
+    slug: "ikorodu",
+    name: "Ikorodu",
+    tagline: "Riverside calm on the edge of Lagos",
     image: img("photo-1519046904884-53103b34b206"),
-    propertiesCount: 180,
+    propertiesCount: 1,
     intro:
-      "Uyo is one of Nigeria's cleanest and calmest cities — wide streets, good roads, and hotels that offer real comfort at gentle prices. It is the quiet base for exploring Akwa Ibom's beaches, and a favourite for conferences and retreats.",
+      "Ikorodu is Lagos at its most relaxed — a riverside town with fresh air, wide streets and an unhurried pace. It suits travellers who want quiet, space and the lowest prices in the city, with the water close by.",
     neighbourhoods: [
-      { name: "Ewet Housing", note: "The smartest quarter — the best hotels and the city's finest dining." },
-      { name: "Shelter Afrique", note: "Modern estates with comfortable mid-range stays." },
-      { name: "Osongama Estate", note: "Quiet and residential, close to the stadium." },
-      { name: "Udo Udoma Avenue", note: "The commercial strip — hotels, banks and restaurants." },
+      { name: "Ikorodu Town", note: "The old town — markets, the waterfront and the city's history." },
+      { name: "Igbogbo", note: "A growing residential area with new hotels and fair prices." },
+      { name: "Ijede", note: "Riverside calm, with fishing boats and quiet streets." },
+      { name: "Imota", note: "Green and rural at the edge of the city — the countryside side of Lagos." },
     ],
-    bestTime: "October to March is dry and pleasant. The city stays calm year-round, and prices are steady in every season.",
-    gettingThere: "Fly into Victor Attah International Airport (QUO), about 20 minutes from the city centre. By road, Uyo is about 1.5 hours from Calabar.",
-    gettingAround: "Taxis and keke cover the city cheaply. The roads are good and traffic is light.",
+    bestTime: "October to March is dry and pleasant. The rainy season is green and quiet, and the town is at its calmest.",
+    gettingThere: "From the airport it is 60–90 minutes by road. The Ikorodu Road is the main route — allow time for traffic.",
+    gettingAround: "Ride-hailing works, and local buses and keke cover the town cheaply. The waterfront is best explored on foot.",
   },
 ];
 
-/** Cities that count as "Lagos" for hotel matching on the Lagos page. */
-const LAGOS_AREA_CITIES = ["Lagos", "Lekki", "Victoria Island", "Ikeja"];
-
 /**
  * Hotels to feature on a destination landing page: hotels in that
- * city first (for Lagos, the whole Lagos area), topped up with the
+ * Lagos area first (matched on the area name), topped up with the
  * highest-rated hotels elsewhere so every destination shows at
  * least three stays. Demo data only.
  */
 export function getDestinationHotels(slug: string, count = 4): Hotel[] {
-  const inCity = hotels.filter((h) =>
-    slug === "lagos"
-      ? LAGOS_AREA_CITIES.includes(h.city)
-      : h.city.toLowerCase() === slug.replace("-", " ")
-  );
+  const area = slug.replace(/-/g, " ");
+  const inArea = hotels.filter((h) => h.area.toLowerCase().includes(area));
   const rest = hotels
-    .filter((h) => !inCity.includes(h))
+    .filter((h) => !inArea.includes(h))
     .sort((a, b) => b.rating - a.rating);
-  return [...inCity, ...rest].slice(0, count);
+  return [...inArea, ...rest].slice(0, count);
 }
 
 export function getDestinationBySlug(slug: string): Destination | undefined {

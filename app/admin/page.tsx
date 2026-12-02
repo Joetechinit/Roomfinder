@@ -125,7 +125,6 @@ const ACCOMMODATION_TYPES: AccommodationType[] = [
   "Budget",
   "Resort",
   "Apartment",
-  "Shortlet",
   "Boutique",
 ];
 
