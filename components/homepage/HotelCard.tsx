@@ -11,13 +11,39 @@ import { cn } from "@/lib/utils";
 const FAVOURITES_KEY = "roomfinder-favourites";
 const FAVOURITES_EVENT = "roomfinder:favourites-changed";
 
+/**
+ * Read the saved favourites. The snapshot is cached by the raw string
+ * so useSyncExternalStore gets a stable reference: JSON.parse returns
+ * a new array every call, and an unstable snapshot makes React
+ * re-render forever (minified React error #185, "Maximum update
+ * depth exceeded") and the page crashes in the browser.
+ * Client-only — never call during server render.
+ */
+let cachedFavourites: string[] | null = null;
+let cachedFavouritesRaw = "";
+
 function readFavourites(): string[] {
+  let raw = "";
   try {
-    return JSON.parse(localStorage.getItem(FAVOURITES_KEY) ?? "[]");
+    raw = localStorage.getItem(FAVOURITES_KEY) ?? "";
   } catch {
-    return [];
+    raw = "";
   }
+  if (raw === cachedFavouritesRaw && cachedFavourites !== null) {
+    return cachedFavourites;
+  }
+  try {
+    const parsed: unknown = raw ? JSON.parse(raw) : [];
+    cachedFavourites = Array.isArray(parsed) ? (parsed as string[]) : [];
+  } catch {
+    cachedFavourites = [];
+  }
+  cachedFavouritesRaw = raw;
+  return cachedFavourites;
 }
+
+/** Shared empty server snapshot so hydration never sees a new array. */
+const EMPTY_FAVOURITES: string[] = [];
 
 function subscribeFavourites(onChange: () => void): () => void {
   window.addEventListener("storage", onChange);
@@ -42,7 +68,7 @@ export function HotelCard({ hotel }: { hotel: Hotel }) {
   const favourites = useSyncExternalStore(
     subscribeFavourites,
     readFavourites,
-    () => []
+    () => EMPTY_FAVOURITES
   );
   const favourite = favourites.includes(hotel.slug);
 
