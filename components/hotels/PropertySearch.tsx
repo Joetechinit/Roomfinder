@@ -85,11 +85,13 @@ export function PropertySearch({
             className={fieldCls}
           >
             <option value="">All of Lagos</option>
-            {lagosAreas.map((area) => (
-              <option key={area} value={area}>
-                {area}
-              </option>
-            ))}
+            {lagosAreas
+              .filter((area) => area !== "Lagos")
+              .map((area) => (
+                <option key={area} value={area}>
+                  {area}
+                </option>
+              ))}
           </select>
         </div>
         <div>

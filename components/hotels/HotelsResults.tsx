@@ -27,11 +27,12 @@ import {
   type FilterState,
 } from "@/components/hotels/FilterSidebar";
 
-export type SortOption = "recommended" | "lowest-price" | "highest-rating" | "most-popular";
+export type SortOption = "recommended" | "lowest-price" | "highest-price" | "highest-rating" | "most-popular";
 
 const SORT_OPTIONS: { value: SortOption; label: string }[] = [
   { value: "recommended", label: "Recommended" },
   { value: "lowest-price", label: "Lowest price" },
+  { value: "highest-price", label: "Highest price" },
   { value: "highest-rating", label: "Highest rating" },
   { value: "most-popular", label: "Most popular" },
 ];
@@ -90,6 +91,8 @@ function applySort(list: Hotel[], sort: SortOption): Hotel[] {
   switch (sort) {
     case "lowest-price":
       return sorted.sort((a, b) => a.pricePerNight - b.pricePerNight);
+    case "highest-price":
+      return sorted.sort((a, b) => b.pricePerNight - a.pricePerNight);
     case "highest-rating":
       return sorted.sort((a, b) => b.rating - a.rating);
     case "most-popular":
