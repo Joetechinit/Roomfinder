@@ -1,26 +1,52 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* RoomFinder brand palette — deep navy, royal blue, white, light grey, gold */
+  --color-navy-950: #06182e;
+  --color-navy-900: #0a2540;
+  --color-navy-800: #10365c;
+  --color-navy-700: #16467a;
+  --color-navy-600: #1d5a94;
+  --color-navy-100: #dbe7f3;
+  --color-navy-50: #eef4fa;
+
+  --color-royal-700: #1d4ed8;
+  --color-royal-600: #2563eb;
+  --color-royal-500: #2f6fed;
+  --color-royal-100: #dbeafe;
+  --color-royal-50: #eff6ff;
+
+  --color-gold-600: #a67c00;
+  --color-gold-500: #d4a017;
+  --color-gold-400: #e3b341;
+  --color-gold-100: #fdf3d7;
+
+  --color-mist-50: #f6f8fa;
+  --color-mist-100: #eef1f5;
+  --color-mist-200: #e2e8f0;
+  --color-mist-300: #cbd5e1;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", monospace;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #ffffff;
+  color: #1e293b;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Slim, brand-tinted scrollbar for dropdowns */
+.nice-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.nice-scroll::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1;
+  border-radius: 9999px;
 }
