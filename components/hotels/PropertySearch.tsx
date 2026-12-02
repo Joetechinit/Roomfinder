@@ -53,9 +53,9 @@ export function PropertySearch({
 
   return (
     <div className="rounded-2xl border border-mist-200 bg-white p-5 shadow-lg sm:p-6">
-      <h2 className="text-lg font-extrabold text-navy-900">Search stays in Lagos</h2>
+      <h2 className="text-lg font-extrabold text-navy-900">Search your stays</h2>
       <p className="mt-0.5 text-sm text-slate-500">
-        By hotel name, area or budget — no dates needed.
+        By hotel name, area or budget.
       </p>
       <form onSubmit={handleSubmit} className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_auto] lg:items-end">
         <div>
