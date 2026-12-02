@@ -118,7 +118,7 @@ export function HotelCard({ hotel }: { hotel: Hotel }) {
           {Array.from({ length: hotel.stars }).map((_, i) => (
             <Star key={i} className="mr-0.5 inline h-3 w-3 fill-gold-500 text-gold-500" aria-hidden />
           ))}
-          <span className="sr-only">{hotel.stars} star hotel</span>
+          <span className="sr-only">{hotel.stars} star {hotel.type === "Apartment" ? "apartment" : "hotel"}</span>
         </span>
       </div>
 
