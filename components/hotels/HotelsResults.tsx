@@ -108,6 +108,8 @@ export function HotelsResults({
   guests,
   rooms,
   initialType,
+  initialQuery = "",
+  initialMaxPrice = 0,
 }: {
   destination: string;
   checkIn: string;
@@ -115,16 +117,23 @@ export function HotelsResults({
   guests: number;
   rooms: number;
   initialType?: string;
+  initialQuery?: string;
+  initialMaxPrice?: number;
 }) {
   const initialFilters = useMemo<FilterState>(() => {
     const t = (initialType ?? "") as AccommodationType;
-    return TYPE_OPTIONS.includes(t)
-      ? { ...DEFAULT_FILTERS, types: [t] }
-      : DEFAULT_FILTERS;
-  }, [initialType]);
+    const base =
+      TYPE_OPTIONS.includes(t)
+        ? { ...DEFAULT_FILTERS, types: [t] }
+        : DEFAULT_FILTERS;
+    // A max price from the search bar caps the sidebar price filter.
+    return initialMaxPrice > 0
+      ? { ...base, maxPrice: Math.min(initialMaxPrice, base.maxPrice) }
+      : base;
+  }, [initialType, initialMaxPrice]);
   const [filters, setFilters] = useState<FilterState>(initialFilters);
   const [sort, setSort] = useState<SortOption>("recommended");
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState(initialQuery);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [editSearchOpen, setEditSearchOpen] = useState(false);

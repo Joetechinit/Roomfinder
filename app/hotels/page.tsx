@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { BedDouble } from "lucide-react";
 import { HotelsResults } from "@/components/hotels/HotelsResults";
+import { PropertySearch } from "@/components/hotels/PropertySearch";
 
 export const metadata: Metadata = {
   title: "Find Hotels & Apartments in Lagos — RoomFinder",
@@ -29,15 +30,37 @@ async function HotelsResultsLoader({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const params = await searchParams;
+  const destination = first(params.destination);
+  const name = first(params.name);
+  const maxPriceRaw = num(params.maxPrice, 0);
+  const maxPrice = maxPriceRaw > 0 ? Math.min(maxPriceRaw, 250000) : 0;
+  // The key remounts the results (and the search card below) whenever a
+  // search changes the params — client state starts fresh from the URL.
+  const key = `${destination}|${first(params.type)}|${name}|${maxPrice}`;
   return (
-    <HotelsResults
-      destination={first(params.destination)}
-      checkIn={first(params.checkIn)}
-      checkOut={first(params.checkOut)}
-      guests={num(params.guests, 2)}
-      rooms={num(params.rooms, 1)}
-      initialType={first(params.type)}
-    />
+    <>
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="relative z-10 -mt-6">
+          <PropertySearch
+            key={key}
+            initialName={name}
+            initialDestination={destination}
+            initialMaxPrice={maxPrice}
+          />
+        </div>
+      </div>
+      <HotelsResults
+        key={key}
+        destination={destination}
+        checkIn={first(params.checkIn)}
+        checkOut={first(params.checkOut)}
+        guests={num(params.guests, 2)}
+        rooms={num(params.rooms, 1)}
+        initialType={first(params.type)}
+        initialQuery={name}
+        initialMaxPrice={maxPrice}
+      />
+    </>
   );
 }
 
