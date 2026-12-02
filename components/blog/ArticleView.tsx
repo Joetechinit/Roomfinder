@@ -238,7 +238,7 @@ export function ArticleView({
             Stays to go with this guide
           </h2>
           <p className="mt-1 text-slate-600">
-            Highly rated demo hotels across Nigeria — prices shown are illustrative.
+            Highly rated demo hotels in Lagos — prices shown are illustrative.
           </p>
           <div className="mt-7 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {suggestedHotels.map((h) => (

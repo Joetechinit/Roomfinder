@@ -238,7 +238,7 @@ export function GuideExplorer({ articles }: { articles: Article[] }) {
           <div className="rounded-2xl bg-navy-900 p-6 text-white">
             <h2 className="text-lg font-bold">Planning a trip?</h2>
             <p className="mt-2 text-sm leading-relaxed text-white/75">
-              Compare hotels across Nigeria — honest prices in naira, real
+              Compare hotels across Lagos — honest prices in naira, real
               guest ratings, and free cancellation on most stays.
             </p>
             <Link
@@ -252,14 +252,22 @@ export function GuideExplorer({ articles }: { articles: Article[] }) {
           <div className="rounded-2xl border border-mist-200 bg-white p-6 shadow-sm">
             <h2 className="text-lg font-bold text-navy-900">Browse by destination</h2>
             <div className="mt-4 flex flex-wrap gap-2">
-              {["Lagos", "Abuja", "Port Harcourt", "Enugu", "Calabar", "Ibadan", "Owerri", "Uyo"].map(
-                (city) => (
+              {[
+                { label: "Lekki", slug: "lekki" },
+                { label: "Victoria Island", slug: "victoria-island" },
+                { label: "Ikoyi", slug: "ikoyi" },
+                { label: "Ikeja", slug: "ikeja" },
+                { label: "Ajah", slug: "ajah" },
+                { label: "Surulere", slug: "surulere" },
+                { label: "Yaba", slug: "yaba" },
+                { label: "Ikorodu", slug: "ikorodu" },
+              ].map((area) => (
                   <Link
-                    key={city}
-                    href={`/destinations/${city.toLowerCase().replace(/ /g, "-")}`}
+                    key={area.slug}
+                    href={`/destinations/${area.slug}`}
                     className="rounded-full bg-mist-100 px-3.5 py-1.5 text-sm font-semibold text-navy-900 transition-colors hover:bg-royal-50 hover:text-royal-600"
                   >
-                    {city}
+                    {area.label}
                   </Link>
                 )
               )}
