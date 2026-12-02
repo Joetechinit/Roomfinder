@@ -21,6 +21,22 @@ export interface Hotel {
   description: string;
 }
 
+/** An event hall for hire in Lagos (demonstration data). */
+export interface Hall {
+  id: number;
+  slug: string;
+  name: string;
+  city: string;
+  area: string;
+  capacity: number; // max guests
+  rating: number; // guest rating out of 10
+  reviewsCount: number;
+  pricePerDay: number; // NGN
+  image: string;
+  facilities: string[];
+  description: string;
+}
+
 export interface DestinationNeighbourhood {
   name: string;
   note: string;

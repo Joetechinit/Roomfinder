@@ -5,6 +5,7 @@ import { destinations } from "@/data/destinations";
 
 const COMPANY_LINKS = [
   { label: "About RoomFinder", href: "/about" },
+  { label: "Event Halls", href: "/event-halls" },
   { label: "Careers", href: "/careers" },
   { label: "Press", href: "/press" },
   { label: "List Your Property", href: "/partner" },
@@ -117,7 +118,7 @@ export function Footer() {
 
         {/* Demo-data note */}
         <p className="mt-12 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-xs leading-relaxed text-slate-400">
-          Demonstration data: the hotels, prices, reviews and property counts
+          Demonstration data: the hotels, event halls, prices, reviews and property counts
           shown on this website are illustrative examples for the RoomFinder
           frontend demo. They are not real hotel inventory and no booking or
           payment is processed.

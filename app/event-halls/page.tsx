@@ -1,0 +1,27 @@
+import type { Metadata } from "next";
+import { HallsResults } from "@/components/halls/HallsResults";
+
+export const metadata: Metadata = {
+  title: "Event Halls in Lagos — RoomFinder",
+  description:
+    "Find event halls in Lagos for weddings, conferences and parties. Search by name, area or budget — from 150 to 800 guests.",
+};
+
+export default function EventHallsPage() {
+  return (
+    <main className="min-h-screen bg-mist-50">
+      <div className="bg-navy-900 py-8">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h1 className="text-2xl font-extrabold text-white sm:text-3xl">
+            Event halls in Lagos
+          </h1>
+          <p className="mt-1 text-sm text-white/70">
+            Weddings, conferences and parties — find a hall that fits your
+            guests and your budget.
+          </p>
+        </div>
+      </div>
+      <HallsResults />
+    </main>
+  );
+}

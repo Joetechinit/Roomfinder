@@ -7,7 +7,6 @@ import {
   CalendarDays,
   ChevronDown,
   MapPin,
-  Search,
   SearchX,
   SlidersHorizontal,
   UsersRound,
@@ -210,40 +209,11 @@ export function HotelsResults({
         )}
       </div>
 
-      <div className="mt-6 flex items-start gap-8">
-        {/* Sidebar (desktop) */}
-        <aside className="sticky top-24 hidden w-72 shrink-0 rounded-2xl border border-mist-200 bg-white p-5 shadow-sm lg:block">
-          <FilterSidebar filters={filters} onChange={(f) => { setFilters(f); setVisibleCount(PAGE_SIZE); }} onClear={clearFilters} />
-        </aside>
-
+      <div className="mt-6">
         {/* Results */}
-        <div className="min-w-0 flex-1">
-          {/* Search by name + Hotels / Apartments toggle */}
+        <div>
+          {/* Hotels / Apartments toggle — the name search lives in the search card above */}
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-            <label className="relative flex-1">
-              <span className="sr-only">Search by hotel or apartment name</span>
-              <Search className="pointer-events-none absolute left-4 top-1/2 h-4.5 w-4.5 -translate-y-1/2 text-slate-400" aria-hidden />
-              <input
-                type="search"
-                value={query}
-                onChange={(e) => {
-                  setQuery(e.target.value);
-                  setVisibleCount(PAGE_SIZE);
-                }}
-                placeholder="Search by hotel or apartment name — try “Lekki Crest”"
-                className="w-full rounded-full border border-mist-300 bg-white py-3 pl-11 pr-10 text-sm font-medium text-navy-900 shadow-sm outline-none placeholder:text-slate-400 focus:border-royal-600"
-              />
-              {query && (
-                <button
-                  type="button"
-                  aria-label="Clear name search"
-                  onClick={() => setQuery("")}
-                  className="absolute right-3 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full bg-mist-100 text-slate-500 hover:bg-mist-200"
-                >
-                  <X className="h-3.5 w-3.5" aria-hidden />
-                </button>
-              )}
-            </label>
             <div
               className="inline-flex shrink-0 rounded-full border border-mist-300 bg-white p-1 shadow-sm"
               role="tablist"
@@ -286,7 +256,7 @@ export function HotelsResults({
               <button
                 type="button"
                 onClick={() => setDrawerOpen(true)}
-                className="flex items-center gap-2 rounded-full border border-mist-300 bg-white px-4 py-2.5 text-sm font-semibold text-navy-900 transition-colors hover:border-royal-600 hover:text-royal-600 lg:hidden"
+                className="flex items-center gap-2 rounded-full border border-mist-300 bg-white px-4 py-2.5 text-sm font-semibold text-navy-900 transition-colors hover:border-royal-600 hover:text-royal-600"
               >
                 <SlidersHorizontal className="h-4 w-4" aria-hidden />
                 Filters
@@ -453,9 +423,9 @@ export function HotelsResults({
         </div>
       </div>
 
-      {/* Filter drawer (mobile) */}
+      {/* Filter drawer — all screen sizes: the full sidebar now lives here so the results stay uncluttered */}
       {drawerOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Filters">
+        <div className="fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label="Filters">
           <button
             type="button"
             aria-label="Close filters"
