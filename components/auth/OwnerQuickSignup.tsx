@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { getBrowserSupabase, isSupabaseConfigured } from "@/lib/supabase";
 import { api, fetchMyRole } from "@/components/owner/session";
+import { GoogleButton } from "@/components/auth/GoogleButton";
 import { isValidEmail, isValidUsername, usernameError } from "@/lib/ownerAuth";
 
 /**
@@ -472,7 +473,16 @@ export function OwnerQuickSignup() {
 
   if (view === "passwordless") {
     return (
-      <form onSubmit={handlePasswordless} className="mt-6 space-y-4" noValidate>
+      <div className="mt-6 space-y-4">
+        <GoogleButton role="hotel_owner" />
+        <div className="flex items-center gap-3" aria-hidden="true">
+          <span className="h-px flex-1 bg-mist-200" />
+          <span className="text-xs font-bold uppercase tracking-wide text-slate-400">
+            or with email
+          </span>
+          <span className="h-px flex-1 bg-mist-200" />
+        </div>
+        <form onSubmit={handlePasswordless} className="space-y-4" noValidate>
         <div>
           <label htmlFor="owner-email" className={labelCls}>
             Email address
@@ -528,12 +538,22 @@ export function OwnerQuickSignup() {
             Sign in with password
           </Link>
         </p>
-      </form>
+        </form>
+      </div>
     );
   }
 
   return (
-    <form onSubmit={handleRegister} className="mt-6 space-y-4" noValidate>
+    <div className="mt-6 space-y-4">
+      <GoogleButton role="hotel_owner" />
+      <div className="flex items-center gap-3" aria-hidden="true">
+        <span className="h-px flex-1 bg-mist-200" />
+        <span className="text-xs font-bold uppercase tracking-wide text-slate-400">
+          or with email
+        </span>
+        <span className="h-px flex-1 bg-mist-200" />
+      </div>
+      <form onSubmit={handleRegister} className="space-y-4" noValidate>
       <div>
         <label htmlFor="owner-username" className={labelCls}>
           Username
@@ -613,6 +633,7 @@ export function OwnerQuickSignup() {
           Sign in with email
         </button>
       </p>
-    </form>
+      </form>
+    </div>
   );
 }

@@ -23,13 +23,21 @@ export default async function AdminPage() {
             Hotel claims wait in the verification queue — only approved
             hotels go live for guests.
           </p>
-          <Link
-            href="/admin/claims"
-            className="flex items-center gap-1.5 rounded-full bg-navy-900 px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-royal-600"
-          >
-            <ShieldCheck className="h-4 w-4" aria-hidden />
-            Open the verification queue
-          </Link>
+          <div className="flex flex-wrap items-center gap-2">
+            <Link
+              href="/admin/registrations"
+              className="flex items-center gap-1.5 rounded-full border border-mist-300 bg-white px-4 py-2 text-sm font-bold text-navy-900 transition-colors hover:border-navy-900"
+            >
+              View registrations
+            </Link>
+            <Link
+              href="/admin/claims"
+              className="flex items-center gap-1.5 rounded-full bg-navy-900 px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-royal-600"
+            >
+              <ShieldCheck className="h-4 w-4" aria-hidden />
+              Open the verification queue
+            </Link>
+          </div>
         </div>
       </div>
       <AdminDashboard realBookings={realBookings} realEnquiries={realEnquiries} />

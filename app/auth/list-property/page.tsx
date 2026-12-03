@@ -15,8 +15,8 @@ export const metadata: Metadata = {
  * password — then a 6-digit code goes to the email; once verified the
  * owner picks one of two options: edit an existing hotel (claim it)
  * or register a new one. A returning owner can also sign in with
- * email only — a code, no password. The full Guest / Hotel owner
- * sign-up at /auth/signup stays as the guest path.
+ * email only — a code, no password. Guest registration lives at
+ * /auth/signup and is guest-only — hotel owners register only here.
  */
 export default function ListPropertyPage() {
   return (

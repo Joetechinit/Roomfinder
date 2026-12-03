@@ -4,7 +4,7 @@ import { AuthForm } from "@/components/auth/AuthForm";
 
 export const metadata: Metadata = {
   title: "Sign in — RoomFinder",
-  description: "Sign in to your RoomFinder account to see your bookings and saved hotels.",
+  description: "Sign in to your RoomFinder account to see your bookings.",
 };
 
 export default function LoginPage() {
@@ -14,7 +14,7 @@ export default function LoginPage() {
         <div className="rounded-3xl border border-mist-200 bg-white p-6 shadow-lg sm:p-8">
           <h1 className="text-2xl font-extrabold text-navy-900">Welcome back</h1>
           <p className="mt-1 text-sm text-slate-500">
-            Sign in to see your bookings and saved hotels.
+            Sign in to see your bookings.
           </p>
           <AuthForm mode="login" />
           <p className="mt-6 text-center text-sm text-slate-500">

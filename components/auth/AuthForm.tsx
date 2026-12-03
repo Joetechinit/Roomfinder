@@ -3,10 +3,17 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { getBrowserSupabase, isSupabaseConfigured } from "@/lib/supabase";
-import { cn } from "@/lib/utils";
+import { GoogleButton } from "@/components/auth/GoogleButton";
 
 /**
  * Sign-in / sign-up form (email + password, Supabase Auth).
+ *
+ * This form is for GUESTS only. Sign-up here always creates a guest
+ * account (role "customer") — there is no role choice on this page.
+ * Hotel owners register only at /auth/list-property (username, email,
+ * password, then a 6-digit email code), so the two sides can never be
+ * mixed up. Sign-in is shared: both roles sign in here, and the role
+ * comes from the profiles row.
  *
  * Sign-in is by email address only. An earlier version accepted a
  * username here and mapped it to an internal email — that scheme was
@@ -14,6 +21,10 @@ import { cn } from "@/lib/utils";
  * code; login and verification always use the real email now. Owners
  * who prefer no password sign in with an email code from
  * /auth/list-property instead.
+ *
+ * "Continue with Google" is on both modes (Supabase OAuth). A Google
+ * sign-in from this page creates a guest profile; from the owner
+ * page it creates a hotel owner profile — see GoogleButton.
  *
  * On sign-up a matching profiles row is created (id = auth user id,
  * role "customer"); on sign-in a missing profile row is created the
@@ -71,9 +82,6 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [accountType, setAccountType] = useState<"customer" | "hotel_owner">(
-    "customer"
-  );
   const [error, setError] = useState("");
   const [info, setInfo] = useState("");
   const [busy, setBusy] = useState(false);
@@ -113,8 +121,9 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
           return;
         }
         if (data.session?.user) {
-          await ensureProfile(data.session.user.id, fullName.trim(), accountType);
-          router.push(accountType === "hotel_owner" ? "/partner" : "/account");
+          // Guest sign-up always creates a guest account.
+          await ensureProfile(data.session.user.id, fullName.trim(), "customer");
+          router.push("/account");
           router.refresh();
         } else {
           // Email confirmation is on: no session until the link is clicked.
@@ -151,55 +160,16 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="mt-6 space-y-4" noValidate>
-      {mode === "signup" && (
-        <div>
-          <span className={labelCls}>I am joining as</span>
-          <div className="grid grid-cols-2 gap-3" role="radiogroup" aria-label="Account type">
-            <button
-              type="button"
-              role="radio"
-              aria-checked={accountType === "customer"}
-              onClick={() => setAccountType("customer")}
-              className={cn(
-                "rounded-2xl border-2 p-3 text-left transition-colors",
-                accountType === "customer"
-                  ? "border-royal-600 bg-royal-50"
-                  : "border-mist-300 bg-white hover:border-royal-600/50"
-              )}
-            >
-              <span className="block text-sm font-bold text-navy-900">Guest</span>
-              <span className="mt-0.5 block text-xs leading-snug text-slate-500">
-                I want to find and book stays.
-              </span>
-            </button>
-            <button
-              type="button"
-              role="radio"
-              aria-checked={accountType === "hotel_owner"}
-              onClick={() => setAccountType("hotel_owner")}
-              className={cn(
-                "rounded-2xl border-2 p-3 text-left transition-colors",
-                accountType === "hotel_owner"
-                  ? "border-royal-600 bg-royal-50"
-                  : "border-mist-300 bg-white hover:border-royal-600/50"
-              )}
-            >
-              <span className="block text-sm font-bold text-navy-900">Hotel owner</span>
-              <span className="mt-0.5 block text-xs leading-snug text-slate-500">
-                I want to list my hotel and get bookings.
-              </span>
-            </button>
-          </div>
-          {accountType === "hotel_owner" && (
-            <p className="mt-2 text-xs leading-relaxed text-slate-500">
-              After you sign up, claim your hotel or list it as new. Our team
-              visits and verifies every hotel in person before guests can see
-              or book it.
-            </p>
-          )}
-        </div>
-      )}
+    <div className="mt-6 space-y-4">
+      <GoogleButton role="customer" />
+      <div className="flex items-center gap-3" aria-hidden="true">
+        <span className="h-px flex-1 bg-mist-200" />
+        <span className="text-xs font-bold uppercase tracking-wide text-slate-400">
+          or with email
+        </span>
+        <span className="h-px flex-1 bg-mist-200" />
+      </div>
+      <form onSubmit={handleSubmit} className="space-y-4" noValidate>
       {mode === "signup" && (
         <div>
           <label htmlFor="auth-name" className={labelCls}>
@@ -265,6 +235,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
             ? "Create account"
             : "Sign in"}
       </button>
-    </form>
+      </form>
+    </div>
   );
 }
