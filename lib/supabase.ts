@@ -34,10 +34,23 @@ function requireEnv(name: string): string {
 
 export function getBrowserSupabase(): SupabaseClient {
   if (!browserClient) {
-    browserClient = createClient(
-      requireEnv("NEXT_PUBLIC_SUPABASE_URL"),
-      requireEnv("NEXT_PUBLIC_SUPABASE_ANON_KEY")
-    );
+    // Read the vars STATICALLY (process.env.NEXT_PUBLIC_...), never through
+    // requireEnv's dynamic process.env[name]. Turbopack inlines static
+    // references into the browser bundle at build time, but a dynamic lookup
+    // reads the browser process shim, whose env is empty — so the client was
+    // created with no URL/key and every sign-in failed with a generic error
+    // while isSupabaseConfigured() (static, folded to true) hid the cause.
+    const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+    const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+    if (!url || !anonKey) {
+      throw new Error(
+        `RoomFinder is not connected to Supabase yet: missing env var ${
+          !url ? "NEXT_PUBLIC_SUPABASE_URL" : "NEXT_PUBLIC_SUPABASE_ANON_KEY"
+        }. ` +
+          `Add it in Vercel (Project Settings > Environment Variables) or in .env.local.`
+      );
+    }
+    browserClient = createClient(url, anonKey);
   }
   return browserClient;
 }
