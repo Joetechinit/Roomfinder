@@ -54,7 +54,15 @@ export default async function DestinationPage({
     .filter((h) => h.area.toLowerCase().includes(area))
     .sort((a, b) => b.rating - a.rating)
     .slice(0, 4);
-  const related = destinations.filter((d) => d.slug !== destination.slug).slice(0, 4);
+  const related = destinations
+    .filter((d) => d.slug !== destination.slug)
+    .slice(0, 4)
+    .map((d) => ({
+      ...d,
+      propertiesCount: verified.filter((h) =>
+        h.area.toLowerCase().includes(d.slug.replace(/-/g, " ")),
+      ).length,
+    }));
 
   const travelInfo = [
     {

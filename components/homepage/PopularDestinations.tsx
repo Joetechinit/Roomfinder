@@ -2,8 +2,16 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { destinations } from "@/data/destinations";
 import { DestinationCard } from "@/components/destinations/DestinationCard";
+import { getProperties } from "@/lib/data";
 
-export function PopularDestinations() {
+export async function PopularDestinations() {
+  // The counts on the cards are verified hotels only — same rule as
+  // the destinations index: an area with no verified stay shows 0.
+  const verified = await getProperties();
+  const verifiedCount = (slug: string) => {
+    const area = slug.replace(/-/g, " ");
+    return verified.filter((h) => h.area.toLowerCase().includes(area)).length;
+  };
   return (
     <section
       className="bg-mist-50 py-20 sm:py-24"
@@ -33,7 +41,10 @@ export function PopularDestinations() {
 
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {destinations.map((d) => (
-            <DestinationCard key={d.slug} destination={d} />
+            <DestinationCard
+              key={d.slug}
+              destination={{ ...d, propertiesCount: verifiedCount(d.slug) }}
+            />
           ))}
         </div>
       </div>
