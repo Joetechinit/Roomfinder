@@ -10,7 +10,7 @@ export function DestinationCard({ destination }: { destination: Destination }) {
   return (
     <Link
       href={`/destinations/${destination.slug}`}
-      className="group relative block h-64 overflow-hidden rounded-2xl shadow-sm transition-shadow hover:shadow-xl"
+      className="group relative block h-64 overflow-hidden rounded-3xl shadow-sm transition-shadow hover:shadow-xl"
     >
       <Image
         src={destination.image}

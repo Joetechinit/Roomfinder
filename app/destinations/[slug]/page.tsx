@@ -105,7 +105,7 @@ export default async function DestinationPage({
             </h2>
             <p className="mt-4 text-lg leading-relaxed text-slate-700">{destination.intro}</p>
             <Link
-              href={`/hotels?destination=${encodeURIComponent(destination.name)}`}
+              href={`/hotels?q=${encodeURIComponent(destination.name)}`}
               className="mt-6 inline-flex items-center gap-2 rounded-full bg-royal-600 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-royal-700"
             >
               See hotels in {destination.name}
@@ -142,7 +142,7 @@ export default async function DestinationPage({
               </p>
             </div>
             <Link
-              href={`/hotels?destination=${encodeURIComponent(destination.name)}`}
+              href={`/hotels?q=${encodeURIComponent(destination.name)}`}
               className="flex items-center gap-1.5 rounded-full border border-mist-300 bg-white px-4 py-2.5 text-sm font-semibold text-navy-900 transition-colors hover:border-navy-900"
             >
               All hotels in {destination.name}

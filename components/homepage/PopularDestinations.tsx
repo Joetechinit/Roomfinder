@@ -6,7 +6,7 @@ import { DestinationCard } from "@/components/destinations/DestinationCard";
 export function PopularDestinations() {
   return (
     <section
-      className="bg-mist-50 py-16 sm:py-20"
+      className="bg-mist-50 py-20 sm:py-24"
       aria-labelledby="destinations-heading"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -21,10 +21,6 @@ export function PopularDestinations() {
             >
               Explore Lagos
             </h2>
-            <p className="mt-2 max-w-xl text-slate-600">
-              From the beaches of Lekki to the calm streets of Ikoyi — find a
-              stay in the Lagos area that fits your trip.
-            </p>
           </div>
           <Link
             href="/destinations"

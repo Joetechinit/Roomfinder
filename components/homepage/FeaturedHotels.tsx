@@ -21,7 +21,7 @@ export function FeaturedHotels({ hotels }: { hotels: Hotel[] }) {
   }, [hotels, tab]);
 
   return (
-    <section className="bg-white py-16 sm:py-20" aria-labelledby="featured-hotels-heading">
+    <section className="bg-white py-20 sm:py-24" aria-labelledby="featured-hotels-heading">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
@@ -34,10 +34,6 @@ export function FeaturedHotels({ hotels }: { hotels: Hotel[] }) {
             >
               Featured stays in Lagos
             </h2>
-            <p className="mt-2 max-w-xl text-slate-600">
-              Top-rated hotels and apartments across Lagos, chosen for
-              comfort, location and value.
-            </p>
           </div>
           <Link
             href="/hotels"

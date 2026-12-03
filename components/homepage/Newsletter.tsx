@@ -43,8 +43,7 @@ export function Newsletter() {
               Get the best stays in your inbox
             </h2>
             <p className="mx-auto mt-2 max-w-lg text-white/85">
-              One email a week: new hotels, weekend deals and travel guides
-              for Nigeria. No spam, unsubscribe anytime.
+              One email a week — new stays and weekend deals. No spam.
             </p>
 
             {subscribed ? (

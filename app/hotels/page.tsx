@@ -6,9 +6,9 @@ import { PropertySearch } from "@/components/hotels/PropertySearch";
 import { getProperties } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: "Find Hotels & Apartments in Lagos — RoomFinder",
+  title: "Hotels in Lagos — RoomFinder",
   description:
-    "Search hotels and apartments in Lagos by area, name or budget. Filter by price, stars, rating and amenities.",
+    "Find a hotel or apartment in Lagos with one search — type a name, an area like Lekki or Ikoyi, or a budget like ₦100k.",
 };
 
 function first(value: string | string[] | undefined): string {
@@ -18,6 +18,28 @@ function first(value: string | string[] | undefined): string {
 function num(value: string | string[] | undefined, fallback: number): number {
   const parsed = parseInt(first(value), 10);
   return Number.isNaN(parsed) ? fallback : parsed;
+}
+
+/**
+ * The smart search takes one `q` param. Older links still use the
+ * three-field params (name / destination / maxPrice) or a stay type —
+ * fold them into one query string so every old link keeps working
+ * through the same parser.
+ */
+function legacyQuery(params: Record<string, string | string[] | undefined>): string {
+  const parts: string[] = [];
+  const name = first(params.name);
+  if (name) parts.push(name);
+  const destination = first(params.destination);
+  if (destination) parts.push(destination);
+  const maxPrice = num(params.maxPrice, 0);
+  if (maxPrice > 0) {
+    parts.push(
+      maxPrice >= 1000 ? `₦${Math.round(maxPrice / 1000)}k` : `₦${maxPrice}`
+    );
+  }
+  if (first(params.type) === "Apartment") parts.push("apartments");
+  return parts.join(" ");
 }
 
 /**
@@ -31,38 +53,19 @@ async function HotelsResultsLoader({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const params = await searchParams;
-  const destination = first(params.destination);
-  const name = first(params.name);
-  const maxPriceRaw = num(params.maxPrice, 0);
-  const maxPrice = maxPriceRaw > 0 ? Math.min(maxPriceRaw, 250000) : 0;
+  const query = first(params.q) || legacyQuery(params);
   const allHotels = await getProperties();
   // The key remounts the results (and the search card below) whenever a
-  // search changes the params — client state starts fresh from the URL.
-  const key = `${destination}|${first(params.type)}|${name}|${maxPrice}`;
+  // search changes the query — client state starts fresh from the URL.
+  const key = query;
   return (
     <>
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="relative z-10 -mt-6">
-          <PropertySearch
-            key={key}
-            initialName={name}
-            initialDestination={destination}
-            initialMaxPrice={maxPrice}
-          />
+          <PropertySearch key={key} initialQuery={query} />
         </div>
       </div>
-      <HotelsResults
-        key={key}
-        hotels={allHotels}
-        destination={destination}
-        checkIn={first(params.checkIn)}
-        checkOut={first(params.checkOut)}
-        guests={num(params.guests, 2)}
-        rooms={num(params.rooms, 1)}
-        initialType={first(params.type)}
-        initialQuery={name}
-        initialMaxPrice={maxPrice}
-      />
+      <HotelsResults key={key} hotels={allHotels} initialQuery={query} />
     </>
   );
 }
@@ -70,14 +73,14 @@ async function HotelsResultsLoader({
 function ResultsSkeleton() {
   return (
     <div className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8" aria-busy="true">
-      <div className="mt-6 animate-pulse rounded-2xl border border-mist-200 bg-white p-5 shadow-sm">
+      <div className="mt-6 animate-pulse rounded-3xl border border-mist-200 bg-white p-5 shadow-sm">
         <div className="h-6 w-72 max-w-full rounded-full bg-mist-100" />
         <div className="mt-3 h-4 w-96 max-w-full rounded-full bg-mist-100" />
       </div>
       <div className="mt-6 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
         {[0, 1, 2, 3, 4, 5].map((i) => (
-          <div key={i} className="animate-pulse overflow-hidden rounded-2xl border border-mist-200 bg-white shadow-sm">
-            <div className="h-52 bg-mist-100" />
+          <div key={i} className="animate-pulse overflow-hidden rounded-3xl border border-mist-200 bg-white shadow-sm">
+            <div className="h-56 bg-mist-100" />
             <div className="space-y-3 p-5">
               <div className="h-5 w-3/4 rounded-full bg-mist-100" />
               <div className="h-4 w-1/2 rounded-full bg-mist-100" />
@@ -101,14 +104,14 @@ export default function HotelsPage({
 }) {
   return (
     <main className="min-h-screen bg-mist-50">
-      <div className="bg-navy-900 py-8">
+      <div className="bg-navy-900 pb-12 pt-10 sm:pt-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h1 className="text-2xl font-extrabold text-white sm:text-3xl">
+          <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
             Hotels &amp; apartments in Lagos
           </h1>
-          <p className="mt-1 text-sm text-white/70">
-            Search by area, hotel name or budget — then book the stay that
-            fits you.
+          <span className="mt-4 block h-1 w-12 rounded-full bg-gold-500" aria-hidden />
+          <p className="mt-3 text-sm text-white/70 sm:text-base">
+            One search finds it — a name, an area or a budget.
           </p>
         </div>
       </div>

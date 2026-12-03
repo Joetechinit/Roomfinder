@@ -23,9 +23,18 @@ export async function generateMetadata({
   if (!hotel) {
     return { title: "Hotel not found — RoomFinder" };
   }
+  const description = `${hotel.name} — a ${hotel.stars}-star ${hotel.type.toLowerCase()} stay in ${hotel.area}, Lagos. Rated ${hotel.rating.toFixed(1)}/10 from ${hotel.reviewsCount.toLocaleString()} guest reviews. From ₦${hotel.pricePerNight.toLocaleString()} per night (demonstration data).`;
   return {
-    title: `${hotel.name} — ${hotel.area}, ${hotel.city} | RoomFinder`,
-    description: `${hotel.name}: a ${hotel.stars}-star ${hotel.type.toLowerCase()} stay in ${hotel.area}, ${hotel.city}. Rated ${hotel.rating.toFixed(1)} by guests. Prices from ₦${hotel.pricePerNight.toLocaleString()} per night (demonstration data).`,
+    title: `${hotel.name}, ${hotel.area}, Lagos — RoomFinder`,
+    description,
+    alternates: { canonical: `/hotels/${hotel.slug}` },
+    openGraph: {
+      title: `${hotel.name}, ${hotel.area}, Lagos — RoomFinder`,
+      description,
+      url: `/hotels/${hotel.slug}`,
+      images: [{ url: hotel.image, alt: hotel.name }],
+      type: "website",
+    },
   };
 }
 
@@ -54,8 +63,41 @@ export default async function HotelDetailsPage({
     })
     .slice(0, 3);
 
+  // Structured data for search engines — room prices set the range.
+  const roomPrices = rooms.map((r) => r.pricePerNight);
+  const minPrice = roomPrices.length > 0 ? Math.min(...roomPrices) : hotel.pricePerNight;
+  const maxPrice = roomPrices.length > 0 ? Math.max(...roomPrices) : hotel.pricePerNight;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Hotel",
+    name: hotel.name,
+    description: hotel.description,
+    image: hotel.image,
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: hotel.area,
+      addressRegion: "Lagos",
+      addressCountry: "NG",
+    },
+    priceRange: `₦${minPrice.toLocaleString()} - ₦${maxPrice.toLocaleString()}`,
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue: hotel.rating,
+      reviewCount: hotel.reviewsCount,
+      bestRating: 10,
+    },
+    starRating: {
+      "@type": "Rating",
+      ratingValue: hotel.stars,
+    },
+  };
+
   return (
     <main className="min-h-screen bg-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <HotelDetails
         hotel={hotel}
         rooms={rooms}

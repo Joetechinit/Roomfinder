@@ -4,7 +4,6 @@ import { Hero } from "@/components/homepage/Hero";
 import { PropertySearch } from "@/components/hotels/PropertySearch";
 import { PopularDestinations } from "@/components/homepage/PopularDestinations";
 import { FeaturedHotels } from "@/components/homepage/FeaturedHotels";
-import { PromoBanner } from "@/components/homepage/PromoBanner";
 import { Newsletter } from "@/components/homepage/Newsletter";
 import { getProperties } from "@/lib/data";
 
@@ -42,7 +41,6 @@ export default async function Home() {
           </Link>
         </div>
       </section>
-      <PromoBanner />
       <Newsletter />
     </>
   );

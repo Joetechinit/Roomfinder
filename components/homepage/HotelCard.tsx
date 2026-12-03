@@ -86,9 +86,9 @@ export function HotelCard({ hotel }: { hotel: Hotel }) {
   };
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-2xl border border-mist-200 bg-white shadow-sm transition-all hover:-translate-y-1 hover:shadow-xl hover:shadow-navy-900/10">
+    <article className="group flex flex-col overflow-hidden rounded-3xl border border-mist-200 bg-white shadow-sm transition-all hover:-translate-y-1 hover:shadow-2xl hover:shadow-navy-900/10">
       {/* Image */}
-      <div className="relative h-52 overflow-hidden">
+      <div className="relative h-56 overflow-hidden">
         <Image
           src={hotel.image}
           alt={hotel.name}
