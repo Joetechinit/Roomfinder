@@ -14,7 +14,8 @@ export default function SignupPage() {
         <div className="rounded-3xl border border-mist-200 bg-white p-6 shadow-lg sm:p-8">
           <h1 className="text-2xl font-extrabold text-navy-900">Create your account</h1>
           <p className="mt-1 text-sm text-slate-500">
-            One account for your bookings and saved hotels — free, no card needed.
+            One account for your bookings and saved hotels — or for listing
+            your hotel, free, no card needed.
           </p>
           <AuthForm mode="signup" />
           <p className="mt-6 text-center text-sm text-slate-500">

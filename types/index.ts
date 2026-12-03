@@ -5,6 +5,21 @@ export type AccommodationType =
   | "Apartment"
   | "Boutique";
 
+/** Verification state of a property on RoomFinder. Guests only ever
+ *  see `verified` properties; every other state is owner/admin only.
+ *  `unclaimed` is the starting state for real hotels added by the
+ *  RoomFinder team; demo listings count as `verified`. */
+export type VerificationStatus =
+  | "unclaimed"
+  | "claim_requested"
+  | "verifying"
+  | "verified"
+  | "rejected";
+
+/** Account role. `hotel_owner` lists and manages properties;
+ *  `admin` is Joel and his team; everyone else is a `customer`. */
+export type UserRole = "customer" | "hotel_owner" | "admin";
+
 export interface Hotel {
   id: number;
   slug: string;
@@ -19,6 +34,51 @@ export interface Hotel {
   type: AccommodationType;
   facilities: string[];
   description: string;
+  /** Verification state. Undefined on demo data — demo counts as verified. */
+  verificationStatus?: VerificationStatus;
+  /** Extra photos, cover first. Undefined on demo data — the detail
+   *  page falls back to the cover + room photos. */
+  photos?: string[];
+  /** Owner-written house policies. Empty on demo data — the site-wide
+   *  defaults apply. */
+  policies?: string;
+  /** Street address. Undefined on demo data. */
+  address?: string;
+}
+
+/** One claim on a property — an owner proving the hotel is theirs. */
+export interface Claim {
+  id: string;
+  propertyId: string;
+  propertySlug: string;
+  propertyName: string;
+  kind: "existing" | "new";
+  claimantId: string;
+  claimantName: string;
+  claimantPhone: string;
+  proofText: string;
+  proofUrl: string;
+  status: "pending" | "verifying" | "approved" | "rejected";
+  adminNotes: string;
+  createdAt: string; // ISO timestamp
+}
+
+/** One photo of a property, in display order. */
+export interface PropertyPhoto {
+  id: string;
+  propertyId: string;
+  url: string;
+  sortOrder: number;
+  isPrimary: boolean;
+}
+
+/** A property's payout bank details — admin and the owning owner
+ *  only. Never shown to guests or other owners. */
+export interface PayoutDetails {
+  propertyId: string;
+  bankName: string;
+  accountNumber: string;
+  accountName: string;
 }
 
 /** An event hall for hire in Lagos (demonstration data). */

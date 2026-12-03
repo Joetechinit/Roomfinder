@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hotels } from "@/data/hotels";
-import { getProperties, getPropertyBySlug, getRoomsForProperty } from "@/lib/data";
+import {
+  getProperties,
+  getPropertyBySlug,
+  getPropertyPhotos,
+  getRoomsForProperty,
+} from "@/lib/data";
 
 /** Live data on every request — see lib/data.ts (connection()). */
 export const instant = false;
@@ -53,6 +58,11 @@ export default async function HotelDetailsPage({
   const rooms = await getRoomsForProperty(hotel);
   const reviews = getReviewsForHotel(hotel.slug);
   const attractions = getAttractionsForCity(hotel.area);
+  const photos = await getPropertyPhotos(hotel.slug);
+  // Demo stays carry no status and count as verified.
+  const verified =
+    hotel.verificationStatus === undefined ||
+    hotel.verificationStatus === "verified";
   const allProperties = await getProperties();
   const similar = allProperties
     .filter((h) => h.slug !== hotel.slug)
@@ -104,6 +114,8 @@ export default async function HotelDetailsPage({
         reviews={reviews}
         attractions={attractions}
         similar={similar}
+        photos={photos}
+        verified={verified}
       />
     </main>
   );

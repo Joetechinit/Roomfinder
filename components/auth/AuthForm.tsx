@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { getBrowserSupabase, isSupabaseConfigured } from "@/lib/supabase";
+import { cn } from "@/lib/utils";
 
 /**
  * Sign-in / sign-up form (email + password, Supabase Auth).
@@ -19,7 +20,11 @@ const inputCls =
 const labelCls =
   "mb-1.5 block text-xs font-bold uppercase tracking-wide text-slate-500";
 
-async function ensureProfile(userId: string, fullName: string): Promise<void> {
+async function ensureProfile(
+  userId: string,
+  fullName: string,
+  role: "customer" | "hotel_owner" = "customer"
+): Promise<void> {
   try {
     const supabase = getBrowserSupabase();
     const { data } = await supabase
@@ -31,11 +36,26 @@ async function ensureProfile(userId: string, fullName: string): Promise<void> {
       await supabase.from("profiles").insert({
         id: userId,
         full_name: fullName || null,
-        role: "customer",
+        role,
       });
     }
   } catch {
     // Profile creation must never block sign-in.
+  }
+}
+
+/** The role on a user's profiles row, for the post-sign-in landing page. */
+async function roleForUser(userId: string): Promise<string | null> {
+  try {
+    const supabase = getBrowserSupabase();
+    const { data } = await supabase
+      .from("profiles")
+      .select("role")
+      .eq("id", userId)
+      .maybeSingle();
+    return (data as { role?: string } | null)?.role ?? null;
+  } catch {
+    return null;
   }
 }
 
@@ -44,6 +64,9 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [accountType, setAccountType] = useState<"customer" | "hotel_owner">(
+    "customer"
+  );
   const [error, setError] = useState("");
   const [info, setInfo] = useState("");
   const [busy, setBusy] = useState(false);
@@ -82,8 +105,8 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
           return;
         }
         if (data.session?.user) {
-          await ensureProfile(data.session.user.id, fullName.trim());
-          router.push("/account");
+          await ensureProfile(data.session.user.id, fullName.trim(), accountType);
+          router.push(accountType === "hotel_owner" ? "/partner" : "/account");
           router.refresh();
         } else {
           // Email confirmation is on: no session until the link is clicked.
@@ -105,9 +128,12 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
           const name =
             typeof meta?.full_name === "string" ? meta.full_name : "";
           await ensureProfile(data.user.id, name);
+          const role = await roleForUser(data.user.id);
+          router.push(
+            role === "hotel_owner" ? "/partner" : role === "admin" ? "/admin" : "/account"
+          );
+          router.refresh();
         }
-        router.push("/account");
-        router.refresh();
       }
     } catch {
       setError("Something went wrong. Please try again.");
@@ -118,6 +144,54 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
 
   return (
     <form onSubmit={handleSubmit} className="mt-6 space-y-4" noValidate>
+      {mode === "signup" && (
+        <div>
+          <span className={labelCls}>I am joining as</span>
+          <div className="grid grid-cols-2 gap-3" role="radiogroup" aria-label="Account type">
+            <button
+              type="button"
+              role="radio"
+              aria-checked={accountType === "customer"}
+              onClick={() => setAccountType("customer")}
+              className={cn(
+                "rounded-2xl border-2 p-3 text-left transition-colors",
+                accountType === "customer"
+                  ? "border-royal-600 bg-royal-50"
+                  : "border-mist-300 bg-white hover:border-royal-600/50"
+              )}
+            >
+              <span className="block text-sm font-bold text-navy-900">Guest</span>
+              <span className="mt-0.5 block text-xs leading-snug text-slate-500">
+                I want to find and book stays.
+              </span>
+            </button>
+            <button
+              type="button"
+              role="radio"
+              aria-checked={accountType === "hotel_owner"}
+              onClick={() => setAccountType("hotel_owner")}
+              className={cn(
+                "rounded-2xl border-2 p-3 text-left transition-colors",
+                accountType === "hotel_owner"
+                  ? "border-royal-600 bg-royal-50"
+                  : "border-mist-300 bg-white hover:border-royal-600/50"
+              )}
+            >
+              <span className="block text-sm font-bold text-navy-900">Hotel owner</span>
+              <span className="mt-0.5 block text-xs leading-snug text-slate-500">
+                I want to list my hotel and get bookings.
+              </span>
+            </button>
+          </div>
+          {accountType === "hotel_owner" && (
+            <p className="mt-2 text-xs leading-relaxed text-slate-500">
+              After you sign up, claim your hotel or list it as new. Our team
+              visits and verifies every hotel in person before guests can see
+              or book it.
+            </p>
+          )}
+        </div>
+      )}
       {mode === "signup" && (
         <div>
           <label htmlFor="auth-name" className={labelCls}>

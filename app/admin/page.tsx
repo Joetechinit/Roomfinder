@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { ShieldCheck } from "lucide-react";
 import { AdminDashboard } from "@/components/dashboard/AdminDashboard";
 import { getAdminBookings, getHallEnquiries } from "@/lib/data";
 
@@ -13,5 +15,24 @@ export default async function AdminPage() {
     getAdminBookings(),
     getHallEnquiries(),
   ]);
-  return <AdminDashboard realBookings={realBookings} realEnquiries={realEnquiries} />;
+  return (
+    <>
+      <div className="border-b border-mist-200 bg-white">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
+          <p className="text-sm font-medium text-slate-600">
+            Hotel claims wait in the verification queue — only approved
+            hotels go live for guests.
+          </p>
+          <Link
+            href="/admin/claims"
+            className="flex items-center gap-1.5 rounded-full bg-navy-900 px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-royal-600"
+          >
+            <ShieldCheck className="h-4 w-4" aria-hidden />
+            Open the verification queue
+          </Link>
+        </div>
+      </div>
+      <AdminDashboard realBookings={realBookings} realEnquiries={realEnquiries} />
+    </>
+  );
 }

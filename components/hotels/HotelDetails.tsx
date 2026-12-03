@@ -44,6 +44,7 @@ import { cn } from "@/lib/utils";
 import { HotelCard } from "@/components/homepage/HotelCard";
 import { Gallery } from "@/components/hotels/Gallery";
 import { BookingCard } from "@/components/hotels/BookingCard";
+import { VerifiedBadge } from "@/components/claims/VerifiedBadge";
 
 const FACILITY_ICONS: Record<string, typeof Wifi> = {
   "Swimming pool": Waves,
@@ -90,15 +91,25 @@ export function HotelDetails({
   reviews,
   attractions,
   similar,
+  photos,
+  verified = true,
 }: {
   hotel: Hotel;
   rooms: Room[];
   reviews: Review[];
   attractions: Attraction[];
   similar: Hotel[];
+  /** Owner-uploaded photos, cover first. Falls back to the cover
+   *  plus room photos when the property has none yet. */
+  photos?: string[] | null;
+  /** Show the "Verified by RoomFinder" badge. Demo stays count as verified. */
+  verified?: boolean;
 }) {
   const [selectedRoom, setSelectedRoom] = useState<Room>(rooms[1] ?? rooms[0]);
-  const galleryImages = [hotel.image, ...rooms.map((r) => r.image)];
+  const galleryImages =
+    photos && photos.length > 0
+      ? photos
+      : [hotel.image, ...rooms.map((r) => r.image)];
   const averageRating =
     reviews.length > 0
       ? (reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length).toFixed(1)
@@ -132,6 +143,7 @@ export function HotelDetails({
             <span className="rounded-full bg-gold-100 px-3 py-1 text-xs font-bold uppercase tracking-wide text-gold-600">
               Demo property
             </span>
+            {verified && <VerifiedBadge />}
           </div>
           <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-600">
             <span className="flex items-center gap-0.5" aria-label={`${hotel.stars} star hotel`}>
@@ -169,6 +181,11 @@ export function HotelDetails({
           <section className="mt-10">
             <SectionHeading title={`About ${hotel.name}`} />
             <p className="text-base leading-relaxed text-slate-600">{hotel.description}</p>
+            {hotel.policies && (
+              <p className="mt-3 whitespace-pre-line text-base leading-relaxed text-slate-600">
+                {hotel.policies}
+              </p>
+            )}
             <p className="mt-3 text-base leading-relaxed text-slate-600">
               Guests enjoy a warm welcome, attentive service and easy access to the best of{" "}
               {hotel.city} — whether you are visiting for business, a family holiday or a

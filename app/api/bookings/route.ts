@@ -106,6 +106,25 @@ export async function POST(request: Request) {
       return error("We could not find that hotel.", 400);
     }
 
+    // Guests may only book verified hotels. The check is best-effort:
+    // before migration 002 runs there is no verification_status
+    // column, so a failed check means "not set up yet" and booking
+    // proceeds — the hotel detail page already hides unclaimed stays.
+    try {
+      const { data: statusRow } = await supabase
+        .from("properties")
+        .select("verification_status")
+        .eq("id", (property as { id: string }).id)
+        .maybeSingle();
+      const status = (statusRow as { verification_status?: string } | null)
+        ?.verification_status;
+      if (status && status !== "verified") {
+        return error("That hotel is not open for bookings yet.", 400);
+      }
+    } catch {
+      // Column missing (pre-migration) — proceed.
+    }
+
     const { data: room, error: roomError } = await supabase
       .from("rooms")
       .select("id,slug,price_per_night")

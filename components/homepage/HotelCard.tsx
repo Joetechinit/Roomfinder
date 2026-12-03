@@ -7,6 +7,7 @@ import { Heart, MapPin, Star } from "lucide-react";
 import type { Hotel } from "@/types";
 import { formatNaira } from "@/lib/utils";
 import { cn } from "@/lib/utils";
+import { VerifiedBadge } from "@/components/claims/VerifiedBadge";
 
 const FAVOURITES_KEY = "roomfinder-favourites";
 const FAVOURITES_EVENT = "roomfinder:favourites-changed";
@@ -71,6 +72,11 @@ export function HotelCard({ hotel }: { hotel: Hotel }) {
     () => EMPTY_FAVOURITES
   );
   const favourite = favourites.includes(hotel.slug);
+  // Demo data carries no status and counts as verified; a live
+  // property shows the badge only once it is verified.
+  const verified =
+    hotel.verificationStatus === undefined ||
+    hotel.verificationStatus === "verified";
 
   const toggleFavourite = () => {
     const saved = readFavourites();
@@ -120,6 +126,11 @@ export function HotelCard({ hotel }: { hotel: Hotel }) {
           ))}
           <span className="sr-only">{hotel.stars} star {hotel.type === "Apartment" ? "apartment" : "hotel"}</span>
         </span>
+        {verified && (
+          <span className="absolute bottom-3 right-3">
+            <VerifiedBadge className="shadow-sm" />
+          </span>
+        )}
       </div>
 
       {/* Body */}
