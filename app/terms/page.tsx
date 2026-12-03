@@ -80,16 +80,10 @@ export default function TermsPage() {
       <PageHero
         eyebrow="Terms of Service"
         title="The rules, in plain language."
-        intro="How RoomFinder works, what you agree to when you book, and what we promise in return. Last updated 2 December 2026."
+        intro="How RoomFinder works, what you agree to when you book, and what we promise in return. Last updated 3 December 2026."
       />
 
       <div className="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:px-8">
-        <p className="rounded-xl border border-gold-100 bg-gold-100/60 px-4 py-3 text-sm leading-relaxed text-navy-900">
-          Demonstration legal text: this page is a readable example written
-          for the RoomFinder frontend demo. It is not legal advice and does
-          not create a binding agreement.
-        </p>
-
         <div className="mt-10 space-y-10">
           {SECTIONS.map((s) => (
             <section key={s.title}>

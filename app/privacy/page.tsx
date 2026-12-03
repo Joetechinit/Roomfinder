@@ -48,7 +48,7 @@ const SECTIONS = [
     title: "6. Your rights",
     body: [
       "You can ask us at any time to show you the personal information we hold about you, correct it, or delete your account. You can also ask us to stop sending you marketing messages — every marketing email includes an unsubscribe link.",
-      "To make any of these requests, email hello@roomfinder.ng or use the contact form. We will respond within 30 days.",
+      "To make any of these requests, email info@joetech360.ng or use the contact form. We will respond within 30 days.",
     ],
   },
   {
@@ -71,14 +71,17 @@ export default function PrivacyPage() {
       <PageHero
         eyebrow="Privacy Policy"
         title="Your information, handled with care."
-        intro="What we collect when you search and book, why we need it, and the choices you have. Last updated 2 December 2026."
+        intro="What we collect when you search and book, why we need it, and the choices you have. Last updated 3 December 2026."
       />
 
       <div className="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:px-8">
         <p className="rounded-xl border border-gold-100 bg-gold-100/60 px-4 py-3 text-sm leading-relaxed text-navy-900">
-          Demonstration legal text: this page is a readable example written
-          for the RoomFinder frontend demo. It is not legal advice. In this
-          demo, no personal information is collected or stored at all.
+          RoomFinder collects the details you give us when you create an
+          account or book — your name, email address and phone number, and
+          your booking details. If you sign in with Google, we receive your
+          name and email address from Google. We do not store card details;
+          payments go through a licensed payment provider. We do not sell
+          your personal information.
         </p>
 
         <div className="mt-10 space-y-10">
@@ -100,7 +103,7 @@ export default function PrivacyPage() {
           <div>
             <h2 className="text-xl font-extrabold">Questions about your privacy?</h2>
             <p className="mt-1 text-sm leading-relaxed text-white/75">
-              Email hello@roomfinder.ng or send us a message — we will answer.
+              Email info@joetech360.ng or send us a message — we will answer.
             </p>
           </div>
           <Link
