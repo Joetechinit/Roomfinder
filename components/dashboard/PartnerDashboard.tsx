@@ -173,14 +173,6 @@ const SECTION_META: Record<string, { title: string; subtitle: string }> = {
     title: "Reservations",
     subtitle: "Every booking at your property — demonstration data.",
   },
-  earnings: {
-    title: "Earnings overview",
-    subtitle: "Monthly earnings and bookings — demonstration figures.",
-  },
-  analytics: {
-    title: "Analytics",
-    subtitle: "Where your bookings come from and which rooms perform best (demo).",
-  },
   settings: {
     title: "Account settings",
     subtitle: "Payout details for your property (demo only).",
@@ -195,8 +187,6 @@ const NAV_ITEMS: DashboardNavItem[] = [
   { id: "prices", label: "Manage room prices", icon: Tag },
   { id: "availability", label: "Manage availability", icon: CalendarDays },
   { id: "reservations", label: "Reservations", icon: ClipboardList },
-  { id: "earnings", label: "Earnings overview", icon: Wallet },
-  { id: "analytics", label: "Analytics", icon: BarChart3 },
   { id: "settings", label: "Account settings", icon: Settings },
 ];
 
@@ -301,12 +291,6 @@ export function PartnerDashboard({
   const [payoutError, setPayoutError] = useState("");
   const [payoutSaved, setPayoutSaved] = useState(false);
 
-  /* ----- Derived demo figures ----- */
-  const december = demoMonthlyEarnings[demoMonthlyEarnings.length - 1];
-  const totalBookings = demoMonthlyEarnings.reduce((sum, m) => sum + m.bookings, 0);
-  const totalEarnings = demoMonthlyEarnings.reduce((sum, m) => sum + m.earnings, 0);
-  const lastSixMonths = demoMonthlyEarnings.slice(-6);
-
   const upcomingReservations = reservations
     .filter((r) => today !== "" && r.checkIn >= today && r.status !== "Cancelled")
     .sort((a, b) => (a.checkIn < b.checkIn ? -1 : a.checkIn > b.checkIn ? 1 : 0));
@@ -321,10 +305,6 @@ export function PartnerDashboard({
       r.reference.toLowerCase().includes(q);
     return statusOk && queryOk;
   });
-
-  const deluxeRoom = rooms.find((r) => r.name === "Deluxe Room") ?? rooms[0];
-  const deluxeReservations = reservations.filter((r) => r.roomName === "Deluxe Room");
-  const deluxeEarnings = deluxeReservations.reduce((sum, r) => sum + r.total, 0);
 
   const photoPreviewValid = /^https?:\/\/.+\..+/.test(formPhotoUrl.trim());
 
@@ -476,49 +456,10 @@ export function PartnerDashboard({
         <div className="space-y-6">
           <DemoNote text="Demonstration dashboard — all figures, reservations and properties are examples. Nothing here is a real booking or a real payout." />
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <StatCard icon={Percent} label="Occupancy" value="72%" sub="this month, demo" tone="royal" />
-            <StatCard
-              icon={Wallet}
-              label="Earnings this month"
-              value={formatNaira(december.earnings)}
-              sub={`${december.month} · ${december.bookings} bookings (demo)`}
-              tone="green"
-            />
-            <StatCard
-              icon={ClipboardList}
-              label="Total bookings"
-              value={String(totalBookings)}
-              sub="Jan–Dec 2026 (demo)"
-              tone="navy"
-            />
-            <StatCard
-              icon={Star}
-              label="Average rating"
-              value="8.7"
-              sub="864 guest reviews"
-              tone="gold"
-            />
-          </div>
-
-          <div className="grid gap-6 lg:grid-cols-5">
-            <SectionCard
-              title="Earnings — last 6 months"
-              subtitle="Demonstration earnings."
-              className="lg:col-span-3"
-            >
-              <BarChart
-                data={lastSixMonths.map((m) => ({ label: m.month, value: m.earnings }))}
-                format={formatNairaCompact}
-                highlightIndex={lastSixMonths.length - 1}
-              />
-            </SectionCard>
-
-            <SectionCard
-              title="Next reservations"
-              subtitle="Upcoming demo stays at Lekki Crest Hotel."
-              className="lg:col-span-2"
-              action={
+          <SectionCard
+            title="Next reservations"
+            subtitle="Upcoming demo stays at Lekki Crest Hotel."
+            action={
                 <button
                   type="button"
                   onClick={() => goTo("reservations")}
@@ -552,7 +493,6 @@ export function PartnerDashboard({
                 </ul>
               )}
             </SectionCard>
-          </div>
 
           <SectionCard title="Quick actions" subtitle="Jump to the tools you use most.">
             <div className="flex flex-wrap gap-3">
@@ -1188,117 +1128,6 @@ export function PartnerDashboard({
             </div>
           )}
         </SectionCard>
-      )}
-
-      {/* ---------- EARNINGS OVERVIEW ---------- */}
-      {activeId === "earnings" && (
-        <div className="space-y-6">
-          <SectionCard title="Earnings — Jan–Dec 2026" subtitle="Demonstration earnings for Lekki Crest Hotel.">
-            <BarChart
-              data={demoMonthlyEarnings.map((m) => ({ label: m.month, value: m.earnings }))}
-              format={formatNairaCompact}
-              highlightIndex={demoMonthlyEarnings.length - 1}
-            />
-          </SectionCard>
-          <SectionCard title="Monthly breakdown" subtitle="Earnings and bookings per month (demo).">
-            <div className="overflow-x-auto">
-              <table className="w-full min-w-120 text-left text-sm">
-                <thead>
-                  <tr className="border-b border-mist-200 text-xs uppercase tracking-wide text-slate-500">
-                    <th className="py-3 pr-3 font-bold">Month</th>
-                    <th className="py-3 pr-3 font-bold">Earnings</th>
-                    <th className="py-3 font-bold">Bookings</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {demoMonthlyEarnings.map((m) => (
-                    <tr key={m.month} className="border-b border-mist-100 last:border-0">
-                      <td className="py-2.5 pr-3 font-bold text-navy-900">{m.month}</td>
-                      <td className="py-2.5 pr-3 text-slate-600">{formatNaira(m.earnings)}</td>
-                      <td className="py-2.5 text-slate-600">{m.bookings}</td>
-                    </tr>
-                  ))}
-                </tbody>
-                <tfoot>
-                  <tr className="border-t-2 border-mist-200 font-extrabold text-navy-900">
-                    <td className="py-3 pr-3">Total</td>
-                    <td className="py-3 pr-3">{formatNaira(totalEarnings)}</td>
-                    <td className="py-3">{totalBookings}</td>
-                  </tr>
-                </tfoot>
-              </table>
-            </div>
-            <p className="mt-4 flex items-start gap-2 rounded-xl bg-gold-100 px-4 py-3 text-xs font-semibold leading-relaxed text-gold-600">
-              <Banknote className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
-              Payouts are demo figures — these earnings are examples only, not real money paid out.
-            </p>
-          </SectionCard>
-        </div>
-      )}
-
-      {/* ---------- ANALYTICS ---------- */}
-      {activeId === "analytics" && (
-        <div className="space-y-6">
-          <div className="grid gap-6 lg:grid-cols-2">
-            <SectionCard title="Occupancy by room type" subtitle="Share of nights booked, demo figures.">
-              <ShareBars
-                data={[
-                  { label: "Deluxe Room", value: 78, sub: "% occupancy" },
-                  { label: "Standard Room", value: 64, sub: "% occupancy" },
-                  { label: "Executive Suite", value: 52, sub: "% occupancy" },
-                ]}
-                format={(v) => `${v}%`}
-              />
-            </SectionCard>
-            <SectionCard title="Where bookings come from" subtitle="Demo booking sources.">
-              <ShareBars
-                data={demoBookingSources.map((s) => ({
-                  label: s.source,
-                  value: s.bookings,
-                  sub: `${s.share}%`,
-                }))}
-                format={(v) => `${v} bookings`}
-              />
-            </SectionCard>
-          </div>
-
-          <SectionCard title="Top-performing room" subtitle="Most booked room type at Lekki Crest Hotel (demo).">
-            <div className="flex flex-col gap-5 sm:flex-row">
-              <div className="relative h-44 w-full shrink-0 overflow-hidden rounded-2xl sm:w-64">
-                <Image
-                  src={deluxeRoom.image}
-                  alt={deluxeRoom.name}
-                  fill
-                  sizes="(max-width: 640px) 100vw, 256px"
-                  className="object-cover"
-                />
-              </div>
-              <div className="flex flex-1 flex-col justify-center">
-                <p className="flex items-center gap-2 text-lg font-extrabold text-navy-900">
-                  <TrendingUp className="h-5 w-5 text-royal-600" aria-hidden />
-                  Deluxe Room
-                </p>
-                <p className="mt-1 text-sm text-slate-500">
-                  {deluxeRoom.description}
-                </p>
-                <div className="mt-4 flex flex-wrap gap-3">
-                  <span className="rounded-xl bg-mist-100 px-3 py-2 text-sm font-bold text-navy-900">
-                    {deluxeReservations.length} demo bookings
-                  </span>
-                  <span className="rounded-xl bg-mist-100 px-3 py-2 text-sm font-bold text-navy-900">
-                    {formatNaira(deluxeEarnings)} demo earnings
-                  </span>
-                  <span className="rounded-xl bg-royal-50 px-3 py-2 text-sm font-bold text-royal-600">
-                    78% occupancy
-                  </span>
-                </div>
-                <p className="mt-3 text-xs text-slate-500">
-                  Bookings and earnings counted from the demonstration reservations on this dashboard.
-                </p>
-              </div>
-            </div>
-          </SectionCard>
-        </div>
       )}
 
       {/* ---------- ACCOUNT SETTINGS ---------- */}

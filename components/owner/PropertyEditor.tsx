@@ -67,6 +67,13 @@ export function PropertyEditor({ slug }: { slug: string }) {
   const [detailsError, setDetailsError] = useState("");
   const [detailsBusy, setDetailsBusy] = useState(false);
 
+  // Claim fields — only for an unclaimed property: saving the
+  // details submits the claim at the same time.
+  const [claimantName, setClaimantName] = useState("");
+  const [claimantPhone, setClaimantPhone] = useState("");
+  const [proofText, setProofText] = useState("");
+  const [proofUrl, setProofUrl] = useState("");
+
   // Rooms.
   const [roomPrices, setRoomPrices] = useState<Record<string, string>>({});
   const [roomBusy, setRoomBusy] = useState<string | null>(null);
@@ -141,7 +148,10 @@ export function PropertyEditor({ slug }: { slug: string }) {
     setNotice("");
     setDetailsBusy(true);
     try {
-      await api("/api/properties", {
+      // On an unclaimed property, saving submits the claim: the
+      // claim fields travel with the details.
+      const isClaim = data?.property.verificationStatus === "unclaimed";
+      const result = await api<{ ok: boolean; claimed?: boolean }>("/api/properties", {
         method: "PATCH",
         body: {
           slug,
@@ -153,9 +163,16 @@ export function PropertyEditor({ slug }: { slug: string }) {
           description,
           policies,
           facilities,
+          ...(isClaim
+            ? { claimantName, claimantPhone, proofText, proofUrl }
+            : {}),
         },
       });
-      setNotice("Details saved.");
+      setNotice(
+        result.claimed
+          ? "Claim submitted — the RoomFinder team will visit and verify your hotel, then it goes live for guests."
+          : "Details saved."
+      );
       await load();
     } catch (e: unknown) {
       setDetailsError(e instanceof Error ? e.message : "Could not save the details.");
@@ -307,7 +324,7 @@ export function PropertyEditor({ slug }: { slug: string }) {
           <h1 className="text-2xl font-extrabold text-navy-900 sm:text-3xl">
             {property.name}
           </h1>
-          <StatusPill status={property.verificationStatus ?? "verified"} />
+          <StatusPill status={property.verificationStatus ?? "unclaimed"} />
           {property.verificationStatus === "verified" && <VerifiedBadge />}
         </div>
         <p className="mt-1 text-sm text-slate-500">
@@ -417,12 +434,71 @@ export function PropertyEditor({ slug }: { slug: string }) {
               {detailsError}
             </p>
           )}
+          {/* Claim by editing — an unclaimed hotel is claimed by
+              saving its details with these fields. */}
+          {property.verificationStatus === "unclaimed" && (
+            <div className="mt-5 rounded-2xl border border-gold-500/50 bg-gold-50 p-4">
+              <h3 className="text-sm font-bold text-navy-900">
+                Claim this hotel
+              </h3>
+              <p className="mt-1 text-sm leading-relaxed text-slate-600">
+                This hotel is not claimed yet. Check the details above,
+                add your contact and proof, and save — that submits your
+                claim. Our team visits and verifies the hotel in person
+                before guests can see it.
+              </p>
+              <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="claim-name" className={labelCls}>
+                    Your full name
+                  </label>
+                  <input id="claim-name" type="text" value={claimantName} onChange={(e) => setClaimantName(e.target.value)} placeholder="e.g. Adaeze Okafor" className={inputCls} />
+                </div>
+                <div>
+                  <label htmlFor="claim-phone" className={labelCls}>
+                    Your phone number
+                  </label>
+                  <input id="claim-phone" type="tel" value={claimantPhone} onChange={(e) => setClaimantPhone(e.target.value)} placeholder="e.g. 0803 123 4567" className={inputCls} />
+                </div>
+                <div className="sm:col-span-2">
+                  <label htmlFor="claim-proof" className={labelCls}>
+                    How are you connected to this hotel?
+                  </label>
+                  <textarea
+                    id="claim-proof"
+                    value={proofText}
+                    onChange={(e) => setProofText(e.target.value)}
+                    rows={2}
+                    placeholder="e.g. I am the owner — the hotel is registered in my name."
+                    className={inputCls}
+                  />
+                </div>
+                <div className="sm:col-span-2">
+                  <label htmlFor="claim-proof-url" className={labelCls}>
+                    Proof document link (optional)
+                  </label>
+                  <input
+                    id="claim-proof-url"
+                    type="url"
+                    value={proofUrl}
+                    onChange={(e) => setProofUrl(e.target.value)}
+                    placeholder="Link to a CAC document, bill or letter — https://…"
+                    className={inputCls}
+                  />
+                </div>
+              </div>
+            </div>
+          )}
           <button
             type="submit"
             disabled={detailsBusy}
             className="mt-5 rounded-full bg-royal-600 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-royal-700 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {detailsBusy ? "Saving…" : "Save details"}
+            {detailsBusy
+              ? "Saving…"
+              : property.verificationStatus === "unclaimed"
+                ? "Save and submit for verification"
+                : "Save details"}
           </button>
         </form>
 
@@ -636,12 +712,16 @@ export function PropertyEditor({ slug }: { slug: string }) {
         </form>
 
         <p className="mt-6 text-center text-sm text-slate-500">
-          {property.verificationStatus === "verified"
-            ? "Your hotel is live for guests."
-            : "Your hotel is not visible to guests yet — it goes live once the RoomFinder team verifies it."}{" "}
-          <Link href={`/hotels/${property.slug}`} className="font-bold text-royal-600 hover:underline">
-            View the hotel page
-          </Link>
+          {property.verificationStatus === "verified" ? (
+            <>
+              Your hotel is live for guests.{" "}
+              <Link href={`/hotels/${property.slug}`} className="font-bold text-royal-600 hover:underline">
+                View the hotel page
+              </Link>
+            </>
+          ) : (
+            "Your hotel is not visible to guests yet — it goes live once the RoomFinder team verifies it."
+          )}
         </p>
       </div>
     </main>

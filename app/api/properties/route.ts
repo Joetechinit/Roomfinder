@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getServerSupabase, isSupabaseConfigured } from "@/lib/supabase";
 import { apiError, requireRole } from "@/lib/auth";
 import {
+  getAdminProperties,
   getPayoutDetails,
   getPropertyBySlugForOwner,
   getPropertyPhotoRows,
@@ -15,12 +16,22 @@ import { createPropertyWithRooms, validateNewProperty } from "@/lib/propertyCrea
  * GET ?slug= — one property for its owner or an admin, with its
  *   photos, rooms and payout details. Guests may not use it: the
  *   public site reads verified properties through lib/data instead.
+ * GET ?list=all — admin only: every property in any status, for the
+ *   admin properties section (mark verified from there).
  * POST — admin only: add a real hotel as "unclaimed" (the team adds
- *   it after a visit, the owner claims it later). No claim row.
+ *   it after a visit, the owner claims it later). Pass verified: true
+ *   to mark it verified immediately — for hotels the team already
+ *   visited. No claim row.
  * PATCH — the owner edits their own property (or an admin edits any):
  *   name, area, address, stars, price per night, description,
  *   facilities and house policies. Price changes apply to the headline
  *   price; room prices are edited through PATCH /api/rooms.
+ * PATCH { action: "verify" } — admin only: mark any property
+ *   verified from the team's own findings, no claim needed.
+ * PATCH on an unclaimed property by a signed-in hotel owner — saving
+ *   submits the claim: the edits are saved, claimed_by is set, the
+ *   status becomes "claim_requested" and a claims row is created.
+ *   Requires claimantName / claimantPhone / proof (claim fields).
  */
 
 function asString(value: unknown): string {
@@ -39,7 +50,19 @@ export async function GET(request: Request) {
     return apiError("The service is not connected yet.", 503);
   }
 
-  const slug = new URL(request.url).searchParams.get("slug") ?? "";
+  const params = new URL(request.url).searchParams;
+  if (params.get("list") === "all") {
+    // Admin only: every property in any status. The queue page uses
+    // this for the properties section (mark verified from there).
+    if (user.role !== "admin") {
+      return apiError("Only an admin can list all properties.", 403);
+    }
+    const properties = await getAdminProperties();
+    if (!properties) return apiError("Could not load properties.", 500);
+    return NextResponse.json({ properties });
+  }
+
+  const slug = params.get("slug") ?? "";
   if (!slug) return apiError("Choose a property.", 400);
 
   try {
@@ -95,9 +118,13 @@ export async function POST(request: Request) {
 
   try {
     const supabase = getServerSupabase();
+    // "Mark verified immediately" — the team already visited this
+    // hotel, so it is visible to guests as soon as it is added.
+    const verifyNow = body.verified === true;
     const created = await createPropertyWithRooms(supabase, input, {
-      verificationStatus: "unclaimed",
+      verificationStatus: verifyNow ? "verified" : "unclaimed",
       claimedBy: null,
+      ...(verifyNow ? { verifiedBy: user.id } : {}),
     });
     return NextResponse.json(
       { ok: true, slug: created.slug },
@@ -127,38 +154,82 @@ export async function PATCH(request: Request) {
   const slug = asString(body.slug);
   if (!slug) return apiError("Choose a property.", 400);
 
-  const name = asString(body.name);
-  const area = asString(body.area);
-  const address = asString(body.address);
-  const stars = asInt(body.stars, 0);
-  const pricePerNight = asInt(body.pricePerNight, 0);
-  const description = asString(body.description);
-  const policies = asString(body.policies);
-  const facilities = Array.isArray(body.facilities)
-    ? (body.facilities as unknown[]).map((f) => asString(f)).filter(Boolean)
-    : undefined;
-
-  if (name === "") return apiError("Please enter the hotel name.", 400);
-  if (area === "") return apiError("Please enter the area.", 400);
-  if (stars < 1 || stars > 5) return apiError("Stars must be between 1 and 5.", 400);
-  if (pricePerNight <= 0) {
-    return apiError("Please enter a price per night above ₦0.", 400);
-  }
-
   try {
     const supabase = getServerSupabase();
     const { data: property, error: propertyError } = await supabase
       .from("properties")
-      .select("id,slug,claimed_by")
+      .select("id,slug,claimed_by,verification_status")
       .eq("slug", slug)
       .maybeSingle();
     if (propertyError || !property) {
       return apiError("Property not found.", 404);
     }
-    const row = property as { id: string; slug: string; claimed_by: string | null };
-    if (user.role !== "admin" && row.claimed_by !== user.id) {
+    const row = property as {
+      id: string;
+      slug: string;
+      claimed_by: string | null;
+      verification_status: string;
+    };
+
+    // Admin marks a property verified from the team's own findings —
+    // no claim needed. Any status can be verified this way.
+    if (body.action === "verify") {
+      if (user.role !== "admin") {
+        return apiError("Only an admin can mark a hotel verified.", 403);
+      }
+      const { error: verifyError } = await supabase
+        .from("properties")
+        .update({
+          verification_status: "verified",
+          verified_by: user.id,
+          verified_at: new Date().toISOString(),
+        })
+        .eq("id", row.id);
+      if (verifyError) return apiError("Could not mark the hotel verified.", 500);
+      return NextResponse.json({ ok: true, verified: true });
+    }
+
+    const name = asString(body.name);
+    const area = asString(body.area);
+    const address = asString(body.address);
+    const stars = asInt(body.stars, 0);
+    const pricePerNight = asInt(body.pricePerNight, 0);
+    const description = asString(body.description);
+    const policies = asString(body.policies);
+    const facilities = Array.isArray(body.facilities)
+      ? (body.facilities as unknown[]).map((f) => asString(f)).filter(Boolean)
+      : undefined;
+
+    if (name === "") return apiError("Please enter the hotel name.", 400);
+    if (area === "") return apiError("Please enter the area.", 400);
+    if (stars < 1 || stars > 5) return apiError("Stars must be between 1 and 5.", 400);
+    if (pricePerNight <= 0) {
+      return apiError("Please enter a price per night above ₦0.", 400);
+    }
+
+    // Claim by editing: an unclaimed property saved by a signed-in
+    // hotel owner submits the claim — the edits are saved, the owner
+    // becomes the claimant, and a claims row is created for the
+    // admin queue. The claim fields are required for this path.
+    const isClaimByEdit =
+      row.verification_status === "unclaimed" && user.role === "hotel_owner";
+    let claimFields: { name: string; phone: string; proof: string; proofUrl: string } | null =
+      null;
+    if (isClaimByEdit) {
+      const claimantName = asString(body.claimantName);
+      const claimantPhone = asString(body.claimantPhone);
+      const proofText = asString(body.proofText);
+      const proofUrl = asString(body.proofUrl);
+      if (!claimantName) return apiError("Please enter your full name.", 400);
+      if (!claimantPhone) return apiError("Please enter your phone number.", 400);
+      if (!proofText) {
+        return apiError("Please say how you are connected to this hotel.", 400);
+      }
+      claimFields = { name: claimantName, phone: claimantPhone, proof: proofText, proofUrl };
+    } else if (user.role !== "admin" && row.claimed_by !== user.id) {
       return apiError("That property is not yours to edit.", 403);
     }
+
     const { error: updateError } = await supabase
       .from("properties")
       .update({
@@ -170,9 +241,32 @@ export async function PATCH(request: Request) {
         description,
         policies,
         ...(facilities !== undefined ? { facilities } : {}),
+        ...(isClaimByEdit
+          ? { claimed_by: user.id, verification_status: "claim_requested" }
+          : {}),
       })
       .eq("id", row.id);
     if (updateError) return apiError("Could not save the changes.", 500);
+
+    if (isClaimByEdit && claimFields) {
+      const { error: claimError } = await supabase.from("claims").insert({
+        property_id: row.id,
+        kind: "existing",
+        claimant_id: user.id,
+        claimant_name: claimFields.name,
+        claimant_phone: claimFields.phone,
+        proof_text: claimFields.proof,
+        proof_url: claimFields.proofUrl,
+        status: "pending",
+      });
+      if (claimError) {
+        return apiError(
+          "The changes were saved but the claim was not. Please try again.",
+          500
+        );
+      }
+      return NextResponse.json({ ok: true, claimed: true });
+    }
     return NextResponse.json({ ok: true });
   } catch {
     return apiError("Could not save the changes.", 500);

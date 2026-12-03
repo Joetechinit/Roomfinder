@@ -4,14 +4,12 @@ import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
-  Award,
   BedDouble,
   Bell,
   CalendarClock,
   CalendarDays,
   CheckCircle2,
   ChevronRight,
-  Heart,
   History,
   Info,
   LayoutDashboard,
@@ -22,7 +20,6 @@ import {
   Users,
 } from "lucide-react";
 import type { DemoBooking, DemoNotification } from "@/types";
-import { hotels } from "@/data/hotels";
 import {
   PROFILE_KEY,
   bookingKind,
@@ -48,7 +45,6 @@ import {
   inputCls,
   labelCls,
 } from "@/components/dashboard/ui";
-import { HotelCard } from "@/components/homepage/HotelCard";
 import {
   cn,
   formatDateShort,
@@ -59,55 +55,7 @@ import {
 import { getBrowserSupabase, isSupabaseConfigured } from "@/lib/supabase";
 import { mapDbBookingToDemo, type DbBookingRow } from "@/lib/bookings";
 
-/* ---------- Favourites (same pattern as HotelCard) ---------- */
-
-const FAVOURITES_KEY = "roomfinder-favourites";
-const FAVOURITES_EVENT = "roomfinder:favourites-changed";
-
-/**
- * Read the saved favourites. The snapshot is cached by the raw string
- * so useSyncExternalStore gets a stable reference: JSON.parse returns
- * a new array every call, and an unstable snapshot makes React
- * re-render forever (minified React error #185, "Maximum update
- * depth exceeded") and the page crashes in the browser.
- * Client-only — never call during server render.
- */
-let cachedFavourites: string[] | null = null;
-let cachedFavouritesRaw = "";
-
-function readFavourites(): string[] {
-  let raw = "";
-  try {
-    raw = localStorage.getItem(FAVOURITES_KEY) ?? "";
-  } catch {
-    raw = "";
-  }
-  if (raw === cachedFavouritesRaw && cachedFavourites !== null) {
-    return cachedFavourites;
-  }
-  try {
-    const parsed: unknown = raw ? JSON.parse(raw) : [];
-    cachedFavourites = Array.isArray(parsed) ? (parsed as string[]) : [];
-  } catch {
-    cachedFavourites = [];
-  }
-  cachedFavouritesRaw = raw;
-  return cachedFavourites;
-}
-
-/** Shared empty server snapshot so hydration never sees a new array. */
-const EMPTY_FAVOURITES: string[] = [];
-
-function subscribeFavourites(onChange: () => void): () => void {
-  window.addEventListener("storage", onChange);
-  window.addEventListener(FAVOURITES_EVENT, onChange);
-  return () => {
-    window.removeEventListener("storage", onChange);
-    window.removeEventListener(FAVOURITES_EVENT, onChange);
-  };
-}
-
-/* ---------- Stored profile (same pattern as favourites) ---------- */
+/* ---------- Stored profile ---------- */
 
 const PROFILE_EVENT = "roomfinder:profile-changed";
 
@@ -158,14 +106,13 @@ type SectionId =
   | "bookings"
   | "upcoming"
   | "history"
-  | "saved"
   | "profile"
   | "notifications";
 
 const SECTION_META: Record<SectionId, { title: string; subtitle: string }> = {
   overview: {
     title: "Welcome back, Adaeze",
-    subtitle: "Here's a quick look at your trips, stays and saved hotels.",
+    subtitle: "Here's a quick look at your trips and stays.",
   },
   bookings: {
     title: "My bookings",
@@ -178,10 +125,6 @@ const SECTION_META: Record<SectionId, { title: string; subtitle: string }> = {
   history: {
     title: "Booking history",
     subtitle: "Stays you've completed, and bookings that were cancelled.",
-  },
-  saved: {
-    title: "Saved hotels",
-    subtitle: "Hotels you've tapped the heart on — ready for your next trip.",
   },
   profile: {
     title: "Profile settings",
@@ -480,14 +423,6 @@ export default function AccountPage() {
   const [profileErrors, setProfileErrors] = useState<Partial<ProfileForm>>({});
   const [profileSaved, setProfileSaved] = useState(false);
 
-  // Favourites live in localStorage; same useSyncExternalStore pattern as
-  // HotelCard (server snapshot is an empty list).
-  const favourites = useSyncExternalStore(
-    subscribeFavourites,
-    readFavourites,
-    () => EMPTY_FAVOURITES
-  );
-
   const kindOf = (b: DemoBooking) =>
     today ? bookingKind(b, today) : "upcoming";
 
@@ -513,20 +448,6 @@ export default function AccountPage() {
         .reduce((sum, b) => sum + b.nights, 0),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [bookings, today]
-  );
-  const completedNights = useMemo(
-    () =>
-      bookings
-        .filter((b) => kindOf(b) === "completed")
-        .reduce((sum, b) => sum + b.nights, 0),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [bookings, today]
-  );
-  const loyaltyPoints = 1250 + 50 * completedNights;
-
-  const savedHotels = useMemo(
-    () => hotels.filter((h) => favourites.includes(h.slug)),
-    [favourites]
   );
 
   const unreadCount = notifications.filter((n) => !n.read).length;
@@ -638,7 +559,6 @@ export default function AccountPage() {
     { id: "bookings", label: "My bookings", icon: CalendarDays },
     { id: "upcoming", label: "Upcoming trips", icon: CalendarClock },
     { id: "history", label: "Booking history", icon: History },
-    { id: "saved", label: "Saved hotels", icon: Heart },
     { id: "profile", label: "Profile settings", icon: UserRound },
     { id: "notifications", label: "Notifications", icon: Bell, badge: unreadCount },
   ];
@@ -652,7 +572,7 @@ export default function AccountPage() {
   return (
     <DashboardShell
       brand="My Account"
-      brandTagline="Your stays, bookings and saved hotels in one place."
+      brandTagline="Your stays and bookings in one place."
       userName={authName ?? profile.name}
       userRole="Guest · Lagos, Nigeria"
       navItems={navItems}
@@ -666,8 +586,8 @@ export default function AccountPage() {
           <DemoNote
             text={
               dbBookings !== null
-                ? "Your bookings below are saved to your RoomFinder account. Points and notifications are still demonstration examples."
-                : "Demonstration dashboard — bookings, points and notifications are examples stored only in your browser. No real reservation exists."
+                ? "Your bookings below are saved to your RoomFinder account. Notifications are still demonstration examples."
+                : "Demonstration dashboard — bookings and notifications are examples stored only in your browser. No real reservation exists."
             }
           />
 
@@ -687,7 +607,7 @@ export default function AccountPage() {
                 <p className="mt-2 max-w-md text-sm leading-relaxed text-navy-100/80">
                   {nextUpcoming
                     ? `${formatDateShort(nextUpcoming.checkIn)} – ${formatDateShort(nextUpcoming.checkOut)} · ${nextUpcoming.nights} ${nextUpcoming.nights === 1 ? "night" : "nights"} · ${nextUpcoming.roomName} · Ref ${nextUpcoming.reference}`
-                    : "You have no upcoming trips yet. Find a hotel you love and save it for later."}
+                    : "You have no upcoming trips yet. Find a hotel and book your first stay."}
                 </p>
                 <div className="mt-5 flex flex-wrap gap-3">
                   <Link
@@ -723,7 +643,7 @@ export default function AccountPage() {
           </div>
 
           {/* Stat cards */}
-          <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-4">
             <StatCard
               icon={CalendarClock}
               label="Upcoming trips"
@@ -741,20 +661,6 @@ export default function AccountPage() {
               value={String(totalNights)}
               sub="Across all non-cancelled bookings"
               tone="navy"
-            />
-            <StatCard
-              icon={Heart}
-              label="Saved hotels"
-              value={String(savedHotels.length)}
-              sub="Tap the heart on any hotel to save it"
-              tone="gold"
-            />
-            <StatCard
-              icon={Award}
-              label="Loyalty points"
-              value={loyaltyPoints.toLocaleString()}
-              sub="Demo points — 50 per completed night"
-              tone="green"
             />
           </div>
 
@@ -837,7 +743,7 @@ export default function AccountPage() {
 
           {/* Quick actions */}
           <SectionCard title="Quick actions" subtitle="Jump straight to what you need.">
-            <div className="grid gap-3 sm:grid-cols-3">
+            <div className="grid gap-3 sm:grid-cols-2">
               <Link
                 href="/hotels"
                 className="flex items-center justify-between gap-3 rounded-2xl border border-mist-200 bg-mist-50 px-4 py-3.5 font-bold text-navy-900 transition-colors hover:border-royal-600 hover:bg-royal-50"
@@ -856,17 +762,6 @@ export default function AccountPage() {
                 <span className="flex items-center gap-2.5 text-sm">
                   <CalendarDays className="h-5 w-5 text-royal-600" aria-hidden />
                   View bookings
-                </span>
-                <ChevronRight className="h-4 w-4 text-slate-400" aria-hidden />
-              </button>
-              <button
-                type="button"
-                onClick={() => setSection("saved")}
-                className="flex items-center justify-between gap-3 rounded-2xl border border-mist-200 bg-mist-50 px-4 py-3.5 font-bold text-navy-900 transition-colors hover:border-royal-600 hover:bg-royal-50"
-              >
-                <span className="flex items-center gap-2.5 text-sm">
-                  <Heart className="h-5 w-5 text-royal-600" aria-hidden />
-                  Saved hotels
                 </span>
                 <ChevronRight className="h-4 w-4 text-slate-400" aria-hidden />
               </button>
@@ -942,38 +837,6 @@ export default function AccountPage() {
             emptyBody="Completed and cancelled bookings will appear here."
           />
         </SectionCard>
-      )}
-
-      {section === "saved" && (
-        <div className="space-y-6">
-          <SectionCard
-            title="Saved hotels"
-            subtitle={`${savedHotels.length} ${savedHotels.length === 1 ? "hotel" : "hotels"} saved.`}
-          >
-            {savedHotels.length === 0 ? (
-              <EmptyState
-                icon={Heart}
-                title="No hotels saved yet"
-                body="Tap the heart on any hotel to save it here for your next trip."
-                action={
-                  <Link
-                    href="/hotels"
-                    className="inline-flex items-center gap-1.5 rounded-full bg-navy-900 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-royal-600"
-                  >
-                    Browse hotels
-                    <ChevronRight className="h-4 w-4" aria-hidden />
-                  </Link>
-                }
-              />
-            ) : (
-              <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
-                {savedHotels.map((hotel) => (
-                  <HotelCard key={hotel.slug} hotel={hotel} />
-                ))}
-              </div>
-            )}
-          </SectionCard>
-        </div>
       )}
 
       {section === "profile" && (

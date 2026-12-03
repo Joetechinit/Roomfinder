@@ -41,6 +41,25 @@ export default async function Home() {
           </Link>
         </div>
       </section>
+      {/* Own a hotel? — the way in for hotel owners. */}
+      <section className="mx-auto max-w-7xl px-4 pb-2 sm:px-6 lg:px-8" aria-label="List your property">
+        <div className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-gold-500/40 bg-gold-50 p-6 sm:flex-row sm:items-center sm:p-7">
+          <div>
+            <h2 className="text-xl font-extrabold text-navy-900">Own a hotel in Lagos?</h2>
+            <p className="mt-1 text-sm text-slate-600">
+              List your property on RoomFinder — our team visits and verifies
+              every hotel in person before guests can see it.
+            </p>
+          </div>
+          <Link
+            href="/auth/list-property"
+            className="flex shrink-0 items-center gap-2 rounded-full bg-navy-900 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-royal-600"
+          >
+            List your property
+            <ArrowRight className="h-4 w-4" aria-hidden />
+          </Link>
+        </div>
+      </section>
       <Newsletter />
     </>
   );

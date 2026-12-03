@@ -8,14 +8,13 @@ import type { User } from "@supabase/supabase-js";
 import { Logo } from "./Logo";
 import { cn } from "@/lib/utils";
 import { getBrowserSupabase, isSupabaseConfigured } from "@/lib/supabase";
+import { fetchMyRole } from "@/components/owner/session";
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
   { label: "Find Hotels", href: "/hotels" },
   { label: "Event Halls", href: "/event-halls" },
   { label: "Destinations", href: "/destinations" },
-  { label: "Deals & Offers", href: "/deals" },
-  { label: "Travel Guide", href: "/travel-guide" },
 ];
 
 function displayName(user: User): string {
@@ -33,6 +32,10 @@ export function Header() {
   // Starts null (the server render) and fills in on the client, so
   // hydration never mismatches.
   const [userName, setUserName] = useState<string | null>(null);
+  // The signed-in user's role, so "List Your Property" can send an
+  // owner straight to the claim list and everyone else to the short
+  // owner sign-up. Null when signed out / not loaded yet.
+  const [userRole, setUserRole] = useState<string | null>(null);
 
   useEffect(() => {
     if (!isSupabaseConfigured()) return;
@@ -42,12 +45,22 @@ export function Header() {
       supabase.auth.getSession().then(({ data }) => {
         if (mounted && data.session?.user) {
           setUserName(displayName(data.session.user));
+          fetchMyRole().then((me) => {
+            if (mounted) setUserRole(me?.role ?? null);
+          });
         }
       });
       const {
         data: { subscription },
       } = supabase.auth.onAuthStateChange((_event, session) => {
         setUserName(session?.user ? displayName(session.user) : null);
+        if (session?.user) {
+          fetchMyRole().then((me) => {
+            if (mounted) setUserRole(me?.role ?? null);
+          });
+        } else {
+          setUserRole(null);
+        }
       });
       return () => {
         mounted = false;
@@ -58,6 +71,12 @@ export function Header() {
     }
   }, []);
 
+  // Owners go straight to the properties-to-claim list; everyone
+  // else goes to the short owner sign-up (email or username +
+  // password, then the claim list).
+  const listPropertyHref =
+    userRole === "hotel_owner" ? "/partner/claim" : "/auth/list-property";
+
   const handleSignOut = async () => {
     try {
       if (isSupabaseConfigured()) {
@@ -67,6 +86,7 @@ export function Header() {
       // Sign-out is local-first; a failed call must not trap the user.
     }
     setUserName(null);
+    setUserRole(null);
     setOpen(false);
     router.push("/");
     router.refresh();
@@ -101,7 +121,7 @@ export function Header() {
         {/* Desktop actions */}
         <div className="hidden items-center gap-2 lg:flex">
           <Link
-            href="/partner"
+            href={listPropertyHref}
             className="flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-mist-100 hover:text-navy-900"
           >
             <Building2 className="h-4 w-4" aria-hidden />
@@ -182,7 +202,7 @@ export function Header() {
           </ul>
           <div className="mt-4 flex flex-col gap-2 border-t border-mist-200 pt-4">
             <Link
-              href="/partner"
+              href={listPropertyHref}
               onClick={() => setOpen(false)}
               className="flex items-center justify-center gap-2 rounded-full border border-mist-300 px-4 py-3 text-sm font-semibold text-navy-900"
             >

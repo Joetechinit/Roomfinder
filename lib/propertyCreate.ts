@@ -206,8 +206,10 @@ export async function createPropertyWithRooms(
   supabase: SupabaseClient,
   input: NewPropertyInput,
   opts: {
-    verificationStatus: "unclaimed" | "claim_requested";
+    verificationStatus: "unclaimed" | "claim_requested" | "verified";
     claimedBy: string | null;
+    /** Admin only: who marked it verified (sets verified_by/at). */
+    verifiedBy?: string | null;
   }
 ): Promise<{ id: string; slug: string }> {
   const slug = await uniqueSlug(supabase, input.name);
@@ -234,6 +236,9 @@ export async function createPropertyWithRooms(
       is_active: true,
       verification_status: opts.verificationStatus,
       claimed_by: opts.claimedBy,
+      ...(opts.verificationStatus === "verified"
+        ? { verified_by: opts.verifiedBy ?? null, verified_at: new Date().toISOString() }
+        : {}),
     })
     .select("id,slug")
     .single();

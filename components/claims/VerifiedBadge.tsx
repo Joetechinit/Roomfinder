@@ -2,11 +2,11 @@ import { ShieldCheck } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 /**
- * Gold "Verified by RoomFinder" badge. Shown on verified hotel cards
- * and detail pages — the payoff for the in-person verification: this
- * hotel was visited by the RoomFinder team and its owner agreed to
- * list it. In demo mode every demo property counts as verified, so
- * the badge shows there too (the site's demo labelling covers it).
+ * Gold "Verified by RoomFinder" badge. Shown ONLY on a verified
+ * hotel — one the RoomFinder team visited in person and confirmed
+ * with the owner. Callers must gate it on
+ * verificationStatus === "verified"; an unverified or demo property
+ * never carries it.
  */
 export function VerifiedBadge({ className }: { className?: string }) {
   return (

@@ -1,7 +1,6 @@
 import { cache } from "react";
 import { connection } from "next/server";
 import { getServerSupabase, isSupabaseConfigured } from "@/lib/supabase";
-import { hotels as demoHotels, getHotelBySlug as demoHotelBySlug } from "@/data/hotels";
 import { halls as demoHalls, getHallBySlug as demoHallBySlug } from "@/data/halls";
 import { getRoomsForHotel as demoRoomsForHotel } from "@/data/rooms";
 import { mapDbBookingToDemo, type DbBookingRow } from "@/lib/bookings";
@@ -26,13 +25,18 @@ import type {
  * pages read through server components, API routes, or the browser
  * client in lib/supabase.ts.
  *
- * Every function falls back to the demo data files when Supabase is
- * not configured (env vars missing) or a query fails, so the site
- * always renders — never a crash or an empty page. Reads are cached
- * per request with React cache() so metadata + page share one query.
- * Each function awaits connection() first, so pages that read from
- * here render at request time (Cache Components has no
- * `dynamic = "force-dynamic"` — connection() is its replacement).
+ * Every function falls back to the demo data files for halls, rooms
+ * and bookings when Supabase is not configured (env vars missing) or
+ * a query fails, so the site always renders — never a crash. But
+ * PROPERTIES never fall back to demo data: a guest sees a property
+ * only when it is verified, and the 16 demo listings were never
+ * verified (no visit, no owner), so in demo mode the public site
+ * shows no hotels at all — with honest empty states — until a real
+ * hotel is verified. Reads are cached per request with React cache()
+ * so metadata + page share one query. Each function awaits
+ * connection() first, so pages that read from here render at request
+ * time (Cache Components has no `dynamic = "force-dynamic"` —
+ * connection() is its replacement).
  */
 
 /* ---------- Row shapes (PostgREST returns plain JSON) ---------- */
@@ -139,10 +143,12 @@ function asVerificationStatus(value: string | null | undefined): VerificationSta
   if (value && (VERIFICATION_STATUSES as string[]).includes(value)) {
     return value as VerificationStatus;
   }
-  // Rows written before migration 002 carry no status — and the demo
-  // data files carry none either. Both count as verified, so the
-  // public site keeps showing the stays it already shows.
-  return "verified";
+  // Rows written before migration 002 carry no status, and the demo
+  // data files carry none either. Neither is verified — a property
+  // is verified only after the RoomFinder team has visited it in
+  // person and confirmed it with the owner — so unknown means
+  // unclaimed, never verified.
+  return "unclaimed";
 }
 
 function mapProperty(row: PropertyRow): Hotel {
@@ -206,12 +212,15 @@ const PROPERTY_COLUMNS =
 /**
  * Verified properties only — what guests may see and book. Unclaimed,
  * verifying and rejected stays never reach the public site, search or
- * sitemap. Demo data on any failure (demo counts as verified).
+ * sitemap. There is NO demo exception: the demo listings were never
+ * verified, so without a connected database — or with no verified
+ * properties yet — this returns an empty list and the public pages
+ * show their honest "no verified stays yet" empty states.
  */
 export const getProperties = cache(async (): Promise<Hotel[]> => {
   await connection();
   try {
-    if (!isSupabaseConfigured()) return demoHotels;
+    if (!isSupabaseConfigured()) return [];
     const supabase = getServerSupabase();
     const { data, error } = await supabase
       .from("properties")
@@ -219,10 +228,10 @@ export const getProperties = cache(async (): Promise<Hotel[]> => {
       .eq("is_active", true)
       .eq("verification_status", "verified")
       .order("rating", { ascending: false });
-    if (error || !data || data.length === 0) return demoHotels;
+    if (error || !data || data.length === 0) return [];
     return (data as unknown as PropertyRow[]).map(mapProperty);
   } catch {
-    return demoHotels;
+    return [];
   }
 });
 
@@ -230,7 +239,7 @@ export const getPropertyBySlug = cache(
   async (slug: string): Promise<Hotel | undefined> => {
     await connection();
     try {
-      if (!isSupabaseConfigured()) return demoHotelBySlug(slug);
+      if (!isSupabaseConfigured()) return undefined;
       const supabase = getServerSupabase();
       const { data, error } = await supabase
         .from("properties")
@@ -239,10 +248,10 @@ export const getPropertyBySlug = cache(
         .eq("is_active", true)
         .eq("verification_status", "verified")
         .maybeSingle();
-      if (error || !data) return demoHotelBySlug(slug);
+      if (error || !data) return undefined;
       return mapProperty(data as unknown as PropertyRow);
     } catch {
-      return demoHotelBySlug(slug);
+      return undefined;
     }
   }
 );
@@ -259,7 +268,7 @@ export async function getPropertyBySlugForOwner(
 ): Promise<Hotel | undefined> {
   await connection();
   try {
-    if (!isSupabaseConfigured()) return demoHotelBySlug(slug);
+    if (!isSupabaseConfigured()) return undefined;
     const supabase = getServerSupabase();
     const { data, error } = await supabase
       .from("properties")

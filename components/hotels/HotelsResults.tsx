@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowUpDown, ChevronDown, SearchX } from "lucide-react";
+import { ArrowUpDown, ChevronDown, SearchX, ShieldCheck } from "lucide-react";
 import type { Hotel } from "@/types";
 import { cn } from "@/lib/utils";
 import { lagosAreas } from "@/data/hotels";
@@ -165,22 +165,42 @@ export function HotelsResults({
 
       {/* Results grid / empty state */}
       {results.length === 0 ? (
-        <div className="mt-6 flex flex-col items-center rounded-3xl border border-dashed border-mist-300 bg-white px-6 py-16 text-center">
-          <span className="flex h-16 w-16 items-center justify-center rounded-full bg-royal-50">
-            <SearchX className="h-8 w-8 text-royal-600" aria-hidden />
-          </span>
-          <h2 className="mt-4 text-xl font-bold text-navy-900">No stays match your search</h2>
-          <p className="mt-2 max-w-md text-sm text-slate-500">
-            Try a hotel name, another Lagos area, or a higher budget — e.g.
-            “Lekki”, “Ikoyi Palms” or “₦100k”.
-          </p>
-          <Link
-            href="/hotels"
-            className="mt-6 rounded-full bg-royal-600 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-royal-700"
-          >
-            Show all stays
-          </Link>
-        </div>
+        hotels.length === 0 ? (
+          <div className="mt-6 flex flex-col items-center rounded-3xl border border-dashed border-mist-300 bg-white px-6 py-16 text-center">
+            <span className="flex h-16 w-16 items-center justify-center rounded-full bg-gold-100">
+              <ShieldCheck className="h-8 w-8 text-gold-600" aria-hidden />
+            </span>
+            <h2 className="mt-4 text-xl font-bold text-navy-900">No verified stays yet</h2>
+            <p className="mt-2 max-w-md text-sm leading-relaxed text-slate-500">
+              Every hotel on RoomFinder is visited in person and confirmed
+              with the owner — no hotel is listed until then. Check back
+              soon, or list your hotel if you own one.
+            </p>
+            <Link
+              href="/auth/list-property"
+              className="mt-6 rounded-full bg-royal-600 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-royal-700"
+            >
+              List your hotel
+            </Link>
+          </div>
+        ) : (
+          <div className="mt-6 flex flex-col items-center rounded-3xl border border-dashed border-mist-300 bg-white px-6 py-16 text-center">
+            <span className="flex h-16 w-16 items-center justify-center rounded-full bg-royal-50">
+              <SearchX className="h-8 w-8 text-royal-600" aria-hidden />
+            </span>
+            <h2 className="mt-4 text-xl font-bold text-navy-900">No stays match your search</h2>
+            <p className="mt-2 max-w-md text-sm text-slate-500">
+              Try a hotel name, another Lagos area, or a higher budget — e.g.
+              “Lekki”, “Ikoyi Palms” or “₦100k”.
+            </p>
+            <Link
+              href="/hotels"
+              className="mt-6 rounded-full bg-royal-600 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-royal-700"
+            >
+              Show all stays
+            </Link>
+          </div>
+        )
       ) : (
         <>
           <div className="mt-4 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
@@ -204,11 +224,6 @@ export function HotelsResults({
           )}
         </>
       )}
-
-      <p className="mt-10 rounded-xl bg-mist-50 px-4 py-3 text-center text-xs leading-relaxed text-slate-500">
-        Demonstration data — the properties shown are invented examples for the RoomFinder
-        frontend demo, not real hotel inventory. Prices are illustrative naira amounts.
-      </p>
     </div>
   );
 }

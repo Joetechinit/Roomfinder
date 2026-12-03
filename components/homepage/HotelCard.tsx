@@ -1,59 +1,11 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Heart, MapPin, Star } from "lucide-react";
+import { MapPin, Star } from "lucide-react";
 import type { Hotel } from "@/types";
 import { formatNaira } from "@/lib/utils";
-import { cn } from "@/lib/utils";
 import { VerifiedBadge } from "@/components/claims/VerifiedBadge";
-
-const FAVOURITES_KEY = "roomfinder-favourites";
-const FAVOURITES_EVENT = "roomfinder:favourites-changed";
-
-/**
- * Read the saved favourites. The snapshot is cached by the raw string
- * so useSyncExternalStore gets a stable reference: JSON.parse returns
- * a new array every call, and an unstable snapshot makes React
- * re-render forever (minified React error #185, "Maximum update
- * depth exceeded") and the page crashes in the browser.
- * Client-only — never call during server render.
- */
-let cachedFavourites: string[] | null = null;
-let cachedFavouritesRaw = "";
-
-function readFavourites(): string[] {
-  let raw = "";
-  try {
-    raw = localStorage.getItem(FAVOURITES_KEY) ?? "";
-  } catch {
-    raw = "";
-  }
-  if (raw === cachedFavouritesRaw && cachedFavourites !== null) {
-    return cachedFavourites;
-  }
-  try {
-    const parsed: unknown = raw ? JSON.parse(raw) : [];
-    cachedFavourites = Array.isArray(parsed) ? (parsed as string[]) : [];
-  } catch {
-    cachedFavourites = [];
-  }
-  cachedFavouritesRaw = raw;
-  return cachedFavourites;
-}
-
-/** Shared empty server snapshot so hydration never sees a new array. */
-const EMPTY_FAVOURITES: string[] = [];
-
-function subscribeFavourites(onChange: () => void): () => void {
-  window.addEventListener("storage", onChange);
-  window.addEventListener(FAVOURITES_EVENT, onChange);
-  return () => {
-    window.removeEventListener("storage", onChange);
-    window.removeEventListener(FAVOURITES_EVENT, onChange);
-  };
-}
 
 function ratingLabel(rating: number): string {
   if (rating >= 9) return "Excellent";
@@ -63,33 +15,11 @@ function ratingLabel(rating: number): string {
 }
 
 export function HotelCard({ hotel }: { hotel: Hotel }) {
-  // Favourites live in localStorage; useSyncExternalStore keeps every card
-  // in sync without setState-in-effect (and stays hydration-safe: the
-  // server snapshot is an empty list).
-  const favourites = useSyncExternalStore(
-    subscribeFavourites,
-    readFavourites,
-    () => EMPTY_FAVOURITES
-  );
-  const favourite = favourites.includes(hotel.slug);
-  // Demo data carries no status and counts as verified; a live
-  // property shows the badge only once it is verified.
-  const verified =
-    hotel.verificationStatus === undefined ||
-    hotel.verificationStatus === "verified";
-
-  const toggleFavourite = () => {
-    const saved = readFavourites();
-    const updated = favourite
-      ? saved.filter((s) => s !== hotel.slug)
-      : [...new Set([...saved, hotel.slug])];
-    try {
-      localStorage.setItem(FAVOURITES_KEY, JSON.stringify(updated));
-      window.dispatchEvent(new Event(FAVOURITES_EVENT));
-    } catch {
-      // localStorage unavailable — nothing persists
-    }
-  };
+  // The badge shows only on a truly verified property — a status of
+  // "verified" means the RoomFinder team visited it in person and
+  // confirmed it with the owner. Demo data carries no status, so it
+  // never shows the badge.
+  const verified = hotel.verificationStatus === "verified";
 
   return (
     <article className="group flex flex-col overflow-hidden rounded-3xl border border-mist-200 bg-white shadow-sm transition-all hover:-translate-y-1 hover:shadow-2xl hover:shadow-navy-900/10">
@@ -105,21 +35,6 @@ export function HotelCard({ hotel }: { hotel: Hotel }) {
         <span className="absolute left-3 top-3 rounded-full bg-navy-900/85 px-2.5 py-1 text-[0.7rem] font-bold uppercase tracking-wide text-white backdrop-blur">
           {hotel.type}
         </span>
-        <button
-          type="button"
-          onClick={toggleFavourite}
-          aria-label={favourite ? `Remove ${hotel.name} from favourites` : `Save ${hotel.name} to favourites`}
-          aria-pressed={favourite}
-          className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white/95 shadow-sm transition-transform hover:scale-110"
-        >
-          <Heart
-            className={cn(
-              "h-4.5 w-4.5 transition-colors",
-              favourite ? "fill-red-500 text-red-500" : "text-slate-500"
-            )}
-            aria-hidden
-          />
-        </button>
         <span className="absolute bottom-3 left-3 rounded-full bg-white/95 px-2.5 py-1 text-xs font-bold text-navy-900 shadow-sm">
           {Array.from({ length: hotel.stars }).map((_, i) => (
             <Star key={i} className="mr-0.5 inline h-3 w-3 fill-gold-500 text-gold-500" aria-hidden />

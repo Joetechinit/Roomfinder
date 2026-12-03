@@ -92,7 +92,7 @@ export function HotelDetails({
   attractions,
   similar,
   photos,
-  verified = true,
+  verified = false,
 }: {
   hotel: Hotel;
   rooms: Room[];
@@ -102,7 +102,9 @@ export function HotelDetails({
   /** Owner-uploaded photos, cover first. Falls back to the cover
    *  plus room photos when the property has none yet. */
   photos?: string[] | null;
-  /** Show the "Verified by RoomFinder" badge. Demo stays count as verified. */
+  /** Show the "Verified by RoomFinder" badge — only ever true for a
+   *  truly verified property. Defaults to false: no badge unless the
+   *  caller proves the hotel was verified in person. */
   verified?: boolean;
 }) {
   const [selectedRoom, setSelectedRoom] = useState<Room>(rooms[1] ?? rooms[0]);
@@ -140,9 +142,6 @@ export function HotelDetails({
             <h1 className="text-3xl font-extrabold leading-tight text-navy-900 sm:text-4xl">
               {hotel.name}
             </h1>
-            <span className="rounded-full bg-gold-100 px-3 py-1 text-xs font-bold uppercase tracking-wide text-gold-600">
-              Demo property
-            </span>
             {verified && <VerifiedBadge />}
           </div>
           <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-600">
@@ -453,11 +452,6 @@ export function HotelDetails({
           </div>
         </section>
       )}
-
-      <p className="mt-10 rounded-xl bg-mist-50 px-4 py-3 text-center text-xs leading-relaxed text-slate-500">
-        Demonstration data — {hotel.name} is an invented example for the RoomFinder frontend
-        demo, not a real hotel. Prices, rooms, reviews and policies are illustrative.
-      </p>
     </div>
   );
 }

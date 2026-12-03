@@ -6,10 +6,13 @@ import { ArrowRight, CalendarDays, Car, MapPin, Plane, Star } from "lucide-react
 import {
   destinations,
   getDestinationBySlug,
-  getDestinationHotels,
 } from "@/data/destinations";
+import { getProperties } from "@/lib/data";
 import { HotelCard } from "@/components/homepage/HotelCard";
 import { DestinationCard } from "@/components/destinations/DestinationCard";
+
+/** Live data on every request — see lib/data.ts (connection()). */
+export const instant = false;
 
 export async function generateStaticParams() {
   return destinations.map((d) => ({ slug: d.slug }));
@@ -43,7 +46,14 @@ export default async function DestinationPage({
     notFound();
   }
 
-  const featuredHotels = getDestinationHotels(destination.slug, 4);
+  // Featured stays are verified hotels in this area only — never
+  // padded with stays from other areas, and never unverified.
+  const verified = await getProperties();
+  const area = destination.slug.replace(/-/g, " ");
+  const featuredHotels = verified
+    .filter((h) => h.area.toLowerCase().includes(area))
+    .sort((a, b) => b.rating - a.rating)
+    .slice(0, 4);
   const related = destinations.filter((d) => d.slug !== destination.slug).slice(0, 4);
 
   const travelInfo = [
@@ -89,9 +99,9 @@ export default async function DestinationPage({
           </h1>
           <p className="mt-2 max-w-2xl text-lg text-white/85">{destination.tagline}</p>
           <p className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1.5 text-sm font-semibold text-white backdrop-blur">
-            {destination.propertiesCount.toLocaleString()} propert
-            {destination.propertiesCount === 1 ? "y" : "ies"}
-            <span className="font-normal text-white/70">· demo data</span>
+            {featuredHotels.length > 0
+              ? `${featuredHotels.length} verified ${featuredHotels.length === 1 ? "stay" : "stays"}`
+              : "No verified stays yet"}
           </p>
         </div>
       </div>
@@ -138,7 +148,9 @@ export default async function DestinationPage({
                 Featured stays in {destination.name}
               </h2>
               <p className="mt-1 text-slate-600">
-                Highly rated demo hotels — prices shown are illustrative.
+                {featuredHotels.length > 0
+                  ? "Verified hotels in this area — visited in person and confirmed with the owner."
+                  : "No verified stays here yet — every hotel is visited in person and confirmed with the owner before it is listed."}
               </p>
             </div>
             <Link
@@ -149,11 +161,26 @@ export default async function DestinationPage({
               <ArrowRight className="h-4 w-4" aria-hidden />
             </Link>
           </div>
-          <div className="mt-7 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {featuredHotels.map((h) => (
-              <HotelCard key={h.id} hotel={h} />
-            ))}
-          </div>
+          {featuredHotels.length === 0 ? (
+            <div className="mt-7 flex flex-col items-center rounded-3xl border border-dashed border-mist-300 bg-white px-6 py-14 text-center">
+              <p className="max-w-md text-sm leading-relaxed text-slate-500">
+                No verified stays in {destination.name} yet. Check back soon,
+                or list your hotel if you own one here.
+              </p>
+              <Link
+                href="/auth/list-property"
+                className="mt-5 rounded-full bg-royal-600 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-royal-700"
+              >
+                List your hotel
+              </Link>
+            </div>
+          ) : (
+            <div className="mt-7 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {featuredHotels.map((h) => (
+                <HotelCard key={h.id} hotel={h} />
+              ))}
+            </div>
+          )}
         </div>
       </section>
 

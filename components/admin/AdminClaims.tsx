@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { CheckCircle2, ClipboardList, ShieldCheck, XCircle } from "lucide-react";
 import { lagosAreas } from "@/data/hotels";
-import type { Claim } from "@/types";
+import type { Claim, Hotel } from "@/types";
 import { api, fetchMyRole } from "@/components/owner/session";
 import { StatusPill } from "@/components/claims/StatusPill";
 import {
@@ -22,15 +22,19 @@ type Filter = "all" | "pending" | "verifying" | "approved" | "rejected";
 /**
  * The admin verification queue. Every claim with the property, the
  * claimant, their contact and proof — plus the three actions: mark
- * the visit done, approve (hotel goes live), reject. Below it, the
- * form to add a real hotel as unclaimed after a visit, so its owner
- * can claim it later.
+ * the visit done, approve (hotel goes live), reject. Below it, all
+ * properties in any status, so the admin can mark any hotel verified
+ * from the team's own findings without waiting for a claim. At the
+ * bottom, the form to add a real hotel — as unclaimed, or verified
+ * immediately when the team already visited it.
  */
 export function AdminClaims() {
   const [roleState, setRoleState] = useState<"loading" | "admin" | "denied" | "signed-out">(
     "loading"
   );
   const [claims, setClaims] = useState<Claim[]>([]);
+  const [properties, setProperties] = useState<Hotel[]>([]);
+  const [propertiesError, setPropertiesError] = useState("");
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [filter, setFilter] = useState<Filter>("all");
@@ -45,6 +49,7 @@ export function AdminClaims() {
   const [hotelStars, setHotelStars] = useState(4);
   const [hotelPrice, setHotelPrice] = useState("");
   const [hotelDescription, setHotelDescription] = useState("");
+  const [hotelVerified, setHotelVerified] = useState(false);
   const [addError, setAddError] = useState("");
   const [addBusy, setAddBusy] = useState(false);
 
@@ -54,6 +59,15 @@ export function AdminClaims() {
       setClaims(result.claims);
     } catch (e: unknown) {
       setError(e instanceof Error ? e.message : "Could not load the claims.");
+    }
+  }
+
+  async function loadProperties() {
+    try {
+      const result = await api<{ properties: Hotel[] }>("/api/properties?list=all");
+      setProperties(result.properties);
+    } catch (e: unknown) {
+      setPropertiesError(e instanceof Error ? e.message : "Could not load the properties.");
     }
   }
 
@@ -72,6 +86,7 @@ export function AdminClaims() {
         }
         setRoleState("admin");
         void loadClaims();
+        void loadProperties();
       })
       .catch(() => {
         if (!cancelled) setRoleState("denied");
@@ -98,8 +113,28 @@ export function AdminClaims() {
             : `Claim for ${claim.propertyName} rejected.`
       );
       await loadClaims();
+      await loadProperties();
     } catch (e: unknown) {
       setError(e instanceof Error ? e.message : "Could not update the claim.");
+    } finally {
+      setBusyId(null);
+    }
+  }
+
+  /** Mark any property verified from the team's own findings — no claim needed. */
+  async function markVerified(property: Hotel) {
+    setError("");
+    setNotice("");
+    setBusyId(property.slug);
+    try {
+      await api("/api/properties", {
+        method: "PATCH",
+        body: { slug: property.slug, action: "verify" },
+      });
+      setNotice(`${property.name} is now verified and live for guests.`);
+      await loadProperties();
+    } catch (e: unknown) {
+      setError(e instanceof Error ? e.message : "Could not mark the hotel verified.");
     } finally {
       setBusyId(null);
     }
@@ -114,6 +149,7 @@ export function AdminClaims() {
       await api("/api/properties", {
         method: "POST",
         body: {
+          verified: hotelVerified,
           hotel: {
             name: hotelName,
             propertyType: hotelType,
@@ -127,12 +163,18 @@ export function AdminClaims() {
           },
         },
       });
-      setNotice(`${hotelName} added as unclaimed — its owner can now claim it.`);
+      setNotice(
+        hotelVerified
+          ? `${hotelName} added and verified — it is live for guests now.`
+          : `${hotelName} added as unclaimed — its owner can now claim it.`
+      );
       setHotelName("");
       setHotelArea("");
       setHotelAddress("");
       setHotelPrice("");
       setHotelDescription("");
+      setHotelVerified(false);
+      await loadProperties();
     } catch (e: unknown) {
       setAddError(e instanceof Error ? e.message : "Could not add the hotel.");
     } finally {
@@ -330,12 +372,74 @@ export function AdminClaims() {
         </ul>
       )}
 
+      {/* All properties — mark any hotel verified from the team's findings */}
+      <section className="mt-8">
+        <h2 className="text-lg font-bold text-navy-900">All properties</h2>
+        <p className="mt-1 text-sm text-slate-500">
+          Every hotel in any status. Mark one verified when the team has
+          visited it and confirmed it with the owner — no claim needed.
+          Only verified hotels are visible to guests.
+        </p>
+        {propertiesError && (
+          <p className="mt-3 rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-red-600" role="alert">
+            {propertiesError}
+          </p>
+        )}
+        {properties.length === 0 && !propertiesError ? (
+          <div className="mt-4">
+            <EmptyState
+              icon={ClipboardList}
+              title="No properties yet"
+              body="Hotels appear here once they are added — by the team below, or by an owner listing a new hotel."
+            />
+          </div>
+        ) : (
+          <ul className="mt-4 space-y-3">
+            {properties.map((property) => (
+              <li
+                key={property.id}
+                className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-mist-200 bg-white p-4 shadow-sm"
+              >
+                <div>
+                  <p className="text-base font-bold text-navy-900">
+                    {property.name}
+                    <Link
+                      href={`/partner/properties/${property.slug}`}
+                      className="ml-2 text-sm font-semibold text-royal-600 hover:underline"
+                    >
+                      Manage
+                    </Link>
+                  </p>
+                  <p className="mt-0.5 text-sm text-slate-500">{property.area}</p>
+                </div>
+                <div className="flex items-center gap-3">
+                  <StatusPill status={property.verificationStatus ?? "unclaimed"} />
+                  {property.verificationStatus !== "verified" && (
+                    <button
+                      type="button"
+                      onClick={() => void markVerified(property)}
+                      disabled={busyId === property.slug}
+                      className="flex items-center gap-1.5 rounded-full bg-emerald-600 px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-emerald-700 disabled:opacity-60"
+                    >
+                      <ShieldCheck className="h-4 w-4" aria-hidden />
+                      Mark verified
+                    </button>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
       {/* Add a real hotel as unclaimed */}
       <section className="mt-8 rounded-3xl border border-mist-200 bg-white p-5 shadow-sm sm:p-6">
         <h2 className="text-lg font-bold text-navy-900">Add a real hotel as unclaimed</h2>
         <p className="mt-1 text-sm text-slate-500">
           After a visit, add the hotel here. It stays hidden from guests
-          until its owner claims it and you approve the claim.
+          until its owner claims it and you approve the claim — unless
+          you mark it verified immediately, for hotels the team already
+          visited and confirmed.
         </p>
         <form onSubmit={addHotel} className="mt-4 grid gap-4 sm:grid-cols-2" noValidate>
           <div>
@@ -402,13 +506,32 @@ export function AdminClaims() {
               {addError}
             </p>
           )}
+          <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-mist-200 bg-mist-50 p-4 sm:col-span-2">
+            <input
+              type="checkbox"
+              checked={hotelVerified}
+              onChange={(e) => setHotelVerified(e.target.checked)}
+              className="mt-0.5 h-5 w-5 shrink-0 accent-emerald-600"
+            />
+            <span>
+              <span className="block text-sm font-bold text-navy-900">
+                Mark verified immediately
+              </span>
+              <span className="mt-0.5 block text-sm leading-relaxed text-slate-500">
+                We already visited this hotel and confirmed it with the
+                owner — it goes live for guests as soon as it is added.
+                Leave it off and the hotel stays hidden until its owner
+                claims it.
+              </span>
+            </span>
+          </label>
           <div className="sm:col-span-2">
             <button
               type="submit"
               disabled={addBusy}
               className="rounded-full bg-navy-900 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-royal-600 disabled:cursor-not-allowed disabled:opacity-60"
             >
-              {addBusy ? "Adding…" : "Add hotel as unclaimed"}
+              {addBusy ? "Adding…" : hotelVerified ? "Add hotel and verify it" : "Add hotel as unclaimed"}
             </button>
           </div>
         </form>

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { getBrowserSupabase, isSupabaseConfigured } from "@/lib/supabase";
+import { resolveOwnerIdentifier } from "@/lib/ownerAuth";
 import { cn } from "@/lib/utils";
 
 /**
@@ -79,7 +80,17 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
       setError("Sign-in is not connected yet. Please try again later.");
       return;
     }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+    let emailForAuth = email.trim();
+    if (mode === "login") {
+      // A username registered through the short owner form signs in
+      // with the same field — it maps to the internal email.
+      const resolved = resolveOwnerIdentifier(email);
+      if ("error" in resolved) {
+        setError(resolved.error);
+        return;
+      }
+      emailForAuth = resolved.authEmail;
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       setError("Enter a valid email address.");
       return;
     }
@@ -116,7 +127,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
         }
       } else {
         const { data, error: signInError } = await supabase.auth.signInWithPassword({
-          email: email.trim(),
+          email: emailForAuth,
           password,
         });
         if (signInError) {
@@ -210,16 +221,16 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
       )}
       <div>
         <label htmlFor="auth-email" className={labelCls}>
-          Email address
+          {mode === "login" ? "Email or username" : "Email address"}
         </label>
         <input
           id="auth-email"
-          type="email"
+          type={mode === "login" ? "text" : "email"}
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          placeholder="you@example.com"
+          placeholder={mode === "login" ? "you@example.com or your username" : "you@example.com"}
           className={inputCls}
-          autoComplete="email"
+          autoComplete={mode === "login" ? "username" : "email"}
         />
       </div>
       <div>

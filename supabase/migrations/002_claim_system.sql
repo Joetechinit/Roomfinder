@@ -6,10 +6,13 @@
 -- What it does:
 --   * properties gain a verification status (unclaimed by default) plus
 --     who claimed it and who verified it. The rows already in the table
---     are the seeded demo listings the public site already shows, so
---     they are backfilled to 'verified' — real hotels added after this
---     migration start as 'unclaimed' and stay hidden from guests until
---     the RoomFinder team has visited and approved them.
+--     are the seeded demo listings — they were never visited or
+--     verified, so they stay 'unclaimed' and hidden from guests, exactly
+--     like any real hotel that has not been verified yet. Real hotels
+--     added after this migration also start as 'unclaimed' and stay
+--     hidden from guests until the RoomFinder team has visited and
+--     approved them (or an admin marks a hotel verified from the team's
+--     own findings).
 --   * claims table — one row per claim (existing hotel or new listing).
 --   * property_photos — ordered photos per property (carousel).
 --   * payout_details — a property's bank details, admin + owning owner
@@ -29,6 +32,20 @@ update public.profiles set role = 'hotel_owner' where role = 'partner';
 alter table public.profiles
   add constraint profiles_role_check
   check (role in ('customer', 'hotel_owner', 'admin'));
+
+-- ------------------------------------------------------- owner usernames
+-- The short "List your property" form accepts an email OR a username.
+-- Supabase Auth only takes an email, so a username is mapped to an
+-- internal email <username>@roomfinder.local (see lib/ownerAuth.ts);
+-- the chosen username is stored here so the owner can be shown and
+-- found by it. Unique, so two owners can never claim the same name.
+-- (A signed-out visitor cannot read profiles, so a taken username is
+-- reported from the sign-up error — the internal email collides, and
+-- Supabase answers "User already registered".)
+alter table public.profiles
+  add column if not exists username text;
+create unique index if not exists profiles_username_idx
+  on public.profiles (username) where username is not null;
 
 -- ------------------------------------------------------- verification status
 alter table public.properties
@@ -53,12 +70,18 @@ create index if not exists properties_verification_idx
 create index if not exists properties_claimed_by_idx
   on public.properties (claimed_by);
 
--- The seeded rows are the demo listings the site already shows: keep
--- them visible by marking them verified. Hotels added from now on
--- default to 'unclaimed' and stay hidden until verified.
+-- The seeded demo rows were never visited or verified, so they stay
+-- 'unclaimed' — the same as any real hotel that has not been verified.
+-- Guests see a property only once its status is 'verified'; owners see
+-- unclaimed properties so they can claim them. (The column default is
+-- already 'unclaimed', so this UPDATE is a no-op for the seeded rows —
+-- it is written out so the intent is explicit and so a re-run after a
+-- bad earlier run puts them back.)
 update public.properties
-  set verification_status = 'verified'
-  where verification_status = 'unclaimed';
+  set verification_status = 'unclaimed'
+  where verification_status = 'verified'
+    and claimed_by is null
+    and verified_at is null;
 
 -- -------------------------------------------------------------------- claims
 create table if not exists public.claims (

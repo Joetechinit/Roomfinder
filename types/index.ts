@@ -34,7 +34,8 @@ export interface Hotel {
   type: AccommodationType;
   facilities: string[];
   description: string;
-  /** Verification state. Undefined on demo data — demo counts as verified. */
+  /** Verification state. Undefined on demo data — an unclaimed stay,
+   *  invisible to guests until the team verifies it. */
   verificationStatus?: VerificationStatus;
   /** Extra photos, cover first. Undefined on demo data — the detail
    *  page falls back to the cover + room photos. */

@@ -59,10 +59,9 @@ export default async function HotelDetailsPage({
   const reviews = getReviewsForHotel(hotel.slug);
   const attractions = getAttractionsForCity(hotel.area);
   const photos = await getPropertyPhotos(hotel.slug);
-  // Demo stays carry no status and count as verified.
-  const verified =
-    hotel.verificationStatus === undefined ||
-    hotel.verificationStatus === "verified";
+  // The badge shows only on a truly verified property — never on a
+  // demo or unverified stay, whatever its status field says.
+  const verified = hotel.verificationStatus === "verified";
   const allProperties = await getProperties();
   const similar = allProperties
     .filter((h) => h.slug !== hotel.slug)

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowRight, MapPin } from "lucide-react";
+import { MapPin } from "lucide-react";
 import { destinations } from "@/data/destinations";
 import { DestinationCard } from "@/components/destinations/DestinationCard";
+import { getProperties } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Destinations in Lagos — RoomFinder",
@@ -10,7 +10,18 @@ export const metadata: Metadata = {
     "Explore the best Lagos areas to stay in — Lekki, Victoria Island, Ikoyi, Ikeja, Ajah, Surulere, Yaba and Ikorodu.",
 };
 
-export default function DestinationsPage() {
+/** Live data on every request — see lib/data.ts (connection()). */
+export const instant = false;
+
+export default async function DestinationsPage() {
+  // The counts on the cards are verified hotels only — an area with
+  // no verified stay shows 0, and its page shows the empty state.
+  const verified = await getProperties();
+  const verifiedCount = (slug: string) => {
+    const area = slug.replace(/-/g, " ");
+    return verified.filter((h) => h.area.toLowerCase().includes(area)).length;
+  };
+
   return (
     <main className="min-h-screen bg-white">
       <div className="bg-navy-900 py-12 sm:py-14">
@@ -32,33 +43,12 @@ export default function DestinationsPage() {
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {destinations.map((d) => (
-            <DestinationCard key={d.slug} destination={d} />
+            <DestinationCard
+              key={d.slug}
+              destination={{ ...d, propertiesCount: verifiedCount(d.slug) }}
+            />
           ))}
         </div>
-
-        <div className="mt-12 flex flex-col items-start justify-between gap-4 rounded-3xl bg-mist-50 p-6 sm:flex-row sm:items-center sm:p-8">
-          <div>
-            <h2 className="text-xl font-extrabold text-navy-900">
-              Can&apos;t decide where to go?
-            </h2>
-            <p className="mt-1 max-w-xl text-sm leading-relaxed text-slate-600">
-              Read the guides first — city comparisons, budget picks and
-              weekend ideas from the RoomFinder travel team.
-            </p>
-          </div>
-          <Link
-            href="/travel-guide"
-            className="inline-flex shrink-0 items-center gap-2 rounded-full bg-navy-900 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-royal-600"
-          >
-            Visit the travel guide
-            <ArrowRight className="h-4 w-4" aria-hidden />
-          </Link>
-        </div>
-
-        <p className="mt-8 text-center text-xs leading-relaxed text-slate-400">
-          Demonstration data: property counts are illustrative examples, not
-          real inventory figures.
-        </p>
       </div>
     </main>
   );

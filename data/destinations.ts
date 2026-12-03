@@ -166,10 +166,11 @@ export const destinations: Destination[] = [
 ];
 
 /**
- * Hotels to feature on a destination landing page: hotels in that
- * Lagos area first (matched on the area name), topped up with the
- * highest-rated hotels elsewhere so every destination shows at
- * least three stays. Demo data only.
+ * Demo data only — reads the seeded demo listings, which are
+ * UNVERIFIED and invisible to guests. Do NOT use this for any
+ * guest-facing list: public pages must read verified properties
+ * through getProperties() in lib/data.ts. No page uses this helper
+ * any more.
  */
 export function getDestinationHotels(slug: string, count = 4): Hotel[] {
   const area = slug.replace(/-/g, " ");
