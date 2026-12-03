@@ -5,16 +5,18 @@ import { OwnerQuickSignup } from "@/components/auth/OwnerQuickSignup";
 export const metadata: Metadata = {
   title: "List your property — RoomFinder",
   description:
-    "Create a hotel owner account in seconds — just an email or a username and a password — then claim your hotel or list it as new.",
+    "Create a hotel owner account — username, email and password — verify your email with a 6-digit code, then claim your hotel or list it as new.",
 };
 
 /**
  * The short owner path: a signed-out visitor who wants to list a
  * hotel lands here from "List your property" in the header, the
- * homepage, or the owner dashboard. Two fields only — email or
- * username + password — then straight to the properties-to-claim
- * list. The full Guest / Hotel owner sign-up at /auth/signup stays
- * as the guest path.
+ * homepage, or the owner dashboard. Three fields — username, email,
+ * password — then a 6-digit code goes to the email; once verified the
+ * owner picks one of two options: edit an existing hotel (claim it)
+ * or register a new one. A returning owner can also sign in with
+ * email only — a code, no password. The full Guest / Hotel owner
+ * sign-up at /auth/signup stays as the guest path.
  */
 export default function ListPropertyPage() {
   return (
@@ -23,10 +25,11 @@ export default function ListPropertyPage() {
         <div className="rounded-3xl border border-mist-200 bg-white p-6 shadow-lg sm:p-8">
           <h1 className="text-2xl font-extrabold text-navy-900">List your property</h1>
           <p className="mt-1 text-sm leading-relaxed text-slate-500">
-            Create your hotel owner account — just an email or a username
-            and a password. Then pick your hotel from the list to claim it,
-            or list it as new. Our team visits and verifies every hotel in
-            person before guests can see it.
+            Create your hotel owner account — username, email and
+            password. We send a 6-digit code to your email to verify it,
+            then you either claim your hotel or list it as new. Our team
+            visits and verifies every hotel in person before guests can
+            see it.
           </p>
           <OwnerQuickSignup />
           <p className="mt-6 text-center text-sm text-slate-500">

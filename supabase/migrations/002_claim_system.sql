@@ -34,14 +34,14 @@ alter table public.profiles
   check (role in ('customer', 'hotel_owner', 'admin'));
 
 -- ------------------------------------------------------- owner usernames
--- The short "List your property" form accepts an email OR a username.
--- Supabase Auth only takes an email, so a username is mapped to an
--- internal email <username>@roomfinder.local (see lib/ownerAuth.ts);
--- the chosen username is stored here so the owner can be shown and
--- found by it. Unique, so two owners can never claim the same name.
--- (A signed-out visitor cannot read profiles, so a taken username is
--- reported from the sign-up error — the internal email collides, and
--- Supabase answers "User already registered".)
+-- The short "List your property" form collects a username alongside
+-- the email and password. The username is stored here so the owner
+-- can be shown and found by it — it is NOT used to sign in. Auth
+-- always uses the real email (a verification code goes to it), so
+-- there is no internal-email mapping for usernames. Unique, so two
+-- owners can never claim the same name. (A signed-out visitor cannot
+-- read profiles, so a taken username is reported from the sign-up
+-- error — the unique index rejects the duplicate.)
 alter table public.profiles
   add column if not exists username text;
 create unique index if not exists profiles_username_idx

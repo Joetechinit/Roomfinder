@@ -71,11 +71,11 @@ export function Header() {
     }
   }, []);
 
-  // Owners go straight to the properties-to-claim list; everyone
-  // else goes to the short owner sign-up (email or username +
-  // password, then the claim list).
+  // Owners go straight to the two-option screen (edit an existing
+  // hotel or register a new one); everyone else goes to the short
+  // owner sign-up (username + email + password, then a code).
   const listPropertyHref =
-    userRole === "hotel_owner" ? "/partner/claim" : "/auth/list-property";
+    userRole === "hotel_owner" ? "/partner/start" : "/auth/list-property";
 
   const handleSignOut = async () => {
     try {

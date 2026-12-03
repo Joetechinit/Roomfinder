@@ -5,17 +5,31 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { getBrowserSupabase, isSupabaseConfigured } from "@/lib/supabase";
 import { api, fetchMyRole } from "@/components/owner/session";
-import { resolveOwnerIdentifier } from "@/lib/ownerAuth";
+import { isValidEmail, isValidUsername, usernameError } from "@/lib/ownerAuth";
 
 /**
- * The short way in for hotel owners: one field for an email address
- * OR a username, plus a password — nothing else. No full name, no
- * phone; those come later, when the owner claims or lists a hotel.
+ * The way in for hotel owners, kept as simple as possible:
  *
- * On success the account is created with role "hotel_owner", the
- * owner is signed in, and they land directly on the properties-to-
- * claim list (/partner/claim). A signed-in owner who opens this page
- * is sent straight there too.
+ * 1. Register — three fields only: username, email, password.
+ * 2. RoomFinder sends a 6-digit code to that email; the owner types
+ *    it in here. (Supabase Auth email OTP: signUp then verifyOtp
+ *    type "signup". The code only arrives if the project's "Confirm
+ *    signup" email template includes the 6-digit token
+ *    {{ .Token }} — with the default link-only template the owner
+ *    gets a link instead of a code.)
+ * 3. Once verified, the owner lands on the two-option screen
+ *    (/partner/start): edit an existing hotel, or register a new one.
+ *
+ * A returning owner can also sign in with email only — no password:
+ * "Already have an account? Sign in with email" sends a 6-digit code
+ * (signInWithOtp, then verifyOtp type "email"; the "Magic Link"
+ * template must likewise include {{ .Token }}). The email+password
+ * sign-in at /auth/login stays as a fallback.
+ *
+ * The username is for the profile only. Login and verification
+ * always use the real email — there is no username sign-in and no
+ * internal-email mapping (the old <username>@roomfinder.local scheme
+ * could not receive a code, so it was removed).
  */
 
 const inputCls =
@@ -54,22 +68,34 @@ async function ensureOwnerProfile(
   }
 }
 
+type SignedIn = "signed-out" | "customer" | "hotel_owner" | "admin" | "error";
+type View = "register" | "passwordless" | "code";
+
 export function OwnerQuickSignup() {
   const router = useRouter();
-  const [identifier, setIdentifier] = useState("");
+  const [view, setView] = useState<View>("register");
+  const [username, setUsername] = useState("");
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [code, setCode] = useState("");
+  // The address the code went to, and which OTP flow it belongs to:
+  // "signup" for a new registration, "email" for passwordless sign-in.
+  const [pendingEmail, setPendingEmail] = useState("");
+  const [otpType, setOtpType] = useState<"signup" | "email">("signup");
+  const [codePurpose, setCodePurpose] = useState<"register" | "passwordless">(
+    "register"
+  );
   const [error, setError] = useState("");
   const [info, setInfo] = useState("");
   const [busy, setBusy] = useState(false);
+  const [resendIn, setResendIn] = useState(0);
   const [switching, setSwitching] = useState(false);
   const [switchError, setSwitchError] = useState("");
   // Start signed-out so the form renders immediately (and in the
   // server HTML); the effect below upgrades this when a session is
-  // found — an owner is sent straight to the claim list, a guest is
-  // offered the one-tap switch, an admin gets the queue link.
-  const [signedIn, setSignedIn] = useState<
-    "signed-out" | "customer" | "hotel_owner" | "admin" | "error"
-  >("signed-out");
+  // found — an owner is sent straight to the two-option screen, a
+  // guest is offered the one-tap switch, an admin gets the queue link.
+  const [signedIn, setSignedIn] = useState<SignedIn>("signed-out");
 
   useEffect(() => {
     let cancelled = false;
@@ -89,9 +115,17 @@ export function OwnerQuickSignup() {
     };
   }, []);
 
-  // An owner who is already signed in goes straight to the list.
+  // Resend cooldown countdown (Supabase also rate-limits code emails).
   useEffect(() => {
-    if (signedIn === "hotel_owner") router.replace("/partner/claim");
+    if (resendIn <= 0) return;
+    const timer = setTimeout(() => setResendIn((n) => n - 1), 1000);
+    return () => clearTimeout(timer);
+  }, [resendIn]);
+
+  // A verified owner who is already signed in goes straight to the
+  // two-option screen — edit an existing hotel or register a new one.
+  useEffect(() => {
+    if (signedIn === "hotel_owner") router.replace("/partner/start");
   }, [signedIn, router]);
 
   async function switchToOwner() {
@@ -99,7 +133,7 @@ export function OwnerQuickSignup() {
     setSwitching(true);
     try {
       await api("/api/me", { method: "PATCH", body: { role: "hotel_owner" } });
-      router.push("/partner/claim");
+      router.push("/partner/start");
       router.refresh();
     } catch (e: unknown) {
       setSwitchError(e instanceof Error ? e.message : "Could not switch the account.");
@@ -108,7 +142,35 @@ export function OwnerQuickSignup() {
     }
   }
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  /** After a code is verified: finish the profile, then land by role. */
+  async function finishVerifiedSignIn(userId: string, name: string | null) {
+    if (codePurpose === "register") {
+      await ensureOwnerProfile(userId, name);
+    }
+    const me = await fetchMyRole();
+    if (me?.role === "hotel_owner") setSignedIn("hotel_owner");
+    else if (me?.role === "admin") setSignedIn("admin");
+    else if (me) setSignedIn("customer");
+    else setSignedIn("error");
+    router.refresh();
+  }
+
+  function startCodeStep(
+    address: string,
+    type: "signup" | "email",
+    purpose: "register" | "passwordless"
+  ) {
+    setPendingEmail(address);
+    setOtpType(type);
+    setCodePurpose(purpose);
+    setCode("");
+    setError("");
+    setInfo(`We sent a 6-digit code to ${address}. Enter it below.`);
+    setResendIn(60);
+    setView("code");
+  }
+
+  const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
     setInfo("");
@@ -116,9 +178,12 @@ export function OwnerQuickSignup() {
       setError("Sign-in is not connected yet. Please try again later.");
       return;
     }
-    const resolved = resolveOwnerIdentifier(identifier);
-    if ("error" in resolved) {
-      setError(resolved.error);
+    if (!isValidUsername(username)) {
+      setError(usernameError(username));
+      return;
+    }
+    if (!isValidEmail(email)) {
+      setError("Enter a valid email address — the verification code goes there.");
       return;
     }
     if (password.length < 6) {
@@ -128,43 +193,155 @@ export function OwnerQuickSignup() {
     setBusy(true);
     try {
       const supabase = getBrowserSupabase();
+      const address = email.trim().toLowerCase();
+      const name = username.trim().toLowerCase();
       const { data, error: signUpError } = await supabase.auth.signUp({
-        email: resolved.authEmail,
+        email: address,
         password,
         options: {
-          data: { username: resolved.username, role: "hotel_owner" },
+          data: { username: name, role: "hotel_owner" },
         },
       });
       if (signUpError) {
         const message = signUpError.message.toLowerCase();
         if (message.includes("already registered") || message.includes("already exists")) {
           setError(
-            resolved.kind === "username"
-              ? "That username is already taken — pick another one, or sign in instead."
-              : "That email already has an account — sign in instead."
+            "That email already has an account — sign in with a code instead."
           );
+          setView("passwordless");
         } else {
           setError(signUpError.message);
         }
         return;
       }
       if (data.session?.user) {
-        await ensureOwnerProfile(data.session.user.id, resolved.username);
-        router.push("/partner/claim");
-        router.refresh();
+        // Email confirmation is switched off: already signed in, no
+        // code needed — straight to the two-option screen.
+        await ensureOwnerProfile(data.session.user.id, name);
+        setSignedIn("hotel_owner");
       } else {
-        // Email confirmation is switched on: no session until the
-        // confirmation link is clicked.
-        if (resolved.kind === "username") {
-          setInfo(
-            "Your username account was created, but email confirmation is switched on and no confirmation link can reach a username account. Sign up with a real email address instead, or ask the RoomFinder team to switch email confirmation off."
+        // Confirmation is on: the code is in the email just sent.
+        startCodeStep(address, "signup", "register");
+      }
+    } catch {
+      setError("Something went wrong. Please try again.");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handlePasswordless = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError("");
+    setInfo("");
+    if (!isSupabaseConfigured()) {
+      setError("Sign-in is not connected yet. Please try again later.");
+      return;
+    }
+    if (!isValidEmail(email)) {
+      setError("Enter a valid email address.");
+      return;
+    }
+    setBusy(true);
+    try {
+      const supabase = getBrowserSupabase();
+      const address = email.trim().toLowerCase();
+      const { error: otpError } = await supabase.auth.signInWithOtp({
+        email: address,
+        options: { shouldCreateUser: false },
+      });
+      if (otpError) {
+        const message = otpError.message.toLowerCase();
+        if (
+          message.includes("not found") ||
+          message.includes("no user") ||
+          message.includes("unable to validate")
+        ) {
+          setError(
+            "No owner account with that email yet — create one below, it takes a minute."
           );
+          setView("register");
         } else {
-          setInfo(
-            "Account created — check your email for the confirmation link, then sign in."
-          );
+          setError(otpError.message);
+        }
+        return;
+      }
+      startCodeStep(address, "email", "passwordless");
+    } catch {
+      setError("Something went wrong. Please try again.");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleCode = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError("");
+    setInfo("");
+    const token = code.trim();
+    if (!/^\d{6}$/.test(token)) {
+      setError("Enter the 6-digit code from your email.");
+      return;
+    }
+    setBusy(true);
+    try {
+      const supabase = getBrowserSupabase();
+      const { data, error: verifyError } = await supabase.auth.verifyOtp({
+        email: pendingEmail,
+        token,
+        type: otpType,
+      });
+      if (verifyError) {
+        const message = verifyError.message.toLowerCase();
+        if (message.includes("expired") || message.includes("invalid")) {
+          setError("That code did not work — it may have expired. Ask for a new one below.");
+        } else {
+          setError(verifyError.message);
+        }
+        return;
+      }
+      if (data.session?.user) {
+        const name =
+          codePurpose === "register" ? username.trim().toLowerCase() : null;
+        await finishVerifiedSignIn(data.session.user.id, name);
+      } else {
+        setError("Verification did not sign you in. Ask for a new code and try again.");
+      }
+    } catch {
+      setError("Something went wrong. Please try again.");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleResend = async () => {
+    if (resendIn > 0) return;
+    setError("");
+    setInfo("");
+    setBusy(true);
+    try {
+      const supabase = getBrowserSupabase();
+      if (otpType === "signup") {
+        const { error } = await supabase.auth.resend({
+          type: "signup",
+          email: pendingEmail,
+        });
+        if (error) {
+          setError(error.message);
+          return;
+        }
+      } else {
+        const { error } = await supabase.auth.signInWithOtp({
+          email: pendingEmail,
+          options: { shouldCreateUser: false },
+        });
+        if (error) {
+          setError(error.message);
+          return;
         }
       }
+      setInfo(`A new code is on its way to ${pendingEmail}.`);
+      setResendIn(60);
     } catch {
       setError("Something went wrong. Please try again.");
     } finally {
@@ -225,24 +402,170 @@ export function OwnerQuickSignup() {
     );
   }
 
+  if (view === "code") {
+    return (
+      <form onSubmit={handleCode} className="mt-6 space-y-4" noValidate>
+        <div>
+          <label htmlFor="owner-code" className={labelCls}>
+            Verification code
+          </label>
+          <input
+            id="owner-code"
+            type="text"
+            inputMode="numeric"
+            autoComplete="one-time-code"
+            value={code}
+            onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
+            placeholder="6-digit code"
+            className="w-full rounded-xl border border-mist-300 bg-white px-3 py-2.5 text-center text-lg font-bold tracking-[0.5em] text-navy-900 outline-none transition-colors placeholder:text-slate-400 focus:border-royal-600"
+          />
+          <p className="mt-1.5 text-xs leading-relaxed text-slate-500">
+            Sent to {pendingEmail}. The code expires after a short time — if
+            it does not arrive, check your spam folder.
+          </p>
+        </div>
+        {error && (
+          <p className="rounded-xl bg-red-50 px-3 py-2 text-sm font-medium text-red-600" role="alert">
+            {error}
+          </p>
+        )}
+        {info && (
+          <p className="rounded-xl bg-emerald-50 px-3 py-2 text-sm font-medium text-emerald-700" role="status">
+            {info}
+          </p>
+        )}
+        <button
+          type="submit"
+          disabled={busy}
+          className="w-full rounded-full bg-royal-600 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-royal-700 disabled:cursor-not-allowed disabled:opacity-60"
+        >
+          {busy ? "Please wait…" : "Verify my email"}
+        </button>
+        <p className="text-center text-sm text-slate-500">
+          No code yet?{" "}
+          <button
+            type="button"
+            onClick={handleResend}
+            disabled={busy || resendIn > 0}
+            className="font-bold text-royal-600 hover:underline disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            {resendIn > 0 ? `Resend code in ${resendIn}s` : "Send a new code"}
+          </button>
+        </p>
+        <p className="text-center text-sm text-slate-500">
+          Wrong email?{" "}
+          <button
+            type="button"
+            onClick={() => {
+              setView(codePurpose === "register" ? "register" : "passwordless");
+              setError("");
+              setInfo("");
+            }}
+            className="font-bold text-royal-600 hover:underline"
+          >
+            Go back
+          </button>
+        </p>
+      </form>
+    );
+  }
+
+  if (view === "passwordless") {
+    return (
+      <form onSubmit={handlePasswordless} className="mt-6 space-y-4" noValidate>
+        <div>
+          <label htmlFor="owner-email" className={labelCls}>
+            Email address
+          </label>
+          <input
+            id="owner-email"
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="you@example.com"
+            className={inputCls}
+            autoComplete="email"
+          />
+          <p className="mt-1.5 text-xs leading-relaxed text-slate-500">
+            No password needed — we send a 6-digit code to this email and
+            that signs you in.
+          </p>
+        </div>
+        {error && (
+          <p className="rounded-xl bg-red-50 px-3 py-2 text-sm font-medium text-red-600" role="alert">
+            {error}
+          </p>
+        )}
+        {info && (
+          <p className="rounded-xl bg-emerald-50 px-3 py-2 text-sm font-medium text-emerald-700" role="status">
+            {info}
+          </p>
+        )}
+        <button
+          type="submit"
+          disabled={busy}
+          className="w-full rounded-full bg-royal-600 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-royal-700 disabled:cursor-not-allowed disabled:opacity-60"
+        >
+          {busy ? "Please wait…" : "Send me a sign-in code"}
+        </button>
+        <p className="text-center text-sm text-slate-500">
+          New here?{" "}
+          <button
+            type="button"
+            onClick={() => {
+              setView("register");
+              setError("");
+              setInfo("");
+            }}
+            className="font-bold text-royal-600 hover:underline"
+          >
+            Create an owner account
+          </button>
+        </p>
+        <p className="text-center text-sm text-slate-500">
+          Prefer a password?{" "}
+          <Link href="/auth/login" className="font-bold text-royal-600 hover:underline">
+            Sign in with password
+          </Link>
+        </p>
+      </form>
+    );
+  }
+
   return (
-    <form onSubmit={handleSubmit} className="mt-6 space-y-4" noValidate>
+    <form onSubmit={handleRegister} className="mt-6 space-y-4" noValidate>
       <div>
-        <label htmlFor="owner-identifier" className={labelCls}>
-          Email or username
+        <label htmlFor="owner-username" className={labelCls}>
+          Username
         </label>
         <input
-          id="owner-identifier"
+          id="owner-username"
           type="text"
-          value={identifier}
-          onChange={(e) => setIdentifier(e.target.value)}
-          placeholder="you@example.com or your username"
+          value={username}
+          onChange={(e) => setUsername(e.target.value)}
+          placeholder="e.g. adaezehotels"
           className={inputCls}
           autoComplete="username"
         />
         <p className="mt-1.5 text-xs leading-relaxed text-slate-500">
-          Any email address works, or pick a username (3–30 characters).
-          No full name or phone needed now — those come later.
+          3–30 characters, letters, numbers, dots, underscores and hyphens.
+        </p>
+      </div>
+      <div>
+        <label htmlFor="owner-email" className={labelCls}>
+          Email address
+        </label>
+        <input
+          id="owner-email"
+          type="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          placeholder="you@example.com"
+          className={inputCls}
+          autoComplete="email"
+        />
+        <p className="mt-1.5 text-xs leading-relaxed text-slate-500">
+          Any email address works. We send a verification code here.
         </p>
       </div>
       <div>
@@ -278,9 +601,17 @@ export function OwnerQuickSignup() {
       </button>
       <p className="text-center text-sm text-slate-500">
         Already have an account?{" "}
-        <Link href="/auth/login" className="font-bold text-royal-600 hover:underline">
-          Sign in
-        </Link>
+        <button
+          type="button"
+          onClick={() => {
+            setView("passwordless");
+            setError("");
+            setInfo("");
+          }}
+          className="font-bold text-royal-600 hover:underline"
+        >
+          Sign in with email
+        </button>
       </p>
     </form>
   );

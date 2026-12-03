@@ -3,11 +3,17 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { getBrowserSupabase, isSupabaseConfigured } from "@/lib/supabase";
-import { resolveOwnerIdentifier } from "@/lib/ownerAuth";
 import { cn } from "@/lib/utils";
 
 /**
  * Sign-in / sign-up form (email + password, Supabase Auth).
+ *
+ * Sign-in is by email address only. An earlier version accepted a
+ * username here and mapped it to an internal email — that scheme was
+ * removed (2026-12-03) because it cannot receive a verification
+ * code; login and verification always use the real email now. Owners
+ * who prefer no password sign in with an email code from
+ * /auth/list-property instead.
  *
  * On sign-up a matching profiles row is created (id = auth user id,
  * role "customer"); on sign-in a missing profile row is created the
@@ -81,16 +87,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
       return;
     }
     let emailForAuth = email.trim();
-    if (mode === "login") {
-      // A username registered through the short owner form signs in
-      // with the same field — it maps to the internal email.
-      const resolved = resolveOwnerIdentifier(email);
-      if ("error" in resolved) {
-        setError(resolved.error);
-        return;
-      }
-      emailForAuth = resolved.authEmail;
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailForAuth)) {
       setError("Enter a valid email address.");
       return;
     }
@@ -221,16 +218,16 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
       )}
       <div>
         <label htmlFor="auth-email" className={labelCls}>
-          {mode === "login" ? "Email or username" : "Email address"}
+          Email address
         </label>
         <input
           id="auth-email"
-          type={mode === "login" ? "text" : "email"}
+          type="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          placeholder={mode === "login" ? "you@example.com or your username" : "you@example.com"}
+          placeholder="you@example.com"
           className={inputCls}
-          autoComplete={mode === "login" ? "username" : "email"}
+          autoComplete="email"
         />
       </div>
       <div>
