@@ -12,7 +12,6 @@ import {
   UsersRound,
   X,
 } from "lucide-react";
-import { hotels } from "@/data/hotels";
 import type { AccommodationType, Hotel } from "@/types";
 import { formatDateShort, formatNaira, nightsBetween } from "@/lib/utils";
 import { cn } from "@/lib/utils";
@@ -104,6 +103,7 @@ function applySort(list: Hotel[], sort: SortOption): Hotel[] {
 }
 
 export function HotelsResults({
+  hotels,
   destination,
   checkIn,
   checkOut,
@@ -113,6 +113,8 @@ export function HotelsResults({
   initialQuery = "",
   initialMaxPrice = 0,
 }: {
+  /** Properties to search — from the database, demo data as fallback. */
+  hotels: Hotel[];
   destination: string;
   checkIn: string;
   checkOut: string;
@@ -161,7 +163,7 @@ export function HotelsResults({
   const results = useMemo(() => {
     const filtered = applyFilters(hotels, filters, destination, query);
     return applySort(filtered, sort);
-  }, [filters, sort, destination, query]);
+  }, [hotels, filters, sort, destination, query]);
 
   const visible = results.slice(0, visibleCount);
   const activeSortLabel = SORT_OPTIONS.find((o) => o.value === sort)?.label ?? "Recommended";

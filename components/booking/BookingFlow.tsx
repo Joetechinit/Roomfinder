@@ -28,6 +28,7 @@ import {
 } from "lucide-react";
 import type { DemoBooking, Hotel, PaymentMethod, PaymentMethodId, Room } from "@/types";
 import { formatDateShort, formatNaira, generateBookingReference, nightsBetween, priceBreakdown, todayISO } from "@/lib/utils";
+import { getBrowserSupabase, isSupabaseConfigured } from "@/lib/supabase";
 import { cn } from "@/lib/utils";
 import { BookingSummary } from "@/components/booking/BookingSummary";
 
@@ -153,6 +154,7 @@ export function BookingFlow({
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethodId | "">("");
   const [paymentError, setPaymentError] = useState("");
   const [confirmation, setConfirmation] = useState<DemoBooking | null>(null);
+  const [saving, setSaving] = useState(false);
 
   const nights = nightsBetween(checkIn, checkOut);
   const { total } = priceBreakdown(room.pricePerNight, nights, roomsCount);
@@ -204,15 +206,56 @@ export function BookingFlow({
     return Object.keys(next).length === 0;
   };
 
-  const handleConfirm = () => {
+  const handleConfirm = async () => {
     if (!paymentMethod) {
       setPaymentError("Please choose a payment method to continue.");
       return;
     }
     setPaymentError("");
+    setSaving(true);
     const method = PAYMENT_METHODS.find((p) => p.method.id === paymentMethod);
+    const guestName = `${title} ${firstName.trim()} ${lastName.trim()}`.replace(/\s+/g, " ").trim();
+    // Save to the database when it is connected. A signed-in guest's
+    // booking is linked to their account; guests check out without one.
+    // Any failure falls back to a local reference — checkout never breaks.
+    let reference = generateBookingReference();
+    try {
+      let accessToken: string | undefined;
+      if (isSupabaseConfigured()) {
+        const { data } = await getBrowserSupabase().auth.getSession();
+        accessToken = data.session?.access_token;
+      }
+      const res = await fetch("/api/bookings", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
+        },
+        body: JSON.stringify({
+          hotelSlug: hotel.slug,
+          roomSlug: room.id,
+          guestName,
+          guestEmail: email.trim(),
+          guestPhone: phone.trim(),
+          checkIn,
+          checkOut,
+          guests,
+          rooms: roomsCount,
+          paymentMethod,
+        }),
+      });
+      if (res.ok) {
+        const data = (await res.json()) as { reference?: unknown };
+        if (typeof data.reference === "string" && data.reference) {
+          reference = data.reference;
+        }
+      }
+    } catch {
+      // Database unreachable — the local reference below still confirms.
+    }
+    setSaving(false);
     const booking: DemoBooking = {
-      reference: generateBookingReference(),
+      reference,
       hotelSlug: hotel.slug,
       hotelName: hotel.name,
       hotelImage: hotel.image,
@@ -224,7 +267,7 @@ export function BookingFlow({
       nights,
       guests,
       rooms: roomsCount,
-      guestName: `${title} ${firstName.trim()} ${lastName.trim()}`.replace(/\s+/g, " ").trim(),
+      guestName,
       guestEmail: email.trim(),
       total,
       paymentMethod: paymentMethod as PaymentMethodId,
@@ -770,10 +813,11 @@ export function BookingFlow({
                 <button
                   type="button"
                   onClick={handleConfirm}
-                  className="flex flex-1 items-center justify-center gap-2 rounded-full bg-navy-900 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-navy-800"
+                  disabled={saving}
+                  className="flex flex-1 items-center justify-center gap-2 rounded-full bg-navy-900 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-navy-800 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   <ShieldCheck className="h-4 w-4" aria-hidden />
-                  Confirm demo booking · {formatNaira(total)}
+                  {saving ? "Saving your booking…" : `Confirm demo booking · ${formatNaira(total)}`}
                 </button>
               </div>
               <p className="mt-3 text-center text-xs text-slate-500">

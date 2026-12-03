@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getHallBySlug, halls } from "@/data/halls";
+import { halls } from "@/data/halls";
+import { getHallBySlug } from "@/lib/data";
+
+/** Live data on every request — see lib/data.ts (connection()). */
+export const instant = false;
 import { HallDetails } from "@/components/halls/HallDetails";
 
 export async function generateStaticParams() {
@@ -13,7 +17,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const hall = getHallBySlug(slug);
+  const hall = await getHallBySlug(slug);
   if (!hall) {
     return { title: "Event hall not found — RoomFinder" };
   }
@@ -29,7 +33,7 @@ export default async function HallDetailsPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const hall = getHallBySlug(slug);
+  const hall = await getHallBySlug(slug);
 
   if (!hall) {
     notFound();

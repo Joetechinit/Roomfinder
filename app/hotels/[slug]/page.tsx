@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getHotelBySlug, hotels } from "@/data/hotels";
-import { getRoomsForHotel, getAttractionsForCity } from "@/data/rooms";
+import { hotels } from "@/data/hotels";
+import { getProperties, getPropertyBySlug, getRoomsForProperty } from "@/lib/data";
+
+/** Live data on every request — see lib/data.ts (connection()). */
+export const instant = false;
+import { getAttractionsForCity } from "@/data/rooms";
 import { getReviewsForHotel } from "@/data/reviews";
 import { HotelDetails } from "@/components/hotels/HotelDetails";
 
@@ -15,7 +19,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const hotel = getHotelBySlug(slug);
+  const hotel = await getPropertyBySlug(slug);
   if (!hotel) {
     return { title: "Hotel not found — RoomFinder" };
   }
@@ -31,16 +35,17 @@ export default async function HotelDetailsPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const hotel = getHotelBySlug(slug);
+  const hotel = await getPropertyBySlug(slug);
 
   if (!hotel) {
     notFound();
   }
 
-  const rooms = getRoomsForHotel(hotel);
+  const rooms = await getRoomsForProperty(hotel);
   const reviews = getReviewsForHotel(hotel.slug);
   const attractions = getAttractionsForCity(hotel.area);
-  const similar = hotels
+  const allProperties = await getProperties();
+  const similar = allProperties
     .filter((h) => h.slug !== hotel.slug)
     .sort((a, b) => {
       const aScore = (a.city === hotel.city ? 2 : 0) + (a.type === hotel.type ? 1 : 0);

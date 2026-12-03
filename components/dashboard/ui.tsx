@@ -73,6 +73,8 @@ const STATUS_STYLES: Record<string, string> = {
   Draft: "bg-mist-100 text-slate-500",
   Published: "bg-emerald-50 text-emerald-700",
   New: "bg-royal-50 text-royal-600",
+  Contacted: "bg-royal-50 text-royal-600",
+  Declined: "bg-red-50 text-red-600",
   "Coming soon": "bg-mist-100 text-slate-500",
 };
 

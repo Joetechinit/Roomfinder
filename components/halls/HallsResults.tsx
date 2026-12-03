@@ -2,8 +2,8 @@
 
 import { useMemo, useState } from "react";
 import { Banknote, MapPin, Search, SearchX } from "lucide-react";
-import { halls } from "@/data/halls";
 import { lagosAreas } from "@/data/hotels";
+import type { Hall } from "@/types";
 import { HallCard } from "@/components/halls/HallCard";
 
 /**
@@ -19,7 +19,7 @@ const PRICE_OPTIONS: { value: string; label: string }[] = [
   { value: "2000000", label: "Up to ₦2,000,000" },
 ];
 
-export function HallsResults() {
+export function HallsResults({ halls }: { halls: Hall[] }) {
   const [name, setName] = useState("");
   const [area, setArea] = useState("");
   const [maxPrice, setMaxPrice] = useState("");
@@ -33,7 +33,7 @@ export function HallsResults() {
       if (h.pricePerDay > max) return false;
       return true;
     });
-  }, [name, area, maxPrice]);
+  }, [halls, name, area, maxPrice]);
 
   const fieldCls =
     "w-full rounded-xl border border-mist-300 bg-white px-3 py-2.5 text-sm font-medium text-navy-900 outline-none transition-colors placeholder:text-slate-400 focus:border-royal-600";

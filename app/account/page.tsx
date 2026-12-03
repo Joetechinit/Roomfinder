@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -56,6 +56,8 @@ import {
   getTodayServerSnapshot,
   getTodaySnapshot,
 } from "@/lib/utils";
+import { getBrowserSupabase, isSupabaseConfigured } from "@/lib/supabase";
+import { mapDbBookingToDemo, type DbBookingRow } from "@/lib/bookings";
 
 /* ---------- Favourites (same pattern as HotelCard) ---------- */
 
@@ -414,12 +416,54 @@ export default function AccountPage() {
     readDemoBookings,
     () => []
   );
+
+  // Real bookings from the database, when the guest is signed in.
+  // null = signed out or database unreachable → the demo bookings
+  // below are used instead. An empty array = signed in, no bookings.
+  const [dbBookings, setDbBookings] = useState<DemoBooking[] | null>(null);
+  const [authName, setAuthName] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!isSupabaseConfigured()) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const supabase = getBrowserSupabase();
+        const {
+          data: { user },
+        } = await supabase.auth.getUser();
+        if (!user || cancelled) return;
+        const meta = user.user_metadata as Record<string, unknown> | undefined;
+        const name =
+          typeof meta?.full_name === "string" && meta.full_name
+            ? meta.full_name
+            : user.email ?? null;
+        setAuthName(name);
+        const { data, error } = await supabase
+          .from("bookings")
+          .select(
+            "reference,check_in,check_out,nights,guests,rooms_booked,guest_name,guest_email,total_amount,payment_method,payment_status,status,created_at,properties(name,slug,area,city,image),rooms(name)"
+          )
+          .eq("user_id", user.id)
+          .order("created_at", { ascending: false });
+        if (error || cancelled) return;
+        setDbBookings((data as unknown as DbBookingRow[]).map(mapDbBookingToDemo));
+      } catch {
+        // Database unreachable — the demo bookings below still show.
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   const bookings = useMemo(() => {
+    if (dbBookings !== null) return dbBookings;
     if (!today) return [];
     const seeds = seedDemoBookings(today);
     const seen = new Set(storedBookings.map((b) => b.reference));
     return [...storedBookings, ...seeds.filter((b) => !seen.has(b.reference))];
-  }, [storedBookings, today]);
+  }, [dbBookings, storedBookings, today]);
 
   const [search, setSearch] = useState("");
   const [selected, setSelected] = useState<DemoBooking | null>(null);
@@ -502,7 +546,45 @@ export default function AccountPage() {
     writeDemoBookings(list);
   };
 
-  const cancelBooking = (reference: string) => {
+  const cancelBooking = async (reference: string) => {
+    // A real booking is cancelled in the database; a demo booking is
+    // cancelled in this browser's storage.
+    if (dbBookings !== null) {
+      try {
+        const supabase = getBrowserSupabase();
+        const {
+          data: { session },
+        } = await supabase.auth.getSession();
+        const res = await fetch("/api/bookings", {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+            ...(session?.access_token
+              ? { Authorization: `Bearer ${session.access_token}` }
+              : {}),
+          },
+          body: JSON.stringify({ reference }),
+        });
+        if (res.ok) {
+          setDbBookings((prev) =>
+            prev === null
+              ? prev
+              : prev.map((b) =>
+                  b.reference === reference ? { ...b, status: "Cancelled" } : b
+                )
+          );
+        }
+      } catch {
+        // Cancel failed — the booking stays as it was.
+      }
+      setConfirmingRef(null);
+      setSelected((current) =>
+        current && current.reference === reference
+          ? { ...current, status: "Cancelled" }
+          : current
+      );
+      return;
+    }
     persistBookings(
       bookings.map((b) =>
         b.reference === reference ? { ...b, status: "Cancelled" } : b
@@ -549,7 +631,7 @@ export default function AccountPage() {
     setProfileSaved(true);
   };
 
-  const firstName = profile.name.trim().split(" ")[0] || "Adaeze";
+  const firstName = (authName ?? profile.name).trim().split(" ")[0] || "Adaeze";
 
   const navItems: DashboardNavItem[] = [
     { id: "overview", label: "Overview", icon: LayoutDashboard },
@@ -571,7 +653,7 @@ export default function AccountPage() {
     <DashboardShell
       brand="My Account"
       brandTagline="Your stays, bookings and saved hotels in one place."
-      userName={profile.name}
+      userName={authName ?? profile.name}
       userRole="Guest · Lagos, Nigeria"
       navItems={navItems}
       activeId={section}
@@ -581,7 +663,13 @@ export default function AccountPage() {
     >
       {section === "overview" && (
         <div className="space-y-6">
-          <DemoNote text="Demonstration dashboard — bookings, points and notifications are examples stored only in your browser. No real reservation exists." />
+          <DemoNote
+            text={
+              dbBookings !== null
+                ? "Your bookings below are saved to your RoomFinder account. Points and notifications are still demonstration examples."
+                : "Demonstration dashboard — bookings, points and notifications are examples stored only in your browser. No real reservation exists."
+            }
+          />
 
           {/* Welcome card */}
           <div className="overflow-hidden rounded-3xl bg-navy-900 shadow-lg shadow-navy-900/10">

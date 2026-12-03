@@ -6,8 +6,13 @@ import { PopularDestinations } from "@/components/homepage/PopularDestinations";
 import { FeaturedHotels } from "@/components/homepage/FeaturedHotels";
 import { PromoBanner } from "@/components/homepage/PromoBanner";
 import { Newsletter } from "@/components/homepage/Newsletter";
+import { getProperties } from "@/lib/data";
 
-export default function Home() {
+/** Live data on every request — see lib/data.ts (connection()). */
+export const instant = false;
+
+export default async function Home() {
+  const properties = await getProperties();
   return (
     <>
       <Hero />
@@ -16,7 +21,7 @@ export default function Home() {
       <div className="relative z-10 mx-auto -mt-10 max-w-7xl px-4 sm:px-6 lg:px-8">
         <PropertySearch />
       </div>
-      <FeaturedHotels />
+      <FeaturedHotels hotels={properties} />
       <PopularDestinations />
       {/* One line to event halls — no extra section, just a way in. */}
       <section className="mx-auto max-w-7xl px-4 pb-2 sm:px-6 lg:px-8" aria-label="Event halls">

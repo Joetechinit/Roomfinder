@@ -2,8 +2,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BedDouble, Search } from "lucide-react";
-import { getHotelBySlug } from "@/data/hotels";
-import { getRoomsForHotel } from "@/data/rooms";
+import { getPropertyBySlug, getRoomsForProperty } from "@/lib/data";
 import { BookingFlow } from "@/components/booking/BookingFlow";
 
 export const metadata: Metadata = {
@@ -33,8 +32,8 @@ async function BookingLoader({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const params = await searchParams;
-  const hotel = getHotelBySlug(first(params.hotel));
-  const rooms = hotel ? getRoomsForHotel(hotel) : [];
+  const hotel = await getPropertyBySlug(first(params.hotel));
+  const rooms = hotel ? await getRoomsForProperty(hotel) : [];
   const room = rooms.find((r) => r.id === first(params.room));
 
   if (!hotel || !room) {

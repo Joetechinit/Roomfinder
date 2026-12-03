@@ -92,3 +92,13 @@ export function generateBookingReference(): string {
   }
   return `RF-${ref}`;
 }
+
+/** Demo hall-enquiry reference, e.g. EH-K7Q2XA. Called in event handlers only. */
+export function generateEnquiryReference(): string {
+  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  let ref = "";
+  for (let i = 0; i < 6; i++) {
+    ref += chars[Math.floor(Math.random() * chars.length)];
+  }
+  return `EH-${ref}`;
+}

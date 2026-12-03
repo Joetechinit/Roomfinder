@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { BedDouble } from "lucide-react";
 import { HotelsResults } from "@/components/hotels/HotelsResults";
 import { PropertySearch } from "@/components/hotels/PropertySearch";
+import { getProperties } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Find Hotels & Apartments in Lagos — RoomFinder",
@@ -34,6 +35,7 @@ async function HotelsResultsLoader({
   const name = first(params.name);
   const maxPriceRaw = num(params.maxPrice, 0);
   const maxPrice = maxPriceRaw > 0 ? Math.min(maxPriceRaw, 250000) : 0;
+  const allHotels = await getProperties();
   // The key remounts the results (and the search card below) whenever a
   // search changes the params — client state starts fresh from the URL.
   const key = `${destination}|${first(params.type)}|${name}|${maxPrice}`;
@@ -51,6 +53,7 @@ async function HotelsResultsLoader({
       </div>
       <HotelsResults
         key={key}
+        hotels={allHotels}
         destination={destination}
         checkIn={first(params.checkIn)}
         checkOut={first(params.checkOut)}

@@ -3,13 +3,13 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { hotels } from "@/data/hotels";
+import type { Hotel } from "@/types";
 import { HotelCard } from "./HotelCard";
 import { cn } from "@/lib/utils";
 
 type StayTab = "hotels" | "apartments";
 
-export function FeaturedHotels() {
+export function FeaturedHotels({ hotels }: { hotels: Hotel[] }) {
   const [tab, setTab] = useState<StayTab>("hotels");
 
   const shown = useMemo(() => {
@@ -18,7 +18,7 @@ export function FeaturedHotels() {
         ? hotels.filter((h) => h.type === "Apartment")
         : hotels.filter((h) => h.type !== "Apartment");
     return [...list].sort((a, b) => b.rating - a.rating).slice(0, 6);
-  }, [tab]);
+  }, [hotels, tab]);
 
   return (
     <section className="bg-white py-16 sm:py-20" aria-labelledby="featured-hotels-heading">

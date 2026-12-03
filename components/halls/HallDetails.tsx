@@ -13,18 +13,9 @@ import {
   UsersRound,
 } from "lucide-react";
 import type { Hall } from "@/types";
-import { formatNaira, todayISO } from "@/lib/utils";
+import { formatNaira, generateEnquiryReference, todayISO } from "@/lib/utils";
 
 const ENQUIRY_KEY = "roomfinder-demo-enquiries";
-
-function makeReference(): string {
-  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-  let out = "";
-  for (let i = 0; i < 6; i += 1) {
-    out += chars[Math.floor(Math.random() * chars.length)];
-  }
-  return `EH-${out}`;
-}
 
 /**
  * One hall, kept simple: photo, facts, facilities, and a short enquiry
@@ -39,8 +30,9 @@ export function HallDetails({ hall }: { hall: Hall }) {
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [reference, setReference] = useState("");
+  const [sending, setSending] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !phone.trim()) {
       setError("Please add your name and phone number so the hall can reach you.");
@@ -59,7 +51,33 @@ export function HallDetails({ hall }: { hall: Hall }) {
       return;
     }
     setError("");
-    const ref = makeReference();
+    setSending(true);
+    // Save to the database when it is connected. Any failure falls
+    // back to a local reference — the enquiry never breaks.
+    let ref = generateEnquiryReference();
+    try {
+      const res = await fetch("/api/hall-enquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          hallSlug: hall.slug,
+          name: name.trim(),
+          phone: phone.trim(),
+          eventDate: date,
+          guests,
+          message: message.trim(),
+        }),
+      });
+      if (res.ok) {
+        const data = (await res.json()) as { reference?: unknown };
+        if (typeof data.reference === "string" && data.reference) {
+          ref = data.reference;
+        }
+      }
+    } catch {
+      // Database unreachable — the local reference below still confirms.
+    }
+    setSending(false);
     try {
       const prev = JSON.parse(localStorage.getItem(ENQUIRY_KEY) ?? "[]") as unknown[];
       localStorage.setItem(
@@ -257,10 +275,11 @@ export function HallDetails({ hall }: { hall: Hall }) {
                 )}
                 <button
                   type="submit"
-                  className="flex w-full items-center justify-center gap-2 rounded-full bg-royal-600 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-royal-700"
+                  disabled={sending}
+                  className="flex w-full items-center justify-center gap-2 rounded-full bg-royal-600 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-royal-700 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   <CalendarDays className="h-4 w-4" aria-hidden />
-                  Send enquiry
+                  {sending ? "Sending enquiry…" : "Send enquiry"}
                 </button>
                 <p className="text-center text-xs text-slate-500">
                   Demonstration only — no enquiry is sent and no payment is taken.

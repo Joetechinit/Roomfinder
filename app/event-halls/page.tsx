@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
 import { HallsResults } from "@/components/halls/HallsResults";
+import { getHalls } from "@/lib/data";
+
+/** Live data on every request — see lib/data.ts (connection()). */
+export const instant = false;
 
 export const metadata: Metadata = {
   title: "Event Halls in Lagos — RoomFinder",
@@ -7,7 +11,8 @@ export const metadata: Metadata = {
     "Find event halls in Lagos for weddings, conferences and parties. Search by name, area or budget — from 150 to 800 guests.",
 };
 
-export default function EventHallsPage() {
+export default async function EventHallsPage() {
+  const halls = await getHalls();
   return (
     <main className="min-h-screen bg-mist-50">
       <div className="bg-navy-900 py-8">
@@ -21,7 +26,7 @@ export default function EventHallsPage() {
           </p>
         </div>
       </div>
-      <HallsResults />
+      <HallsResults halls={halls} />
     </main>
   );
 }
