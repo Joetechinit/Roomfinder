@@ -253,7 +253,7 @@ export function HotelsResults({
             Real hotels we have listed, waiting for their owners to claim
             them. A hotel goes live for booking only after its owner
             claims it and our team verifies it in person. Own one of
-            these? Claim it from its card.
+            these? Claim it from the hotel&apos;s page.
           </p>
           <div className="mt-6 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
             {visibleDirectory.map((hotel) => (

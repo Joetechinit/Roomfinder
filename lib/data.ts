@@ -329,6 +329,8 @@ function mergeDirectoryHotel(fileHotel: Hotel, dbHotel: Hotel): Hotel {
     phone: fileHotel.phone,
     email: fileHotel.email,
     website: fileHotel.website,
+    checkIn: fileHotel.checkIn,
+    checkOut: fileHotel.checkOut,
     priceNote: fileHotel.priceNote,
     imageMissing: fileHotel.imageMissing,
     eventHalls: fileHotel.eventHalls,

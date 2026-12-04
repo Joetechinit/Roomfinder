@@ -52,6 +52,11 @@ export interface Hotel {
   phone?: string;
   email?: string;
   website?: string;
+  /** Check-in / check-out times as published by the hotel, e.g.
+   *  "2:00 PM". Only set where verified — conflicting or unverified
+   *  times are omitted, never guessed. */
+  checkIn?: string;
+  checkOut?: string;
   /** Editorial guide sections (location, rooms, dining, area…). */
   guide?: ArticleSection[];
   /** Price honesty note, e.g. "Prices are indicative — confirm with the hotel." */
@@ -195,6 +200,20 @@ export interface Review {
   date: string;
   title: string;
   comment: string;
+}
+
+/** A guest review submitted on a hotel page — stored in the
+ *  hotel_reviews table (migration 004) and shown only once an admin
+ *  approves it. Rating is 1–5 stars. */
+export interface HotelReview {
+  id: string;
+  hotelSlug: string;
+  hotelName: string;
+  guestName: string;
+  rating: number; // 1–5
+  review: string;
+  status: "pending" | "approved" | "rejected";
+  createdAt: string; // ISO timestamp
 }
 
 export interface Room {

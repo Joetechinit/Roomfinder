@@ -15,7 +15,8 @@ import type { Hotel } from "@/types";
  * - De Phantom hall day rates are JOEL'S figures (Tonia ₦1,800,000,
  *   Stephanie ₦1,500,000 — confirmed by Joel 4 Dec 2026; the figures
  *   on the hotel's own site, ₦1,500,000 / ₦1,200,000, are wrong).
- *   Hall capacities (250 / 150 guests) are UNVERIFIED — never published.
+ *   Hall capacities (Tonia 250, Stephanie up to 150) are CONFIRMED —
+ *   Joel's own figures, Oct/Nov 2026.
  * - Official spelling "Stephanie" (not "Stephinie"). Contact is
  *   booking@ / support@dephantomhotelgroup.com — never reservation@.
  * - No star rating shown for Sheraton (disputed), Ikate (unverified),
@@ -64,6 +65,8 @@ export const realHotels: Hotel[] = [
     phone: "+234 201 2772700",
     email: "reservation@ekohotels.com",
     website: "https://www.ekohotels.com/",
+    checkIn: "2:00 PM",
+    checkOut: "12:00 PM",
     metaTitle: "Eko Hotels & Suites, Victoria Island, Lagos",
     metaDescription:
       "Eko Hotels & Suites on Victoria Island — four wings, the Eko Convention Centre, rooftop Sky Restaurant and a lagoon-side pool. From ₦225,000 a night.",
@@ -128,6 +131,8 @@ export const realHotels: Hotel[] = [
     phone: "+234 708 061 0000",
     email: "info.lagos@radissonblu.com",
     website: "https://www.radissonhotels.com/en-us/hotels/radisson-blu-lagos-anchorage",
+    checkIn: "2:00 PM",
+    checkOut: "12:00 PM",
     metaTitle: "Radisson Blu Anchorage Hotel, Victoria Island",
     metaDescription:
       "Radisson Blu Anchorage Hotel on the Lagos Lagoon — 170 rooms and suites, an infinity pool, lagoon-view dining and meeting rooms for 200. From ₦295,000.",
@@ -193,6 +198,8 @@ export const realHotels: Hotel[] = [
     phone: "+234 916 435 9466",
     email: "reservation@thewheatbakerlagos.com",
     website: "https://thewheatbakerlagos.com/",
+    checkIn: "2:00 PM",
+    checkOut: "11:00 AM",
     metaTitle: "The Wheatbaker, Ikoyi, Lagos",
     metaDescription:
       "The Wheatbaker in Ikoyi — a boutique art hotel with around 64 rooms, the Wheatbaker Spa, Saraya Deli and the Grill Room. From ₦250,000 a night.",
@@ -318,6 +325,8 @@ export const realHotels: Hotel[] = [
     phone: "+234 813-984 4430",
     website:
       "https://www.marriott.com/en-us/hotels/lossi-sheraton-lagos-hotel/overview/?EM=DNM_SHERATONLAGOS.COM",
+    checkIn: "3:00 PM",
+    checkOut: "12:00 PM",
     metaTitle: "Sheraton Lagos Hotel, Ikeja GRA",
     metaDescription:
       "Sheraton Lagos Hotel in Ikeja GRA — an established landmark near the airport, with a pool, tennis, mini golf and six event venues. From ₦407,666.",
@@ -381,6 +390,8 @@ export const realHotels: Hotel[] = [
     phone: "+234 905-382-2225",
     website:
       "https://www.marriott.com/en-us/hotels/losfp-four-points-by-sheraton-lagos/overview/",
+    checkIn: "3:00 PM",
+    checkOut: "12:00 PM",
     metaTitle: "Four Points by Sheraton Lagos, Oniru",
     metaDescription:
       "Four Points by Sheraton Lagos in Oniru — 235 rooms and suites, the Brazzerie restaurant and a rooftop Palm Terrace bar. From ₦248,640 a night.",
@@ -444,6 +455,8 @@ export const realHotels: Hotel[] = [
     phone: "+234 201 277 7888",
     email: "H7577-re@accor.com",
     website: "https://all.accor.com/hotel/7577/index.en.shtml",
+    checkIn: "2:00 PM",
+    checkOut: "12:00 PM",
     metaTitle: "Ibis Lagos Ikeja — Near the Airport",
     metaDescription:
       "Ibis Lagos Ikeja — a 165-room Accor hotel near the airport with a free shuttle, pool, gym and Ibis Kitchen restaurant. From ₦130,000 a night.",
@@ -507,6 +520,8 @@ export const realHotels: Hotel[] = [
     phone: "+234 706 118 7297",
     email: "reservationsapapa@rockviewhotelsltd.com",
     website: "https://apapa.rockviewhotels.ng/",
+    checkIn: "1:00 PM",
+    checkOut: "12:00 PM",
     metaTitle: "Rockview Hotel Apapa, Lagos",
     metaDescription:
       "Rockview Hotel Apapa — 100 rooms in Apapa GRA for port and corporate guests, with restaurants, a gym and five event halls. From ₦65,023 a night.",
@@ -603,7 +618,7 @@ export const realHotels: Hotel[] = [
       {
         heading: "Event halls",
         paragraphs: [
-          "Two in-house event halls make the hotel a venue for weddings, conferences and corporate gatherings: Tonia Hall and Stephanie Hall. Day-hire rates are published by the hotel and shown below. Hall capacities are not published — confirm them with the hotel when you enquire.",
+          "Two in-house event halls make the hotel a venue for weddings, conferences and corporate gatherings: Tonia Hall and Stephanie Hall. Day-hire rates and capacities are published by the hotel and shown below.",
         ],
       },
       {
@@ -644,6 +659,8 @@ export const realHotels: Hotel[] = [
     phone: "+234 912 3000 011",
     email: "booking@dephantomhotelgroup.com",
     website: "https://lekki.dephantomhotelgroup.com",
+    checkIn: "2:00 PM",
+    checkOut: "12:00 PM",
     metaTitle: "De Phantom Continental Hotel Ikate, Lekki",
     metaDescription:
       "De Phantom Continental Hotel Ikate, Lekki Phase 1 — beside the Nike Art Gallery, with Phantom suites, a pool and garden. From ₦75,000 a night.",

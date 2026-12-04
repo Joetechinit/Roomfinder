@@ -4,8 +4,8 @@ import { DirectoryHotelCard } from "@/components/homepage/DirectoryHotelCard";
 /**
  * "All hotels in Lagos" — the directory below the bookable stays on
  * the homepage. These hotels are real, but their owners have not
- * claimed them yet, so guests cannot book them. Each card carries a
- * "Claim this hotel" button for the owner.
+ * claimed them yet, so guests cannot book them. Each card links to
+ * the hotel's own page, where the owner can claim it.
  */
 export function DirectoryHotels({ hotels }: { hotels: Hotel[] }) {
   if (hotels.length === 0) return null;
@@ -25,7 +25,7 @@ export function DirectoryHotels({ hotels }: { hotels: Hotel[] }) {
             <strong className="font-bold text-navy-900">not yet bookable</strong>{" "}
             on RoomFinder: a hotel goes live for booking only after its
             owner claims it and our team verifies it in person. Own one
-            of these hotels? Claim it below.
+            of these hotels? Claim it from the hotel&apos;s page.
           </p>
         </div>
         <p className="text-sm font-bold text-navy-900">

@@ -25,6 +25,12 @@ export default async function AdminPage() {
           </p>
           <div className="flex flex-wrap items-center gap-2">
             <Link
+              href="/admin/reviews"
+              className="flex items-center gap-1.5 rounded-full border border-mist-300 bg-white px-4 py-2 text-sm font-bold text-navy-900 transition-colors hover:border-navy-900"
+            >
+              Review moderation
+            </Link>
+            <Link
               href="/admin/registrations"
               className="flex items-center gap-1.5 rounded-full border border-mist-300 bg-white px-4 py-2 text-sm font-bold text-navy-900 transition-colors hover:border-navy-900"
             >

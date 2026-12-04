@@ -5,8 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   Armchair,
-  Baby,
-  Ban,
   Bath,
   BedDouble,
   Briefcase,
@@ -14,7 +12,6 @@ import {
   Car,
   Check,
   ChevronRight,
-  Clock,
   Coffee,
   CookingPot,
   Dumbbell,
@@ -22,12 +19,9 @@ import {
   Laptop,
   MapPin,
   Maximize,
-  PawPrint,
-  ShieldCheck,
   Snowflake,
   Sofa,
   Sparkles,
-  Star,
   Trees,
   Tv,
   UsersRound,
@@ -45,6 +39,13 @@ import { HotelCard } from "@/components/homepage/HotelCard";
 import { Gallery } from "@/components/hotels/Gallery";
 import { BookingCard } from "@/components/hotels/BookingCard";
 import { VerifiedBadge } from "@/components/claims/VerifiedBadge";
+import {
+  HotelActionBar,
+  HotelContactDetails,
+  HotelLocation,
+  HotelTags,
+} from "@/components/hotels/HotelDetailShared";
+import { HotelReviews } from "@/components/hotels/HotelReviews";
 
 const FACILITY_ICONS: Record<string, typeof Wifi> = {
   "Swimming pool": Waves,
@@ -85,6 +86,16 @@ function SectionHeading({ title, subtitle }: { title: string; subtitle?: string 
   );
 }
 
+/**
+ * The detail page for a VERIFIED hotel — the Easy Hotel Search
+ * layout (hero banner, name with the gold FEATURED pill and the
+ * Verified badge, area and address lines, the dark action bar,
+ * description, contact details, location map, reviews and tags),
+ * with the bookable parts kept: the rooms list and the sticky
+ * booking card on the right. Check-in/out times come from the
+ * hotel's own verified data in Contact Details — never the old
+ * hard-coded demo policy block.
+ */
 export function HotelDetails({
   hotel,
   rooms,
@@ -112,10 +123,10 @@ export function HotelDetails({
     photos && photos.length > 0
       ? photos
       : [hotel.image, ...rooms.map((r) => r.image)];
-  const averageRating =
-    reviews.length > 0
-      ? (reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length).toFixed(1)
-      : hotel.rating.toFixed(1);
+  // The hero already shows the cover photo — the gallery below the
+  // description shows only the extra photos, and only when there
+  // are any. Never a fake gallery from one photo.
+  const extraPhotos = galleryImages.slice(1);
 
   return (
     <div className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
@@ -135,59 +146,61 @@ export function HotelDetails({
         <span className="font-bold text-navy-900">{hotel.name}</span>
       </nav>
 
+      {/* Hero image banner — the hotel's own official photo */}
+      <div className="relative h-72 overflow-hidden rounded-3xl sm:h-96">
+        <Image
+          src={hotel.image}
+          alt={hotel.imageMissing ? `${hotel.name} — photo coming soon` : hotel.name}
+          fill
+          sizes="(max-width: 1024px) 100vw, 1200px"
+          className="object-cover"
+          priority
+        />
+      </div>
+      {hotel.imageMissing && (
+        <p className="mt-2 text-xs font-medium text-slate-500">
+          Photo coming soon — the hotel&apos;s own photo will appear here once the owner adds one.
+        </p>
+      )}
+
       {/* Title block */}
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <div className="flex flex-wrap items-center gap-2">
-            <h1 className="text-3xl font-extrabold leading-tight text-navy-900 sm:text-4xl">
-              {hotel.name}
-            </h1>
-            {verified && <VerifiedBadge />}
-          </div>
-          <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-600">
-            {hotel.starsConfirmed !== false && (
-              <span className="flex items-center gap-0.5" aria-label={`${hotel.stars} star hotel`}>
-                {Array.from({ length: hotel.stars }).map((_, i) => (
-                  <Star key={i} className="h-4 w-4 fill-gold-500 text-gold-500" aria-hidden />
-                ))}
-              </span>
-            )}
-            <span className="flex items-center gap-1">
-              <MapPin className="h-4 w-4 text-royal-600" aria-hidden />
-              {hotel.area}, {hotel.city}, Nigeria
+      <div className="mt-6">
+        <div className="flex flex-wrap items-center gap-2">
+          <h1 className="text-3xl font-extrabold leading-tight text-navy-900 sm:text-4xl">
+            {hotel.name}
+          </h1>
+          {verified && (
+            <span className="rounded-full bg-gold-500 px-3 py-1 text-xs font-extrabold uppercase tracking-wide text-navy-950 shadow-sm">
+              ★ Featured
             </span>
-          </p>
+          )}
+          {verified && <VerifiedBadge />}
         </div>
-        {hotel.reviewsCount > 0 ? (
-          <div className="flex items-center gap-3 rounded-2xl border border-mist-200 bg-white px-4 py-3 shadow-sm">
-            <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-royal-600 text-lg font-extrabold text-white">
-              {hotel.rating.toFixed(1)}
-            </span>
-            <span>
-              <span className="block text-sm font-bold text-navy-900">
-                {hotel.rating >= 9 ? "Excellent" : hotel.rating >= 8 ? "Very good" : "Good"}
-              </span>
-              <span className="block text-xs text-slate-500">
-                {hotel.reviewsCount.toLocaleString()} verified guest reviews
-              </span>
-            </span>
-          </div>
-        ) : (
-          <div className="flex items-center gap-3 rounded-2xl border border-mist-200 bg-white px-4 py-3 shadow-sm">
-            <span className="block text-sm font-bold text-navy-900">
-              Newly verified — no reviews yet
-            </span>
-          </div>
+        <p className="mt-2 text-sm text-slate-600">
+          Hotels in{" "}
+          <Link href="/hotels" className="font-bold text-royal-600 hover:underline">
+            Lagos ({hotel.area})
+          </Link>
+        </p>
+        <p className="mt-1 flex items-start gap-1 text-sm text-slate-600">
+          <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-royal-600" aria-hidden />
+          {hotel.address || `${hotel.area}, ${hotel.city}, Nigeria`}
+        </p>
+        {hotel.hotelId && (
+          <p className="mt-2 text-xs font-bold uppercase tracking-wide text-slate-400">
+            Hotel ID: <span className="font-mono text-navy-900">{hotel.hotelId}</span>
+          </p>
         )}
       </div>
+
+      {/* Action bar — call / WhatsApp / website, with the badge */}
+      <HotelActionBar hotel={hotel} verified={verified} />
 
       <div className="mt-6 grid gap-10 lg:grid-cols-[1fr_380px]">
         {/* Left column */}
         <div className="min-w-0">
-          <Gallery images={galleryImages} hotelName={hotel.name} />
-
           {/* About */}
-          <section className="mt-10">
+          <section className="mt-4">
             <SectionHeading title={`About ${hotel.name}`} />
             <p className="text-base leading-relaxed text-slate-600">{hotel.description}</p>
             {hotel.policies && (
@@ -195,13 +208,34 @@ export function HotelDetails({
                 {hotel.policies}
               </p>
             )}
-            <p className="mt-3 text-base leading-relaxed text-slate-600">
-              Guests enjoy a warm welcome, attentive service and easy access to the best of{" "}
-              {hotel.city} — whether you are visiting for business, a family holiday or a
-              weekend away. Every stay includes the facilities below, and our team is on hand
-              around the clock.
-            </p>
+            {hotel.priceNote && (
+              <p className="mt-3 text-sm font-medium text-slate-500">{hotel.priceNote}</p>
+            )}
           </section>
+
+          {/* Guide sections — the editorial guide, where the hotel has one */}
+          {(hotel.guide ?? []).map((section) => (
+            <section key={section.heading} className="mt-10">
+              <h2 className="text-xl font-extrabold text-navy-900 sm:text-2xl">
+                {section.heading}
+              </h2>
+              {section.paragraphs.map((paragraph, i) => (
+                <p key={i} className="mt-3 text-base leading-relaxed text-slate-600">
+                  {paragraph}
+                </p>
+              ))}
+              {section.bullets && (
+                <ul className="mt-3 space-y-2">
+                  {section.bullets.map((bullet) => (
+                    <li key={bullet} className="flex items-start gap-2 text-base text-slate-600">
+                      <Check className="mt-1 h-4 w-4 shrink-0 text-royal-600" aria-hidden />
+                      {bullet}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          ))}
 
           {/* Amenities */}
           <section className="mt-10">
@@ -316,81 +350,29 @@ export function HotelDetails({
             </div>
           </section>
 
-          {/* Reviews */}
-          <section className="mt-10">
-            <SectionHeading
-              title="What guests say"
-              subtitle={`${reviews.length} recent reviews · average ${averageRating} out of 10 (demonstration reviews)`}
-            />
-            <div className="space-y-4">
-              {reviews.map((review) => (
-                <article key={review.id} className="rounded-2xl border border-mist-200 bg-white p-5 shadow-sm">
-                  <div className="flex items-start gap-3">
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-navy-900 text-sm font-extrabold text-white">
-                      {review.guestName.charAt(0)}
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <p className="text-sm font-bold text-navy-900">{review.guestName}</p>
-                        <span className="text-xs text-slate-400">· {review.country}</span>
-                        <span className="ml-auto flex items-center gap-1 rounded-lg bg-royal-600 px-2 py-0.5 text-xs font-bold text-white">
-                          {review.rating.toFixed(1)}
-                        </span>
-                      </div>
-                      <p className="mt-0.5 text-xs text-slate-400">{review.date}</p>
-                      <h3 className="mt-2 text-base font-bold text-navy-900">{review.title}</h3>
-                      <p className="mt-1 text-sm leading-relaxed text-slate-600">{review.comment}</p>
-                    </div>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </section>
+          {/* Extra photos — only when the hotel has more than the cover */}
+          {extraPhotos.length > 0 && (
+            <section className="mt-10">
+              <SectionHeading title="Photos" />
+              <Gallery images={extraPhotos} hotelName={hotel.name} />
+            </section>
+          )}
 
-          {/* Policies */}
-          <section className="mt-10">
-            <SectionHeading title="Good to know" subtitle="Check-in, check-out and house policies" />
-            <div className="grid gap-3 sm:grid-cols-2">
-              <div className="flex items-start gap-3 rounded-2xl border border-mist-200 bg-white p-4 shadow-sm">
-                <Clock className="mt-0.5 h-5 w-5 shrink-0 text-royal-600" aria-hidden />
-                <div>
-                  <p className="text-sm font-bold text-navy-900">Check-in / Check-out</p>
-                  <p className="mt-0.5 text-sm text-slate-600">Check-in from 2:00 PM · Check-out until 12:00 PM</p>
-                </div>
-              </div>
-              <div className="flex items-start gap-3 rounded-2xl border border-mist-200 bg-white p-4 shadow-sm">
-                <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-royal-600" aria-hidden />
-                <div>
-                  <p className="text-sm font-bold text-navy-900">Free cancellation</p>
-                  <p className="mt-0.5 text-sm text-slate-600">Cancel free of charge until 48 hours before check-in (demo policy).</p>
-                </div>
-              </div>
-              <div className="flex items-start gap-3 rounded-2xl border border-mist-200 bg-white p-4 shadow-sm">
-                <Baby className="mt-0.5 h-5 w-5 shrink-0 text-royal-600" aria-hidden />
-                <div>
-                  <p className="text-sm font-bold text-navy-900">Children welcome</p>
-                  <p className="mt-0.5 text-sm text-slate-600">Children of all ages are welcome. Cots are available on request.</p>
-                </div>
-              </div>
-              <div className="flex items-start gap-3 rounded-2xl border border-mist-200 bg-white p-4 shadow-sm">
-                <PawPrint className="mt-0.5 h-5 w-5 shrink-0 text-royal-600" aria-hidden />
-                <div>
-                  <p className="text-sm font-bold text-navy-900">Pets &amp; smoking</p>
-                  <p className="mt-0.5 text-sm text-slate-600">Pets are not allowed. All rooms are non-smoking.</p>
-                </div>
-              </div>
-              <div className="flex items-start gap-3 rounded-2xl border border-mist-200 bg-white p-4 shadow-sm sm:col-span-2">
-                <Ban className="mt-0.5 h-5 w-5 shrink-0 text-royal-600" aria-hidden />
-                <div>
-                  <p className="text-sm font-bold text-navy-900">Payment</p>
-                  <p className="mt-0.5 text-sm text-slate-600">
-                    No payment is taken on this demonstration site. When the booking system goes
-                    live, payment will be by card or bank transfer through Paystack.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </section>
+          {/* Reviews — real guest reviews, once approved */}
+          <HotelReviews
+            hotelSlug={hotel.slug}
+            hotelName={hotel.name}
+            demoReviews={reviews}
+          />
+
+          {/* Contact details — verified rows only */}
+          <HotelContactDetails hotel={hotel} />
+
+          {/* Location map */}
+          <HotelLocation hotel={hotel} />
+
+          {/* Tags, from the hotel's own data */}
+          <HotelTags hotel={hotel} />
 
           {/* Nearby attractions */}
           <section className="mt-10">
