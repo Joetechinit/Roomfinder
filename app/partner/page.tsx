@@ -16,10 +16,7 @@ export const instant = false;
 export default async function PartnerPage() {
   if (!isSupabaseConfigured()) {
     const dbProperties = await getProperties();
-    const owner =
-      dbProperties.find((h) => h.slug === "lekki-crest-hotel") ??
-      dbProperties[1] ??
-      hotels[1];
+    const owner = dbProperties[1] ?? hotels[1];
     const dbRooms = await getRoomsForProperty(owner);
     return <PartnerDashboard dbProperties={dbProperties} dbRooms={dbRooms} />;
   }

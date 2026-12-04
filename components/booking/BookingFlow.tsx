@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -74,6 +74,239 @@ const PAYMENT_METHODS: { method: PaymentMethod; icon: typeof CreditCard }[] = [
 ];
 
 const DEMO_BOOKINGS_KEY = "roomfinder-demo-bookings";
+
+/**
+ * One-tap account creation from a confirmed booking. Guests check out
+ * without an account; after the booking is confirmed this offers to
+ * save it into a free guest account — a 6-digit code to the email the
+ * booking was made with, no password — and then links the booking to
+ * the new account (POST /api/bookings/link) so it shows in My
+ * bookings. Signed-in guests never see it: their booking was already
+ * linked when it was saved.
+ */
+function SaveBookingToAccount({ reference, email }: { reference: string; email: string }) {
+  const [state, setState] = useState<"checking" | "hidden" | "offer" | "code" | "done">("checking");
+  const [code, setCode] = useState("");
+  const [error, setError] = useState("");
+  const [info, setInfo] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [resendIn, setResendIn] = useState(0);
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      if (!isSupabaseConfigured()) {
+        if (!cancelled) setState("hidden");
+        return;
+      }
+      const { data } = await getBrowserSupabase().auth.getSession();
+      if (!cancelled) setState(data.session ? "hidden" : "offer");
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (resendIn <= 0) return;
+    const timer = setTimeout(() => setResendIn((n) => n - 1), 1000);
+    return () => clearTimeout(timer);
+  }, [resendIn]);
+
+  async function sendCode() {
+    setError("");
+    setInfo("");
+    setBusy(true);
+    try {
+      const supabase = getBrowserSupabase();
+      const { error: otpError } = await supabase.auth.signInWithOtp({
+        email,
+        options: { shouldCreateUser: true },
+      });
+      if (otpError) {
+        setError(otpError.message);
+        return;
+      }
+      setInfo(`We sent a 6-digit code to ${email}. Enter it below.`);
+      setResendIn(60);
+      setState("code");
+    } catch {
+      setError("Something went wrong. Please try again.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function verifyCode(e: React.FormEvent) {
+    e.preventDefault();
+    const token = code.trim();
+    if (!/^\d{6}$/.test(token)) {
+      setError("Enter the 6-digit code from your email.");
+      return;
+    }
+    setError("");
+    setInfo("");
+    setBusy(true);
+    try {
+      const supabase = getBrowserSupabase();
+      const { data, error: verifyError } = await supabase.auth.verifyOtp({
+        email,
+        token,
+        type: "email",
+      });
+      if (verifyError) {
+        setError(verifyError.message);
+        return;
+      }
+      const user = data.session?.user;
+      const accessToken = data.session?.access_token;
+      if (!user || !accessToken) {
+        setError("Verification did not sign you in. Ask for a new code and try again.");
+        return;
+      }
+      // A brand-new account has no profiles row yet — create it as a
+      // guest, so the booking can be linked to it.
+      try {
+        const { data: existing } = await supabase
+          .from("profiles")
+          .select("id")
+          .eq("id", user.id)
+          .maybeSingle();
+        if (!existing) {
+          await supabase.from("profiles").insert({ id: user.id, role: "customer" });
+        }
+      } catch {
+        // The link attempt below surfaces the problem.
+      }
+      const res = await fetch("/api/bookings/link", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${accessToken}`,
+        },
+        body: JSON.stringify({ reference }),
+      });
+      if (!res.ok) {
+        const body = (await res.json().catch(() => ({}))) as { error?: string };
+        setError(
+          typeof body.error === "string" && body.error
+            ? body.error
+            : "Your account is ready, but the booking could not be linked. Find it from My bookings with your reference."
+        );
+        return;
+      }
+      setState("done");
+    } catch {
+      setError("Something went wrong. Please try again.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  if (state === "checking" || state === "hidden") return null;
+
+  if (state === "done") {
+    return (
+      <div className="mt-6 rounded-2xl border border-emerald-200 bg-emerald-50 p-5 text-left">
+        <p className="flex items-center gap-2 text-sm font-extrabold text-emerald-800">
+          <BadgeCheck className="h-5 w-5" aria-hidden />
+          Saved — this booking is now in your account
+        </p>
+        <p className="mt-1 text-sm leading-relaxed text-emerald-800/80">
+          You can find it or cancel it anytime from My bookings.
+        </p>
+        <Link
+          href="/account"
+          className="mt-3 inline-block rounded-full bg-emerald-600 px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-emerald-700"
+        >
+          View my bookings
+        </Link>
+      </div>
+    );
+  }
+
+  return (
+    <div className="mt-6 rounded-2xl border border-mist-200 bg-mist-50 p-5 text-left">
+      <h3 className="flex items-center gap-2 text-sm font-extrabold text-navy-900">
+        <Mail className="h-4 w-4 text-royal-600" aria-hidden />
+        Keep this booking in an account
+      </h3>
+      <p className="mt-1 text-sm leading-relaxed text-slate-600">
+        Create a free guest account with the email you booked with — one
+        code, no password — and this booking moves into My bookings, so
+        you can find or cancel it anytime.
+      </p>
+      {state === "offer" && (
+        <button
+          type="button"
+          onClick={() => void sendCode()}
+          disabled={busy}
+          className="mt-3 rounded-full bg-royal-600 px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-royal-700 disabled:cursor-not-allowed disabled:opacity-60"
+        >
+          {busy ? "Sending code…" : "Save this booking to my account"}
+        </button>
+      )}
+      {state === "code" && (
+        <form onSubmit={verifyCode} className="mt-3 space-y-3" noValidate>
+          <div>
+            <label
+              htmlFor="save-booking-code"
+              className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-slate-500"
+            >
+              Verification code
+            </label>
+            <input
+              id="save-booking-code"
+              type="text"
+              inputMode="numeric"
+              autoComplete="one-time-code"
+              value={code}
+              onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
+              placeholder="6-digit code"
+              className="w-full rounded-xl border border-mist-300 bg-white px-3 py-2.5 text-center text-lg font-bold tracking-[0.5em] text-navy-900 outline-none transition-colors placeholder:text-slate-400 focus:border-royal-600"
+            />
+            <p className="mt-1.5 text-xs leading-relaxed text-slate-500">
+              Sent to {email}. The code expires after a short time — if it
+              does not arrive, check your spam folder.
+            </p>
+          </div>
+          {error && (
+            <p className="rounded-xl bg-red-50 px-3 py-2 text-sm font-medium text-red-600" role="alert">
+              {error}
+            </p>
+          )}
+          {info && (
+            <p className="rounded-xl bg-emerald-50 px-3 py-2 text-sm font-medium text-emerald-700" role="status">
+              {info}
+            </p>
+          )}
+          <div className="flex flex-wrap items-center gap-3">
+            <button
+              type="submit"
+              disabled={busy}
+              className="rounded-full bg-royal-600 px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-royal-700 disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              {busy ? "Please wait…" : "Verify and save my booking"}
+            </button>
+            <button
+              type="button"
+              onClick={() => void sendCode()}
+              disabled={busy || resendIn > 0}
+              className="text-sm font-bold text-royal-600 hover:underline disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              {resendIn > 0 ? `Resend code in ${resendIn}s` : "Send a new code"}
+            </button>
+          </div>
+        </form>
+      )}
+      {state === "offer" && error && (
+        <p className="mt-3 rounded-xl bg-red-50 px-3 py-2 text-sm font-medium text-red-600" role="alert">
+          {error}
+        </p>
+      )}
+    </div>
+  );
+}
 
 function Stepper({ step }: { step: number }) {
   return (
@@ -347,6 +580,15 @@ export function BookingFlow({
           <p className="mt-2 text-xs font-medium text-slate-500">
             Keep this reference — it is how you would find this booking later.
           </p>
+          <p className="mt-1 text-xs font-medium text-slate-500">
+            Booked as a guest?{" "}
+            <Link href="/bookings" className="font-bold text-royal-600 hover:underline">
+              Find my booking
+            </Link>{" "}
+            — look it up with your reference and email, no account needed.
+          </p>
+
+          <SaveBookingToAccount reference={confirmation.reference} email={confirmation.guestEmail} />
 
           <div className="mt-8 overflow-hidden rounded-2xl border border-mist-200 text-left">
             <div className="relative h-40 w-full">

@@ -2,10 +2,10 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { getBrowserSupabase, isSupabaseConfigured } from "@/lib/supabase";
 import { api, fetchMyRole } from "@/components/owner/session";
-import { GoogleButton } from "@/components/auth/GoogleButton";
+import { GoogleButton, OAUTH_NEXT_KEY } from "@/components/auth/GoogleButton";
 import { isValidEmail, isValidUsername, usernameError } from "@/lib/ownerAuth";
 
 /**
@@ -31,7 +31,19 @@ import { isValidEmail, isValidUsername, usernameError } from "@/lib/ownerAuth";
  * always use the real email — there is no username sign-in and no
  * internal-email mapping (the old <username>@roomfinder.local scheme
  * could not receive a code, so it was removed).
+ *
+ * A `?next=` parameter (set when the claim page sends a signed-out
+ * owner here) is honoured after sign-in: the owner lands back on
+ * that owner page — e.g. /partner/claim?hotel=eko-hotels-and-suites
+ * — instead of /partner/start. Only /partner/… links are accepted,
+ * and the Google path carries it through localStorage, read by
+ * /auth/callback.
  */
+
+/** Where the owner lands after sign-in, from ?next= — /partner/… only. */
+function safeNext(raw: string | null): string | null {
+  return raw && raw.startsWith("/partner/") ? raw : null;
+}
 
 const inputCls =
   "w-full rounded-xl border border-mist-300 bg-white px-3 py-2.5 text-sm font-medium text-navy-900 outline-none transition-colors placeholder:text-slate-400 focus:border-royal-600";
@@ -74,6 +86,17 @@ type View = "register" | "passwordless" | "code";
 
 export function OwnerQuickSignup() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const next = safeNext(searchParams.get("next"));
+  // Keep the return link for the Google path, which leaves the page.
+  useEffect(() => {
+    if (!next) return;
+    try {
+      window.localStorage.setItem(OAUTH_NEXT_KEY, next);
+    } catch {
+      // Private browsing — the owner lands on /partner/start instead.
+    }
+  }, [next]);
   const [view, setView] = useState<View>("register");
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
@@ -124,17 +147,18 @@ export function OwnerQuickSignup() {
   }, [resendIn]);
 
   // A verified owner who is already signed in goes straight to the
-  // two-option screen — edit an existing hotel or register a new one.
+  // two-option screen — edit an existing hotel or register a new
+  // one — or back to the page that sent them here (?next=).
   useEffect(() => {
-    if (signedIn === "hotel_owner") router.replace("/partner/start");
-  }, [signedIn, router]);
+    if (signedIn === "hotel_owner") router.replace(next ?? "/partner/start");
+  }, [signedIn, router, next]);
 
   async function switchToOwner() {
     setSwitchError("");
     setSwitching(true);
     try {
       await api("/api/me", { method: "PATCH", body: { role: "hotel_owner" } });
-      router.push("/partner/start");
+      router.push(next ?? "/partner/start");
       router.refresh();
     } catch (e: unknown) {
       setSwitchError(e instanceof Error ? e.message : "Could not switch the account.");

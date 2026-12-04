@@ -24,6 +24,10 @@ import { getBrowserSupabase, isSupabaseConfigured } from "@/lib/supabase";
 /** localStorage key for the role the Google click came from. */
 export const OAUTH_ROLE_KEY = "roomfinder-oauth-role";
 
+/** localStorage key for where an owner should land after sign-in
+ * (set by the owner sign-in when it was reached with ?next=…). */
+export const OAUTH_NEXT_KEY = "roomfinder-oauth-next";
+
 export type OAuthRole = "customer" | "hotel_owner";
 
 /** The multicolour Google "G" mark. */

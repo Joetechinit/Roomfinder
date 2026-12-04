@@ -102,7 +102,7 @@ export default async function DealsPage() {
             <p className="mt-2 max-w-md text-sm leading-relaxed text-slate-500">
               Deals appear here once hotels are verified — every hotel on
               RoomFinder is visited in person and confirmed with the owner
-              before guests can see it or book it.
+              before guests can book it.
             </p>
             <Link
               href="/auth/list-property"

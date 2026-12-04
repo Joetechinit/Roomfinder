@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import Link from "next/link";
 import { OwnerQuickSignup } from "@/components/auth/OwnerQuickSignup";
 
@@ -29,9 +30,11 @@ export default function ListPropertyPage() {
             password. We send a 6-digit code to your email to verify it,
             then you either claim your hotel or list it as new. Our team
             visits and verifies every hotel in person before guests can
-            see it.
+            book it.
           </p>
-          <OwnerQuickSignup />
+          <Suspense>
+            <OwnerQuickSignup />
+          </Suspense>
           <p className="mt-6 text-center text-sm text-slate-500">
             Just looking for a stay?{" "}
             <Link href="/auth/signup" className="font-bold text-royal-600 hover:underline">

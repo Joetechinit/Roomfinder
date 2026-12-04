@@ -12,6 +12,7 @@ import {
   smartSearchSummary,
 } from "@/lib/smartSearch";
 import { HotelCard } from "@/components/homepage/HotelCard";
+import { DirectoryHotelCard } from "@/components/homepage/DirectoryHotelCard";
 
 export type SortOption = "recommended" | "lowest-price" | "highest-price" | "highest-rating" | "most-popular";
 
@@ -50,13 +51,19 @@ function applySort(list: Hotel[], sort: SortOption): Hotel[] {
  * The whole results page: one smart search (above, in the search
  * card), one row of area chips, one sort dropdown, then the stays.
  * No filter drawer, no extra controls — the search does the work.
+ * Below the bookable stays, the directory matches are listed
+ * separately: real hotels that are not yet bookable, so their owners
+ * can find and claim them.
  */
 export function HotelsResults({
   hotels,
+  directory = [],
   initialQuery = "",
 }: {
-  /** Properties to search — from the database, demo data as fallback. */
+  /** Bookable properties — verified only, from the database. */
   hotels: Hotel[];
+  /** Directory hotels — unclaimed, not yet bookable. */
+  directory?: Hotel[];
   initialQuery?: string;
 }) {
   const [area, setArea] = useState("All");
@@ -75,6 +82,16 @@ export function HotelsResults({
     );
     return applySort(filtered, sort);
   }, [hotels, parsed, effectiveArea, sort]);
+
+  // Directory matches use the same search — name, area and budget —
+  // but they are listed separately and marked not yet bookable.
+  const directoryResults = useMemo(() => {
+    const filtered = directory.filter((h) =>
+      hotelMatches(h, { ...parsed, area: effectiveArea })
+    );
+    return applySort(filtered, sort);
+  }, [directory, parsed, effectiveArea, sort]);
+  const visibleDirectory = directoryResults.slice(0, visibleCount);
 
   const visible = results.slice(0, visibleCount);
   const activeSortLabel =
@@ -173,8 +190,9 @@ export function HotelsResults({
             <h2 className="mt-4 text-xl font-bold text-navy-900">No verified stays yet</h2>
             <p className="mt-2 max-w-md text-sm leading-relaxed text-slate-500">
               Every hotel on RoomFinder is visited in person and confirmed
-              with the owner — no hotel is listed until then. Check back
-              soon, or list your hotel if you own one.
+              with the owner before guests can book it. The hotels below
+              are listed for their owners to claim — check back soon, or
+              list your hotel if you own one.
             </p>
             <Link
               href="/auth/list-property"
@@ -223,6 +241,37 @@ export function HotelsResults({
             </div>
           )}
         </>
+      )}
+
+      {/* Directory matches — real hotels, not yet bookable */}
+      {directoryResults.length > 0 && (
+        <section className="mt-12 border-t border-mist-200 pt-8" aria-label="More hotels in Lagos">
+          <h2 className="text-xl font-extrabold text-navy-900">
+            More hotels in Lagos — not yet bookable
+          </h2>
+          <p className="mt-1 max-w-2xl text-sm leading-relaxed text-slate-500">
+            Real hotels we have listed, waiting for their owners to claim
+            them. A hotel goes live for booking only after its owner
+            claims it and our team verifies it in person. Own one of
+            these? Claim it from its card.
+          </p>
+          <div className="mt-6 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+            {visibleDirectory.map((hotel) => (
+              <DirectoryHotelCard key={hotel.slug} hotel={hotel} />
+            ))}
+          </div>
+          {visibleDirectory.length < directoryResults.length && (
+            <div className="mt-4 text-center">
+              <button
+                type="button"
+                onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
+                className="rounded-full border-2 border-navy-900 px-8 py-3 text-sm font-bold text-navy-900 transition-colors hover:bg-navy-900 hover:text-white"
+              >
+                Load more hotels
+              </button>
+            </div>
+          )}
+        </section>
       )}
     </div>
   );

@@ -72,11 +72,11 @@ const SECTION_TITLES: Record<string, { title: string; subtitle: string }> = {
   },
   hotels: {
     title: "Hotel management",
-    subtitle: "Search, edit and suspend the demo hotels listed on RoomFinder.",
+    subtitle: "Search, edit and suspend the hotels listed on RoomFinder.",
   },
   rooms: {
     title: "Room management",
-    subtitle: "Every demo room across all listed hotels.",
+    subtitle: "Every room across all listed hotels.",
   },
   bookings: {
     title: "Booking management",
@@ -360,7 +360,7 @@ export function AdminDashboard({
       )}
 
       {section === "hotels" && (
-        <SectionCard title="Hotels" subtitle="10 demo hotels listed on RoomFinder.">
+        <SectionCard title="Hotels" subtitle="Hotels listed on RoomFinder.">
           <div className="mb-4 flex flex-wrap items-center gap-3">
             <SearchInput
               value={hotelQuery}

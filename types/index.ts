@@ -5,10 +5,11 @@ export type AccommodationType =
   | "Apartment"
   | "Boutique";
 
-/** Verification state of a property on RoomFinder. Guests only ever
- *  see `verified` properties; every other state is owner/admin only.
+/** Verification state of a property on RoomFinder. Guests may only
+ *  BOOK `verified` properties; every other state shows in the
+ *  directory as "not yet bookable" so its owner can claim it.
  *  `unclaimed` is the starting state for real hotels added by the
- *  RoomFinder team; demo listings count as `verified`. */
+ *  RoomFinder team. */
 export type VerificationStatus =
   | "unclaimed"
   | "claim_requested"
@@ -35,8 +36,33 @@ export interface Hotel {
   facilities: string[];
   description: string;
   /** Verification state. Undefined on demo data — an unclaimed stay,
-   *  invisible to guests until the team verifies it. */
+   *  listed in the directory but not yet bookable. */
   verificationStatus?: VerificationStatus;
+  /** RoomFinder hotel ID, e.g. HTL-7K2Q9X — assigned when the hotel
+   *  is listed or claimed; shown on the listing once verified. */
+  hotelId?: string;
+  /** False when the star rating is disputed or unverified — the site
+   *  never displays stars for such a hotel. Defaults to true. */
+  starsConfirmed?: boolean;
+  /** SEO title (≤60 chars) and description (120–155 chars) for the
+   *  hotel's own page. Falls back to generated copy when absent. */
+  metaTitle?: string;
+  metaDescription?: string;
+  /** The hotel's own contact details, shown on its page. */
+  phone?: string;
+  email?: string;
+  website?: string;
+  /** Editorial guide sections (location, rooms, dining, area…). */
+  guide?: ArticleSection[];
+  /** Price honesty note, e.g. "Prices are indicative — confirm with the hotel." */
+  priceNote?: string;
+  /** True when no official photo could be sourced — show the clean
+   *  placeholder instead of any photo. */
+  imageMissing?: boolean;
+  /** In-house event halls, with the hotel's own day rates. Only set
+   *  where the hotel publishes them (De Phantom Chevron). Hall
+   *  capacities are never published until the hotel confirms them. */
+  eventHalls?: { name: string; pricePerDay: number }[];
   /** Extra photos, cover first. Undefined on demo data — the detail
    *  page falls back to the cover + room photos. */
   photos?: string[];
@@ -57,8 +83,20 @@ export interface Claim {
   claimantId: string;
   claimantName: string;
   claimantPhone: string;
+  /** Contact email for verification — required on the claim form. */
+  claimantEmail: string;
+  /** The claimant's role at the hotel, e.g. Owner, General Manager. */
+  claimantRole: string;
+  /** CAC / business registration number — required on the claim form. */
+  cacNumber: string;
+  /** The hotel's official contact (phone or email) for verification. */
+  hotelContact: string;
   proofText: string;
   proofUrl: string;
+  /** Storage path of an uploaded proof document (private bucket). */
+  proofFilePath: string;
+  /** The hotel's RoomFinder ID (HTL-XXXXXX), assigned when the claim is filed. */
+  hotelId: string;
   status: "pending" | "verifying" | "approved" | "rejected";
   adminNotes: string;
   createdAt: string; // ISO timestamp

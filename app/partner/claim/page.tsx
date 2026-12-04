@@ -6,7 +6,7 @@ import { ClaimSearch } from "@/components/owner/ClaimSearch";
 export const metadata: Metadata = {
   title: "Claim your hotel — RoomFinder",
   description:
-    "Find your hotel on RoomFinder and claim it. Our team visits and verifies every hotel in person before guests can see it.",
+    "Find your hotel on RoomFinder and claim it. Our team visits and verifies every hotel in person before guests can book it.",
 };
 
 /**

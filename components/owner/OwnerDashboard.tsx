@@ -219,7 +219,7 @@ export function OwnerDashboard() {
           <span className="mt-4 block h-1 w-12 rounded-full bg-gold-500" aria-hidden />
           <p className="mt-3 text-sm text-white/70 sm:text-base">
             Claim your hotel or list it as new — our team verifies every
-            hotel in person before guests can see it.
+            hotel in person before guests can book it.
           </p>
         </div>
       </div>
@@ -297,6 +297,11 @@ export function OwnerDashboard() {
                           <MapPin className="h-4 w-4 text-royal-600" aria-hidden />
                           {hotel.area}, {hotel.city} · {hotel.type} ·{" "}
                           {formatNaira(hotel.pricePerNight)}/night
+                          {hotel.hotelId && (
+                            <span className="ml-1 font-mono text-xs text-slate-400">
+                              {hotel.hotelId}
+                            </span>
+                          )}
                         </p>
                       </div>
                       <StatusPill status={hotel.verificationStatus ?? "unclaimed"} />
@@ -312,8 +317,9 @@ export function OwnerDashboard() {
               )}
               <p className="mt-4 flex items-center gap-2 text-sm text-slate-500">
                 <BedDouble className="h-4 w-4 text-royal-600" aria-hidden />
-                Only verified hotels are visible to guests. Claim requested
-                and verifying hotels appear here only.
+                Only verified hotels can be booked. Claim requested and
+                verifying hotels appear here and in the directory as not
+                yet bookable.
               </p>
             </>
           )}

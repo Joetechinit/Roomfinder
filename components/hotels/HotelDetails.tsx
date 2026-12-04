@@ -145,30 +145,40 @@ export function HotelDetails({
             {verified && <VerifiedBadge />}
           </div>
           <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-600">
-            <span className="flex items-center gap-0.5" aria-label={`${hotel.stars} star hotel`}>
-              {Array.from({ length: hotel.stars }).map((_, i) => (
-                <Star key={i} className="h-4 w-4 fill-gold-500 text-gold-500" aria-hidden />
-              ))}
-            </span>
+            {hotel.starsConfirmed !== false && (
+              <span className="flex items-center gap-0.5" aria-label={`${hotel.stars} star hotel`}>
+                {Array.from({ length: hotel.stars }).map((_, i) => (
+                  <Star key={i} className="h-4 w-4 fill-gold-500 text-gold-500" aria-hidden />
+                ))}
+              </span>
+            )}
             <span className="flex items-center gap-1">
               <MapPin className="h-4 w-4 text-royal-600" aria-hidden />
               {hotel.area}, {hotel.city}, Nigeria
             </span>
           </p>
         </div>
-        <div className="flex items-center gap-3 rounded-2xl border border-mist-200 bg-white px-4 py-3 shadow-sm">
-          <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-royal-600 text-lg font-extrabold text-white">
-            {hotel.rating.toFixed(1)}
-          </span>
-          <span>
+        {hotel.reviewsCount > 0 ? (
+          <div className="flex items-center gap-3 rounded-2xl border border-mist-200 bg-white px-4 py-3 shadow-sm">
+            <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-royal-600 text-lg font-extrabold text-white">
+              {hotel.rating.toFixed(1)}
+            </span>
+            <span>
+              <span className="block text-sm font-bold text-navy-900">
+                {hotel.rating >= 9 ? "Excellent" : hotel.rating >= 8 ? "Very good" : "Good"}
+              </span>
+              <span className="block text-xs text-slate-500">
+                {hotel.reviewsCount.toLocaleString()} verified guest reviews
+              </span>
+            </span>
+          </div>
+        ) : (
+          <div className="flex items-center gap-3 rounded-2xl border border-mist-200 bg-white px-4 py-3 shadow-sm">
             <span className="block text-sm font-bold text-navy-900">
-              {hotel.rating >= 9 ? "Excellent" : hotel.rating >= 8 ? "Very good" : "Good"}
+              Newly verified — no reviews yet
             </span>
-            <span className="block text-xs text-slate-500">
-              {hotel.reviewsCount.toLocaleString()} verified guest reviews
-            </span>
-          </span>
-        </div>
+          </div>
+        )}
       </div>
 
       <div className="mt-6 grid gap-10 lg:grid-cols-[1fr_380px]">

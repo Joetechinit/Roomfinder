@@ -3,6 +3,7 @@ import { connection } from "next/server";
 import { getServerSupabase, isSupabaseConfigured } from "@/lib/supabase";
 import { halls as demoHalls, getHallBySlug as demoHallBySlug } from "@/data/halls";
 import { getRoomsForHotel as demoRoomsForHotel } from "@/data/rooms";
+import { getRealHotelBySlug, realHotels } from "@/data/real-hotels";
 import { mapDbBookingToDemo, type DbBookingRow } from "@/lib/bookings";
 import type {
   AccommodationType,
@@ -25,17 +26,24 @@ import type {
  * pages read through server components, API routes, or the browser
  * client in lib/supabase.ts.
  *
- * Every function falls back to the demo data files for halls, rooms
- * and bookings when Supabase is not configured (env vars missing) or
- * a query fails, so the site always renders — never a crash. But
- * PROPERTIES never fall back to demo data: a guest sees a property
- * only when it is verified, and the 16 demo listings were never
- * verified (no visit, no owner), so in demo mode the public site
- * shows no hotels at all — with honest empty states — until a real
- * hotel is verified. Reads are cached per request with React cache()
- * so metadata + page share one query. Each function awaits
- * connection() first, so pages that read from here render at request
- * time (Cache Components has no `dynamic = "force-dynamic"` —
+ * Two hotel sources, by design:
+ *   - VERIFIED hotels (bookable) come from the database only —
+ *     getProperties() / getPropertyBySlug(). There is NO demo
+ *     exception: without a connected database — or with no verified
+ *     properties yet — these return an empty list and the public
+ *     pages show their honest "no verified stays yet" empty states.
+ *   - The DIRECTORY (getDirectoryProperties() /
+ *     getDirectoryPropertyBySlug()) lists every real Lagos hotel the
+ *     team has added, verified or not, as "not yet bookable" so its
+ *     owner can claim it. It reads the database when connected and
+ *     always falls back to the data file (data/real-hotels.ts), so
+ *     the directory renders even before the migrations are run.
+ * Halls, rooms and bookings still fall back to the demo data files
+ * when Supabase is not configured or a query fails, so the site
+ * always renders — never a crash. Reads are cached per request with
+ * React cache() so metadata + page share one query. Each function
+ * awaits connection() first, so pages that read from here render at
+ * request time (Cache Components has no `dynamic = "force-dynamic"` —
  * connection() is its replacement).
  */
 
@@ -61,6 +69,10 @@ interface PropertyRow {
   verified_at?: string | null;
   verified_by?: string | null;
   policies?: string | null;
+  /** Migration 003. Null on rows written before it runs. */
+  hotel_id?: string | null;
+  /** Migration 003. Null on rows written before it runs. */
+  stars_confirmed?: boolean | null;
 }
 
 interface ClaimRow {
@@ -70,12 +82,23 @@ interface ClaimRow {
   claimant_id: string;
   claimant_name: string;
   claimant_phone: string;
+  claimant_email?: string | null;
+  claimant_role?: string | null;
+  cac_number?: string | null;
+  hotel_contact?: string | null;
   proof_text: string;
   proof_url: string | null;
+  proof_file_path?: string | null;
   status: string;
   admin_notes: string | null;
   created_at: string;
-  properties: { name: string; slug: string; area: string; city: string } | null;
+  properties: {
+    name: string;
+    slug: string;
+    area: string;
+    city: string;
+    hotel_id?: string | null;
+  } | null;
   profiles: { full_name: string | null } | null;
 }
 
@@ -159,6 +182,10 @@ function mapProperty(row: PropertyRow): Hotel {
     city: row.city,
     area: row.area,
     stars: row.stars,
+    // A null means the column does not exist yet (migration 003 not
+    // run) or the row predates it — show the stars rather than hide
+    // them for an old row.
+    starsConfirmed: row.stars_confirmed ?? true,
     rating: Number(row.rating),
     reviewsCount: row.reviews_count,
     pricePerNight: row.price_per_night,
@@ -167,6 +194,7 @@ function mapProperty(row: PropertyRow): Hotel {
     facilities: row.facilities ?? [],
     description: row.description ?? "",
     verificationStatus: asVerificationStatus(row.verification_status),
+    hotelId: row.hotel_id ?? undefined,
     photos: [row.image],
     policies: row.policies ?? "",
     address: row.address ?? "",
@@ -205,7 +233,32 @@ function mapHall(row: HallRow): Hall {
 }
 
 const PROPERTY_COLUMNS =
+  "slug,name,property_type,city,area,address,stars,rating,reviews_count,price_per_night,image,facilities,description,verification_status,claimed_by,verified_at,verified_by,policies,hotel_id,stars_confirmed";
+
+/** The same list without the migration 003 columns — used as a
+ *  fallback when the database has migration 002 but not 003 yet. */
+const PROPERTY_COLUMNS_002 =
   "slug,name,property_type,city,area,address,stars,rating,reviews_count,price_per_night,image,facilities,description,verification_status,claimed_by,verified_at,verified_by,policies";
+
+/**
+ * Run a properties select with the full column list, falling back to
+ * the pre-003 list when the hotel_id / stars_confirmed columns do
+ * not exist yet. Keeps the site working when Joel has run migration
+ * 002 but not 003 — the hotel ID is simply absent until 003 runs.
+ */
+async function selectProperties<T>(
+  run: (columns: string) => PromiseLike<{ data: unknown; error: unknown }>
+): Promise<{ data: T | null; error: unknown }> {
+  const full = (await run(PROPERTY_COLUMNS)) as {
+    data: T | null;
+    error: unknown;
+  };
+  if (!full.error) return full;
+  return (await run(PROPERTY_COLUMNS_002)) as {
+    data: T | null;
+    error: unknown;
+  };
+}
 
 /* ---------- Properties ---------- */
 
@@ -222,14 +275,16 @@ export const getProperties = cache(async (): Promise<Hotel[]> => {
   try {
     if (!isSupabaseConfigured()) return [];
     const supabase = getServerSupabase();
-    const { data, error } = await supabase
-      .from("properties")
-      .select(PROPERTY_COLUMNS)
-      .eq("is_active", true)
-      .eq("verification_status", "verified")
-      .order("rating", { ascending: false });
+    const { data, error } = await selectProperties<PropertyRow[]>((columns) =>
+      supabase
+        .from("properties")
+        .select(columns)
+        .eq("is_active", true)
+        .eq("verification_status", "verified")
+        .order("rating", { ascending: false })
+    );
     if (error || !data || data.length === 0) return [];
-    return (data as unknown as PropertyRow[]).map(mapProperty);
+    return data.map(mapProperty);
   } catch {
     return [];
   }
@@ -241,18 +296,115 @@ export const getPropertyBySlug = cache(
     try {
       if (!isSupabaseConfigured()) return undefined;
       const supabase = getServerSupabase();
-      const { data, error } = await supabase
-        .from("properties")
-        .select(PROPERTY_COLUMNS)
-        .eq("slug", slug)
-        .eq("is_active", true)
-        .eq("verification_status", "verified")
-        .maybeSingle();
+      const { data, error } = await selectProperties<PropertyRow>((columns) =>
+        supabase
+          .from("properties")
+          .select(columns)
+          .eq("slug", slug)
+          .eq("is_active", true)
+          .eq("verification_status", "verified")
+          .maybeSingle()
+      );
       if (error || !data) return undefined;
-      return mapProperty(data as unknown as PropertyRow);
+      return mapProperty(data);
     } catch {
       return undefined;
     }
+  }
+);
+
+/**
+ * Merge one database row over its data-file entry. The database wins
+ * for status, price, stars and facilities (the owner edits those);
+ * the data file wins for the editorial fields the database has no
+ * columns for — guide copy, SEO, contact details and the photo
+ * placeholder flag.
+ */
+function mergeDirectoryHotel(fileHotel: Hotel, dbHotel: Hotel): Hotel {
+  return {
+    ...dbHotel,
+    guide: fileHotel.guide,
+    metaTitle: fileHotel.metaTitle ?? dbHotel.metaTitle,
+    metaDescription: fileHotel.metaDescription ?? dbHotel.metaDescription,
+    phone: fileHotel.phone,
+    email: fileHotel.email,
+    website: fileHotel.website,
+    priceNote: fileHotel.priceNote,
+    imageMissing: fileHotel.imageMissing,
+    eventHalls: fileHotel.eventHalls,
+    image: dbHotel.image || fileHotel.image,
+  };
+}
+
+/**
+ * The directory — every real Lagos hotel the team has added, in any
+ * status, as "not yet bookable" until claimed + verified. Database
+ * rows (unclaimed) override the data file by slug; the data file
+ * guarantees the directory renders even before migrations 002/003
+ * are run. Sorted by name.
+ */
+export const getDirectoryProperties = cache(async (): Promise<Hotel[]> => {
+  await connection();
+  const bySlug = new Map<string, Hotel>();
+  for (const hotel of realHotels) bySlug.set(hotel.slug, hotel);
+  try {
+    if (isSupabaseConfigured()) {
+      const supabase = getServerSupabase();
+      const { data, error } = await selectProperties<PropertyRow[]>((columns) =>
+        supabase
+          .from("properties")
+          .select(columns)
+          .eq("is_active", true)
+          .eq("verification_status", "unclaimed")
+          .order("name", { ascending: true })
+      );
+      if (!error && data) {
+        for (const row of data) {
+          const dbHotel = mapProperty(row);
+          const fileHotel = bySlug.get(row.slug);
+          bySlug.set(
+            row.slug,
+            fileHotel ? mergeDirectoryHotel(fileHotel, dbHotel) : dbHotel
+          );
+        }
+      }
+    }
+  } catch {
+    // The data file still renders.
+  }
+  return [...bySlug.values()].sort((a, b) => a.name.localeCompare(b.name));
+});
+
+/**
+ * One directory hotel by slug, any status — the database row first
+ * (merged over the data file), then the data file alone. Used by the
+ * hotel detail page and its metadata, which must resolve unclaimed
+ * hotels too.
+ */
+export const getDirectoryPropertyBySlug = cache(
+  async (slug: string): Promise<Hotel | undefined> => {
+    await connection();
+    const fileHotel = getRealHotelBySlug(slug);
+    try {
+      if (isSupabaseConfigured()) {
+        const supabase = getServerSupabase();
+        const { data, error } = await selectProperties<PropertyRow>((columns) =>
+          supabase
+            .from("properties")
+            .select(columns)
+            .eq("slug", slug)
+            .eq("is_active", true)
+            .maybeSingle()
+        );
+        if (!error && data) {
+          const dbHotel = mapProperty(data);
+          return fileHotel ? mergeDirectoryHotel(fileHotel, dbHotel) : dbHotel;
+        }
+      }
+    } catch {
+      // Fall through to the data file.
+    }
+    return fileHotel;
   }
 );
 
@@ -270,13 +422,11 @@ export async function getPropertyBySlugForOwner(
   try {
     if (!isSupabaseConfigured()) return undefined;
     const supabase = getServerSupabase();
-    const { data, error } = await supabase
-      .from("properties")
-      .select(PROPERTY_COLUMNS)
-      .eq("slug", slug)
-      .maybeSingle();
+    const { data, error } = await selectProperties<PropertyRow>((columns) =>
+      supabase.from("properties").select(columns).eq("slug", slug).maybeSingle()
+    );
     if (error || !data) return undefined;
-    const row = data as unknown as PropertyRow;
+    const row = data;
     const status = asVerificationStatus(row.verification_status);
     if (isAdmin) return mapProperty(row);
     if (row.claimed_by === userId) return mapProperty(row);
@@ -293,32 +443,53 @@ export async function getOwnerProperties(userId: string): Promise<Hotel[] | null
   try {
     if (!isSupabaseConfigured()) return null;
     const supabase = getServerSupabase();
-    const { data, error } = await supabase
-      .from("properties")
-      .select(PROPERTY_COLUMNS)
-      .eq("claimed_by", userId)
-      .order("created_at", { ascending: false });
+    const { data, error } = await selectProperties<PropertyRow[]>((columns) =>
+      supabase
+        .from("properties")
+        .select(columns)
+        .eq("claimed_by", userId)
+        .order("created_at", { ascending: false })
+    );
     if (error) return null;
-    return (data as unknown as PropertyRow[]).map(mapProperty);
+    return (data ?? []).map(mapProperty);
   } catch {
     return null;
   }
 }
 
-/** Unclaimed properties — the pool an owner searches to claim a hotel. Null when the database cannot be reached. */
+/**
+ * Unclaimed properties — the pool an owner searches to claim a hotel.
+ * The data file's hotels are always in the pool, so an owner can
+ * claim a batch-1 hotel even before migration 003 inserts it; the
+ * claim route creates the database row from the data file when it
+ * is missing. Null only when the database cannot be reached AND the
+ * data file is empty (it never is).
+ */
 export async function getUnclaimedProperties(): Promise<Hotel[] | null> {
   await connection();
+  const bySlug = new Map<string, Hotel>();
+  for (const hotel of realHotels) bySlug.set(hotel.slug, hotel);
   try {
-    if (!isSupabaseConfigured()) return null;
+    if (!isSupabaseConfigured()) return [...bySlug.values()];
     const supabase = getServerSupabase();
-    const { data, error } = await supabase
-      .from("properties")
-      .select(PROPERTY_COLUMNS)
-      .eq("is_active", true)
-      .eq("verification_status", "unclaimed")
-      .order("name", { ascending: true });
+    const { data, error } = await selectProperties<PropertyRow[]>((columns) =>
+      supabase
+        .from("properties")
+        .select(columns)
+        .eq("is_active", true)
+        .eq("verification_status", "unclaimed")
+        .order("name", { ascending: true })
+    );
     if (error) return null;
-    return (data as unknown as PropertyRow[]).map(mapProperty);
+    for (const row of data ?? []) {
+      const dbHotel = mapProperty(row);
+      const fileHotel = bySlug.get(row.slug);
+      bySlug.set(
+        row.slug,
+        fileHotel ? mergeDirectoryHotel(fileHotel, dbHotel) : dbHotel
+      );
+    }
+    return [...bySlug.values()].sort((a, b) => a.name.localeCompare(b.name));
   } catch {
     return null;
   }
@@ -330,12 +501,14 @@ export async function getAdminProperties(): Promise<Hotel[] | null> {
   try {
     if (!isSupabaseConfigured()) return null;
     const supabase = getServerSupabase();
-    const { data, error } = await supabase
-      .from("properties")
-      .select(PROPERTY_COLUMNS)
-      .order("created_at", { ascending: false });
+    const { data, error } = await selectProperties<PropertyRow[]>((columns) =>
+      supabase
+        .from("properties")
+        .select(columns)
+        .order("created_at", { ascending: false })
+    );
     if (error) return null;
-    return (data as unknown as PropertyRow[]).map(mapProperty);
+    return (data ?? []).map(mapProperty);
   } catch {
     return null;
   }
@@ -408,8 +581,14 @@ export function mapClaim(row: ClaimRow): Claim {
     claimantId: row.claimant_id,
     claimantName: row.claimant_name || row.profiles?.full_name || "Unknown",
     claimantPhone: row.claimant_phone,
+    claimantEmail: row.claimant_email ?? "",
+    claimantRole: row.claimant_role ?? "",
+    cacNumber: row.cac_number ?? "",
+    hotelContact: row.hotel_contact ?? "",
     proofText: row.proof_text,
     proofUrl: row.proof_url ?? "",
+    proofFilePath: row.proof_file_path ?? "",
+    hotelId: row.properties?.hotel_id ?? "",
     status:
       row.status === "verifying" || row.status === "approved" || row.status === "rejected"
         ? row.status
@@ -419,21 +598,45 @@ export function mapClaim(row: ClaimRow): Claim {
   };
 }
 
+const CLAIM_COLUMNS =
+  "id,property_id,kind,claimant_id,claimant_name,claimant_phone,claimant_email,claimant_role,cac_number,hotel_contact,proof_text,proof_url,proof_file_path,status,admin_notes,created_at,properties(name,slug,area,city,hotel_id),profiles(full_name)";
+
+/** The same list without the migration 003 columns — used as a
+ *  fallback when the database has migration 002 but not 003 yet. */
+const CLAIM_COLUMNS_002 =
+  "id,property_id,kind,claimant_id,claimant_name,claimant_phone,proof_text,proof_url,status,admin_notes,created_at,properties(name,slug,area,city),profiles(full_name)";
+
+/** Run a claims select with the full column list, falling back to
+ *  the pre-003 list when the new columns do not exist yet. */
+async function selectClaims(
+  run: (columns: string) => PromiseLike<{ data: unknown; error: unknown }>
+): Promise<{ data: ClaimRow[] | null; error: unknown }> {
+  const full = (await run(CLAIM_COLUMNS)) as {
+    data: ClaimRow[] | null;
+    error: unknown;
+  };
+  if (!full.error) return full;
+  return (await run(CLAIM_COLUMNS_002)) as {
+    data: ClaimRow[] | null;
+    error: unknown;
+  };
+}
+
 /** Every claim, newest first, for the admin queue. Null when the database cannot be reached. */
 export async function getClaims(): Promise<Claim[] | null> {
   await connection();
   try {
     if (!isSupabaseConfigured()) return null;
     const supabase = getServerSupabase();
-    const { data, error } = await supabase
-      .from("claims")
-      .select(
-        "id,property_id,kind,claimant_id,claimant_name,claimant_phone,proof_text,proof_url,status,admin_notes,created_at,properties(name,slug,area,city),profiles(full_name)"
-      )
-      .order("created_at", { ascending: false })
-      .limit(200);
+    const { data, error } = await selectClaims((columns) =>
+      supabase
+        .from("claims")
+        .select(columns)
+        .order("created_at", { ascending: false })
+        .limit(200)
+    );
     if (error) return null;
-    return (data as unknown as ClaimRow[]).map(mapClaim);
+    return (data ?? []).map(mapClaim);
   } catch {
     return null;
   }
@@ -445,15 +648,15 @@ export async function getClaimsForOwner(userId: string): Promise<Claim[] | null>
   try {
     if (!isSupabaseConfigured()) return null;
     const supabase = getServerSupabase();
-    const { data, error } = await supabase
-      .from("claims")
-      .select(
-        "id,property_id,kind,claimant_id,claimant_name,claimant_phone,proof_text,proof_url,status,admin_notes,created_at,properties(name,slug,area,city),profiles(full_name)"
-      )
-      .eq("claimant_id", userId)
-      .order("created_at", { ascending: false });
+    const { data, error } = await selectClaims((columns) =>
+      supabase
+        .from("claims")
+        .select(columns)
+        .eq("claimant_id", userId)
+        .order("created_at", { ascending: false })
+    );
     if (error) return null;
-    return (data as unknown as ClaimRow[]).map(mapClaim);
+    return (data ?? []).map(mapClaim);
   } catch {
     return null;
   }

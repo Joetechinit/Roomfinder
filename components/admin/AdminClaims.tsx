@@ -296,6 +296,36 @@ export function AdminClaims() {
                     <dt className="text-xs font-bold uppercase tracking-wide text-slate-400">Phone</dt>
                     <dd className="font-semibold text-navy-900">{claim.claimantPhone}</dd>
                   </div>
+                  {claim.claimantEmail && (
+                    <div>
+                      <dt className="text-xs font-bold uppercase tracking-wide text-slate-400">Email</dt>
+                      <dd className="font-semibold text-navy-900">{claim.claimantEmail}</dd>
+                    </div>
+                  )}
+                  {claim.claimantRole && (
+                    <div>
+                      <dt className="text-xs font-bold uppercase tracking-wide text-slate-400">Role at the hotel</dt>
+                      <dd className="font-semibold text-navy-900">{claim.claimantRole}</dd>
+                    </div>
+                  )}
+                  {claim.cacNumber && (
+                    <div>
+                      <dt className="text-xs font-bold uppercase tracking-wide text-slate-400">CAC / registration no.</dt>
+                      <dd className="font-semibold text-navy-900">{claim.cacNumber}</dd>
+                    </div>
+                  )}
+                  {claim.hotelContact && (
+                    <div>
+                      <dt className="text-xs font-bold uppercase tracking-wide text-slate-400">Hotel contact for verification</dt>
+                      <dd className="font-semibold text-navy-900">{claim.hotelContact}</dd>
+                    </div>
+                  )}
+                  {claim.hotelId && (
+                    <div>
+                      <dt className="text-xs font-bold uppercase tracking-wide text-slate-400">Hotel ID</dt>
+                      <dd className="font-mono font-semibold text-navy-900">{claim.hotelId}</dd>
+                    </div>
+                  )}
                   <div className="sm:col-span-2">
                     <dt className="text-xs font-bold uppercase tracking-wide text-slate-400">Proof</dt>
                     <dd className="text-slate-600">{claim.proofText}</dd>
@@ -308,6 +338,18 @@ export function AdminClaims() {
                           className="font-semibold text-royal-600 hover:underline"
                         >
                           Open the document ↗
+                        </a>
+                      </dd>
+                    )}
+                    {claim.proofFilePath && (
+                      <dd>
+                        <a
+                          href={`/api/claim-proof?path=${encodeURIComponent(claim.proofFilePath)}`}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="font-semibold text-royal-600 hover:underline"
+                        >
+                          Open the uploaded document ↗
                         </a>
                       </dd>
                     )}
@@ -378,7 +420,8 @@ export function AdminClaims() {
         <p className="mt-1 text-sm text-slate-500">
           Every hotel in any status. Mark one verified when the team has
           visited it and confirmed it with the owner — no claim needed.
-          Only verified hotels are visible to guests.
+          Only verified hotels can be booked; unclaimed hotels show in
+          the directory for their owners to claim.
         </p>
         {propertiesError && (
           <p className="mt-3 rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-red-600" role="alert">
@@ -410,7 +453,14 @@ export function AdminClaims() {
                       Manage
                     </Link>
                   </p>
-                  <p className="mt-0.5 text-sm text-slate-500">{property.area}</p>
+                  <p className="mt-0.5 text-sm text-slate-500">
+                    {property.area}
+                    {property.hotelId && (
+                      <span className="ml-2 font-mono text-xs text-slate-400">
+                        {property.hotelId}
+                      </span>
+                    )}
+                  </p>
                 </div>
                 <div className="flex items-center gap-3">
                   <StatusPill status={property.verificationStatus ?? "unclaimed"} />
@@ -436,10 +486,10 @@ export function AdminClaims() {
       <section className="mt-8 rounded-3xl border border-mist-200 bg-white p-5 shadow-sm sm:p-6">
         <h2 className="text-lg font-bold text-navy-900">Add a real hotel as unclaimed</h2>
         <p className="mt-1 text-sm text-slate-500">
-          After a visit, add the hotel here. It stays hidden from guests
-          until its owner claims it and you approve the claim — unless
-          you mark it verified immediately, for hotels the team already
-          visited and confirmed.
+          After a visit, add the hotel here. It shows in the directory
+          as not yet bookable until its owner claims it and you approve
+          the claim — unless you mark it verified immediately, for
+          hotels the team already visited and confirmed.
         </p>
         <form onSubmit={addHotel} className="mt-4 grid gap-4 sm:grid-cols-2" noValidate>
           <div>
@@ -520,8 +570,8 @@ export function AdminClaims() {
               <span className="mt-0.5 block text-sm leading-relaxed text-slate-500">
                 We already visited this hotel and confirmed it with the
                 owner — it goes live for guests as soon as it is added.
-                Leave it off and the hotel stays hidden until its owner
-                claims it.
+                Leave it off and it shows in the directory as not yet
+                bookable until its owner claims it.
               </span>
             </span>
           </label>

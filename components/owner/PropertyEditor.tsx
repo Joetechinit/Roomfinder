@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, BedDouble, CheckCircle2, ImagePlus, Star, Trash2 } from "lucide-react";
+import { ArrowLeft, BedDouble, CheckCircle2, ImagePlus, Star, Trash2, Upload } from "lucide-react";
 import type { Hotel, PayoutDetails, PropertyPhoto, Room } from "@/types";
 import { api, apiForm } from "@/components/owner/session";
 import { StatusPill } from "@/components/claims/StatusPill";
@@ -71,8 +71,39 @@ export function PropertyEditor({ slug }: { slug: string }) {
   // details submits the claim at the same time.
   const [claimantName, setClaimantName] = useState("");
   const [claimantPhone, setClaimantPhone] = useState("");
+  const [claimantEmail, setClaimantEmail] = useState("");
+  const [claimantRole, setClaimantRole] = useState("");
+  const [cacNumber, setCacNumber] = useState("");
+  const [hotelContact, setHotelContact] = useState("");
   const [proofText, setProofText] = useState("");
   const [proofUrl, setProofUrl] = useState("");
+  const [proofFileName, setProofFileName] = useState("");
+  const [proofFilePath, setProofFilePath] = useState("");
+  const [uploading, setUploading] = useState(false);
+  const [uploadError, setUploadError] = useState("");
+
+  async function handleProofFile(file: File | null) {
+    if (!file) return;
+    setUploadError("");
+    setUploading(true);
+    try {
+      const form = new FormData();
+      form.append("file", file);
+      const result = await apiForm<{ path: string }>("/api/claim-proof", form);
+      setProofFilePath(result.path);
+      setProofFileName(file.name);
+    } catch (e: unknown) {
+      setUploadError(
+        e instanceof Error
+          ? e.message
+          : "Could not upload the file — paste a link to the document instead."
+      );
+      setProofFilePath("");
+      setProofFileName("");
+    } finally {
+      setUploading(false);
+    }
+  }
 
   // Rooms.
   const [roomPrices, setRoomPrices] = useState<Record<string, string>>({});
@@ -151,7 +182,7 @@ export function PropertyEditor({ slug }: { slug: string }) {
       // On an unclaimed property, saving submits the claim: the
       // claim fields travel with the details.
       const isClaim = data?.property.verificationStatus === "unclaimed";
-      const result = await api<{ ok: boolean; claimed?: boolean }>("/api/properties", {
+      const result = await api<{ ok: boolean; claimed?: boolean; hotelId?: string | null }>("/api/properties", {
         method: "PATCH",
         body: {
           slug,
@@ -164,13 +195,23 @@ export function PropertyEditor({ slug }: { slug: string }) {
           policies,
           facilities,
           ...(isClaim
-            ? { claimantName, claimantPhone, proofText, proofUrl }
+            ? {
+                claimantName,
+                claimantPhone,
+                claimantEmail,
+                claimantRole,
+                cacNumber,
+                hotelContact,
+                proofText,
+                proofUrl,
+                proofFilePath,
+              }
             : {}),
         },
       });
       setNotice(
         result.claimed
-          ? "Claim submitted — the RoomFinder team will visit and verify your hotel, then it goes live for guests."
+          ? `Claim submitted — the RoomFinder team will visit and verify your hotel, then it goes live for guests.${result.hotelId ? ` Your hotel ID is ${result.hotelId}.` : ""}`
           : "Details saved."
       );
       await load();
@@ -445,24 +486,55 @@ export function PropertyEditor({ slug }: { slug: string }) {
                 This hotel is not claimed yet. Check the details above,
                 add your contact and proof, and save — that submits your
                 claim. Our team visits and verifies the hotel in person
-                before guests can see it.
+                before guests can book it.
               </p>
               <div className="mt-4 grid gap-4 sm:grid-cols-2">
                 <div>
                   <label htmlFor="claim-name" className={labelCls}>
-                    Your full name
+                    Your full name *
                   </label>
                   <input id="claim-name" type="text" value={claimantName} onChange={(e) => setClaimantName(e.target.value)} placeholder="e.g. Adaeze Okafor" className={inputCls} />
                 </div>
                 <div>
                   <label htmlFor="claim-phone" className={labelCls}>
-                    Your phone number
+                    Your phone number *
                   </label>
                   <input id="claim-phone" type="tel" value={claimantPhone} onChange={(e) => setClaimantPhone(e.target.value)} placeholder="e.g. 0803 123 4567" className={inputCls} />
                 </div>
+                <div>
+                  <label htmlFor="claim-email" className={labelCls}>
+                    Your email address *
+                  </label>
+                  <input id="claim-email" type="email" value={claimantEmail} onChange={(e) => setClaimantEmail(e.target.value)} placeholder="you@example.com" className={inputCls} autoComplete="email" />
+                </div>
+                <div>
+                  <label htmlFor="claim-role" className={labelCls}>
+                    Your role at the hotel *
+                  </label>
+                  <select id="claim-role" value={claimantRole} onChange={(e) => setClaimantRole(e.target.value)} className={inputCls}>
+                    <option value="">Choose your role…</option>
+                    {["Owner", "General Manager", "Front Office Manager", "Marketing Manager", "Other"].map((r) => (
+                      <option key={r} value={r}>
+                        {r}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label htmlFor="claim-cac" className={labelCls}>
+                    CAC / business registration number *
+                  </label>
+                  <input id="claim-cac" type="text" value={cacNumber} onChange={(e) => setCacNumber(e.target.value)} placeholder="e.g. RC 1234567" className={inputCls} />
+                </div>
+                <div>
+                  <label htmlFor="claim-hotel-contact" className={labelCls}>
+                    Hotel&apos;s official contact *
+                  </label>
+                  <input id="claim-hotel-contact" type="text" value={hotelContact} onChange={(e) => setHotelContact(e.target.value)} placeholder="e.g. 0803 000 0000 or info@hotel.com" className={inputCls} />
+                </div>
                 <div className="sm:col-span-2">
                   <label htmlFor="claim-proof" className={labelCls}>
-                    How are you connected to this hotel?
+                    How are you connected to this hotel? *
                   </label>
                   <textarea
                     id="claim-proof"
@@ -474,8 +546,36 @@ export function PropertyEditor({ slug }: { slug: string }) {
                   />
                 </div>
                 <div className="sm:col-span-2">
+                  <span className={labelCls}>
+                    The proof document — upload it, or paste a link *
+                  </span>
+                  <label
+                    htmlFor="claim-proof-file"
+                    className="mt-1 flex cursor-pointer items-center gap-2 rounded-xl border border-dashed border-mist-300 bg-mist-50 px-4 py-3 text-sm font-medium text-slate-600 transition-colors hover:border-royal-600 hover:text-royal-600"
+                  >
+                    <Upload className="h-4 w-4 shrink-0" aria-hidden />
+                    {uploading
+                      ? "Uploading…"
+                      : proofFileName
+                        ? `Uploaded: ${proofFileName}`
+                        : "Upload a PDF, JPG or PNG (max 5 MB)"}
+                    <input
+                      id="claim-proof-file"
+                      type="file"
+                      accept=".pdf,.jpg,.jpeg,.png"
+                      className="hidden"
+                      onChange={(e) => void handleProofFile(e.target.files?.[0] ?? null)}
+                    />
+                  </label>
+                  {uploadError && (
+                    <p className="mt-1 text-xs font-medium text-red-600" role="alert">
+                      {uploadError}
+                    </p>
+                  )}
+                </div>
+                <div className="sm:col-span-2">
                   <label htmlFor="claim-proof-url" className={labelCls}>
-                    Proof document link (optional)
+                    Proof document link
                   </label>
                   <input
                     id="claim-proof-url"
@@ -485,6 +585,9 @@ export function PropertyEditor({ slug }: { slug: string }) {
                     placeholder="Link to a CAC document, bill or letter — https://…"
                     className={inputCls}
                   />
+                  <p className="mt-1 text-xs text-slate-500">
+                    Upload the file above, or paste a link to it — one of the two is required.
+                  </p>
                 </div>
               </div>
             </div>

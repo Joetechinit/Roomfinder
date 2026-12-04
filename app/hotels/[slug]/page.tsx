@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { hotels } from "@/data/hotels";
+import { realHotels } from "@/data/real-hotels";
 import {
+  getDirectoryProperties,
+  getDirectoryPropertyBySlug,
   getProperties,
-  getPropertyBySlug,
   getPropertyPhotos,
   getRoomsForProperty,
 } from "@/lib/data";
@@ -13,9 +14,10 @@ export const instant = false;
 import { getAttractionsForCity } from "@/data/rooms";
 import { getReviewsForHotel } from "@/data/reviews";
 import { HotelDetails } from "@/components/hotels/HotelDetails";
+import { DirectoryHotelDetails } from "@/components/hotels/DirectoryHotelDetails";
 
 export async function generateStaticParams() {
-  return hotels.map((hotel) => ({ slug: hotel.slug }));
+  return realHotels.map((hotel) => ({ slug: hotel.slug }));
 }
 
 export async function generateMetadata({
@@ -24,20 +26,28 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const hotel = await getPropertyBySlug(slug);
+  const hotel = await getDirectoryPropertyBySlug(slug);
   if (!hotel) {
     return { title: "Hotel not found — RoomFinder" };
   }
-  const description = `${hotel.name} — a ${hotel.stars}-star ${hotel.type.toLowerCase()} stay in ${hotel.area}, Lagos. Rated ${hotel.rating.toFixed(1)}/10 from ${hotel.reviewsCount.toLocaleString()} guest reviews. From ₦${hotel.pricePerNight.toLocaleString()} per night (demonstration data).`;
+  const title =
+    hotel.metaTitle ?? `${hotel.name}, ${hotel.area}, Lagos — RoomFinder`;
+  const description =
+    hotel.metaDescription ??
+    `${hotel.name} — a ${hotel.type.toLowerCase()} stay in ${hotel.area}, Lagos. From ₦${hotel.pricePerNight.toLocaleString()} per night (indicative price).`;
   return {
-    title: `${hotel.name}, ${hotel.area}, Lagos — RoomFinder`,
+    title,
     description,
     alternates: { canonical: `/hotels/${hotel.slug}` },
     openGraph: {
-      title: `${hotel.name}, ${hotel.area}, Lagos — RoomFinder`,
+      title,
       description,
       url: `/hotels/${hotel.slug}`,
-      images: [{ url: hotel.image, alt: hotel.name }],
+      // No OG image for hotels without a sourced photo — the local
+      // placeholder SVG is not a real photo of the hotel.
+      ...(hotel.imageMissing
+        ? {}
+        : { images: [{ url: hotel.image, alt: hotel.name }] }),
       type: "website",
     },
   };
@@ -49,10 +59,52 @@ export default async function HotelDetailsPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const hotel = await getPropertyBySlug(slug);
+  const hotel = await getDirectoryPropertyBySlug(slug);
 
   if (!hotel) {
     notFound();
+  }
+
+  // Verified hotels keep the bookable view. Every other status gets
+  // the directory view — guide content, contact details and a claim
+  // call to action, with a clear "not yet available to book" note.
+  if (hotel.verificationStatus !== "verified") {
+    const directory = await getDirectoryProperties();
+    const similar = directory
+      .filter((h) => h.slug !== hotel.slug)
+      .sort((a, b) => {
+        const aScore = (a.city === hotel.city ? 2 : 0) + (a.type === hotel.type ? 1 : 0);
+        const bScore = (b.city === hotel.city ? 2 : 0) + (b.type === hotel.type ? 1 : 0);
+        return bScore - aScore || a.name.localeCompare(b.name);
+      })
+      .slice(0, 3);
+    const jsonLd = {
+      "@context": "https://schema.org",
+      "@type": "Hotel",
+      name: hotel.name,
+      description: hotel.description,
+      ...(hotel.imageMissing ? {} : { image: hotel.image }),
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: hotel.address ?? undefined,
+        addressLocality: hotel.area,
+        addressRegion: "Lagos",
+        addressCountry: "NG",
+      },
+      priceRange: `from ₦${hotel.pricePerNight.toLocaleString()}`,
+      ...(hotel.starsConfirmed !== false
+        ? { starRating: { "@type": "Rating", ratingValue: hotel.stars } }
+        : {}),
+    };
+    return (
+      <main className="min-h-screen bg-white">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+        <DirectoryHotelDetails hotel={hotel} similar={similar} />
+      </main>
+    );
   }
 
   const rooms = await getRoomsForProperty(hotel);
@@ -81,24 +133,30 @@ export default async function HotelDetailsPage({
     "@type": "Hotel",
     name: hotel.name,
     description: hotel.description,
-    image: hotel.image,
+    ...(hotel.imageMissing ? {} : { image: hotel.image }),
     address: {
       "@type": "PostalAddress",
+      streetAddress: hotel.address ?? undefined,
       addressLocality: hotel.area,
       addressRegion: "Lagos",
       addressCountry: "NG",
     },
     priceRange: `₦${minPrice.toLocaleString()} - ₦${maxPrice.toLocaleString()}`,
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: hotel.rating,
-      reviewCount: hotel.reviewsCount,
-      bestRating: 10,
-    },
-    starRating: {
-      "@type": "Rating",
-      ratingValue: hotel.stars,
-    },
+    // No guest reviews yet: no aggregate rating, so search engines
+    // never show an invented score for a real hotel.
+    ...(hotel.reviewsCount > 0
+      ? {
+          aggregateRating: {
+            "@type": "AggregateRating",
+            ratingValue: hotel.rating,
+            reviewCount: hotel.reviewsCount,
+            bestRating: 10,
+          },
+        }
+      : {}),
+    ...(hotel.starsConfirmed !== false
+      ? { starRating: { "@type": "Rating", ratingValue: hotel.stars } }
+      : {}),
   };
 
   return (

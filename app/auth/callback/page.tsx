@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { getBrowserSupabase, isSupabaseConfigured } from "@/lib/supabase";
-import { OAUTH_ROLE_KEY, type OAuthRole } from "@/components/auth/GoogleButton";
+import { OAUTH_NEXT_KEY, OAUTH_ROLE_KEY, type OAuthRole } from "@/components/auth/GoogleButton";
 
 /**
  * Google sign-in landing page (/auth/callback).
@@ -23,7 +23,9 @@ import { OAUTH_ROLE_KEY, type OAuthRole } from "@/components/auth/GoogleButton";
  *   Google never silently changes an account's role.
  * - Then the user lands by role: owner → /partner/start (edit an
  *   existing hotel or register a new one), admin → /admin,
- *   guest → /account.
+ *   guest → /account. When the owner flow carried a ?next= link
+ *   (stored in localStorage as OAUTH_NEXT_KEY), an owner lands there
+ *   instead — e.g. back to /partner/claim?hotel=… to finish a claim.
  *
  * The page never leaves the user hanging: a failed or denied
  * sign-in shows the reason and a way back to sign in.
@@ -86,12 +88,19 @@ export default function AuthCallbackPage() {
         return;
       }
 
-      // Intended role from the button that started the flow.
+      // Intended role from the button that started the flow, and the
+      // return link the owner flow stored (a /partner/… page only).
       let intended: OAuthRole = "customer";
+      let next: string | null = null;
       try {
         const stored = window.localStorage.getItem(OAUTH_ROLE_KEY);
         if (stored === "hotel_owner") intended = "hotel_owner";
         window.localStorage.removeItem(OAUTH_ROLE_KEY);
+        const storedNext = window.localStorage.getItem(OAUTH_NEXT_KEY);
+        if (storedNext && storedNext.startsWith("/partner/")) {
+          next = storedNext;
+        }
+        window.localStorage.removeItem(OAUTH_NEXT_KEY);
       } catch {
         // No stored role — the account stays a guest account.
       }
@@ -138,7 +147,7 @@ export default function AuthCallbackPage() {
       setStatus("Signed in — taking you to your dashboard…");
       router.replace(
         role === "hotel_owner"
-          ? "/partner/start"
+          ? next ?? "/partner/start"
           : role === "admin"
             ? "/admin"
             : "/account"

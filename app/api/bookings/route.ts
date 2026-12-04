@@ -5,11 +5,13 @@ import { generateBookingReference, nightsBetween, todayISO } from "@/lib/utils";
 /**
  * POST /api/bookings — save a booking to the database.
  *
- * The booking flow posts here; the route validates the stay, resolves
- * the hotel and room by slug, recomputes the price server-side, and
- * inserts with the Secret key (bypasses RLS — there is no public
- * INSERT). No payment is processed here: payment_status stays
- * "pending" and the demo payment choice is recorded only.
+ * Guest checkout: no sign-in is required. The booking flow posts
+ * the guest's name, email and phone; the route validates the stay,
+ * resolves the hotel and room by slug, recomputes the price
+ * server-side, and inserts with the Secret key (bypasses RLS —
+ * there is no public INSERT). No payment is processed here:
+ * payment_status stays "pending" and the demo payment choice is
+ * recorded only.
  *
  * If the guest is signed in, the browser sends its access token and
  * the booking is linked to their account (user_id). Otherwise the
@@ -17,7 +19,14 @@ import { generateBookingReference, nightsBetween, todayISO } from "@/lib/utils";
  * see it. On any failure the client falls back to a local reference
  * and its own browser storage, so checkout never breaks.
  *
- * PATCH /api/bookings — cancel one of the signed-in user's bookings.
+ * GET /api/bookings?reference=RF-XXXXXX&email=… — look a booking up
+ * by reference + email, so a guest can manage it without an account.
+ * The pair must match exactly; anything else gets the same generic
+ * 404, so the endpoint cannot be used to probe for references.
+ *
+ * PATCH /api/bookings — cancel a booking. Two ways in: the signed-in
+ * owner (Bearer token, user_id must match) or a guest with the
+ * matching reference + email.
  */
 
 const PAYMENT_METHODS = ["paystack", "flutterwave", "bank-transfer", "pay-at-hotel"];
@@ -178,6 +187,80 @@ export async function POST(request: Request) {
   }
 }
 
+export async function GET(request: Request) {
+  const params = new URL(request.url).searchParams;
+  const reference = (params.get("reference") ?? "").trim().toUpperCase();
+  const email = (params.get("email") ?? "").trim().toLowerCase();
+  if (!reference || !EMAIL_RE.test(email)) {
+    // Same generic 404 as a mismatch — no probing.
+    return error("Booking not found.", 404);
+  }
+  if (!isSupabaseConfigured()) {
+    return error("The booking service is not connected yet.", 503);
+  }
+  try {
+    const supabase = getServerSupabase();
+    const { data: booking, error: bookingError } = await supabase
+      .from("bookings")
+      .select(
+        "reference,guest_name,check_in,check_out,nights,guests,rooms_booked,total_amount,payment_method,payment_status,status,guest_email,property_id,room_id"
+      )
+      .eq("reference", reference)
+      .maybeSingle();
+    const row = booking as {
+      reference: string;
+      guest_name: string;
+      check_in: string;
+      check_out: string;
+      nights: number;
+      guests: number;
+      rooms_booked: number;
+      total_amount: number;
+      payment_method: string;
+      payment_status: string;
+      status: string;
+      guest_email: string;
+      property_id: string;
+      room_id: string;
+    } | null;
+    if (bookingError || !row || row.guest_email.toLowerCase() !== email) {
+      return error("Booking not found.", 404);
+    }
+    const [{ data: property }, { data: room }] = await Promise.all([
+      supabase
+        .from("properties")
+        .select("name,slug")
+        .eq("id", row.property_id)
+        .maybeSingle(),
+      supabase
+        .from("rooms")
+        .select("name")
+        .eq("id", row.room_id)
+        .maybeSingle(),
+    ]);
+    const propertyRow = property as { name: string; slug: string } | null;
+    const roomRow = room as { name: string } | null;
+    return NextResponse.json({
+      reference: row.reference,
+      hotelName: propertyRow?.name ?? "Hotel",
+      hotelSlug: propertyRow?.slug ?? "",
+      roomName: roomRow?.name ?? "Room",
+      guestName: row.guest_name,
+      checkIn: row.check_in,
+      checkOut: row.check_out,
+      nights: row.nights,
+      guests: row.guests,
+      roomsBooked: row.rooms_booked,
+      totalAmount: row.total_amount,
+      paymentMethod: row.payment_method,
+      paymentStatus: row.payment_status,
+      status: row.status,
+    });
+  } catch {
+    return error("Could not find the booking.", 500);
+  }
+}
+
 export async function PATCH(request: Request) {
   let body: Record<string, unknown>;
   try {
@@ -185,7 +268,7 @@ export async function PATCH(request: Request) {
   } catch {
     return error("The request could not be read.", 400);
   }
-  const reference = asString(body.reference);
+  const reference = asString(body.reference).toUpperCase();
   if (!reference) return error("Missing booking reference.", 400);
   if (!isSupabaseConfigured()) {
     return error("The booking service is not connected yet.", 503);
@@ -194,17 +277,40 @@ export async function PATCH(request: Request) {
   try {
     const supabase = getServerSupabase();
     const userId = await userIdFromRequest(request);
-    if (!userId) return error("Sign in to cancel a booking.", 401);
+    if (userId) {
+      const { data, error: updateError } = await supabase
+        .from("bookings")
+        .update({ status: "cancelled" })
+        .eq("reference", reference)
+        .eq("user_id", userId)
+        .select("reference")
+        .maybeSingle();
+      if (updateError) return error("Could not cancel the booking.", 500);
+      if (!data) return error("Booking not found.", 404);
+      return NextResponse.json({ ok: true });
+    }
 
-    const { data, error: updateError } = await supabase
+    // Guest cancel: the reference + the email the booking was made
+    // with must match. The same generic 404 covers both.
+    const email = asString(body.email).toLowerCase();
+    if (!EMAIL_RE.test(email)) return error("Booking not found.", 404);
+    const { data: booking, error: bookingError } = await supabase
+      .from("bookings")
+      .select("reference,guest_email,status")
+      .eq("reference", reference)
+      .maybeSingle();
+    const row = booking as
+      | { reference: string; guest_email: string; status: string }
+      | null;
+    if (bookingError || !row || row.guest_email.toLowerCase() !== email) {
+      return error("Booking not found.", 404);
+    }
+    if (row.status === "cancelled") return NextResponse.json({ ok: true });
+    const { error: updateError } = await supabase
       .from("bookings")
       .update({ status: "cancelled" })
-      .eq("reference", reference)
-      .eq("user_id", userId)
-      .select("reference")
-      .maybeSingle();
+      .eq("reference", reference);
     if (updateError) return error("Could not cancel the booking.", 500);
-    if (!data) return error("Booking not found.", 404);
     return NextResponse.json({ ok: true });
   } catch {
     return error("Could not cancel the booking.", 500);

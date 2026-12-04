@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { CheckCircle2 } from "lucide-react";
+import { CheckCircle2, Upload } from "lucide-react";
 import { lagosAreas } from "@/data/hotels";
-import { api } from "@/components/owner/session";
+import { api, apiForm } from "@/components/owner/session";
 import {
   EmptyState,
   errorCls,
@@ -38,11 +38,19 @@ const COMMON_FACILITIES = [
 
 /**
  * List a hotel from scratch. The hotel is created as "claim_requested"
- * with starter rooms, plus a claim row for the admin queue. It stays
- * hidden from guests until the RoomFinder team has visited and
- * approved it — the owner then edits prices, rooms and photos from
- * their dashboard.
+ * with starter rooms, plus a claim row for the admin queue. It shows
+ * in the directory as not yet bookable until the RoomFinder team has
+ * visited and approved it — the owner then edits prices, rooms and
+ * photos from their dashboard.
  */
+const ROLES = [
+  "Owner",
+  "General Manager",
+  "Front Office Manager",
+  "Marketing Manager",
+  "Other",
+];
+
 export function ListNewHotelForm() {
   const [name, setName] = useState("");
   const [propertyType, setPropertyType] = useState("Boutique");
@@ -55,11 +63,19 @@ export function ListNewHotelForm() {
   const [imageUrl, setImageUrl] = useState("");
   const [claimantName, setClaimantName] = useState("");
   const [phone, setPhone] = useState("");
+  const [email, setEmail] = useState("");
+  const [role, setRole] = useState("");
+  const [cacNumber, setCacNumber] = useState("");
+  const [hotelContact, setHotelContact] = useState("");
   const [proof, setProof] = useState("");
   const [proofUrl, setProofUrl] = useState("");
+  const [proofFileName, setProofFileName] = useState("");
+  const [proofFilePath, setProofFilePath] = useState("");
+  const [uploading, setUploading] = useState(false);
+  const [uploadError, setUploadError] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
-  const [createdSlug, setCreatedSlug] = useState("");
+  const [created, setCreated] = useState<{ slug: string; hotelId: string | null } | null>(null);
 
   function toggleFacility(facility: string) {
     setFacilities((current) =>
@@ -69,19 +85,47 @@ export function ListNewHotelForm() {
     );
   }
 
+  async function handleProofFile(file: File | null) {
+    if (!file) return;
+    setUploadError("");
+    setUploading(true);
+    try {
+      const form = new FormData();
+      form.append("file", file);
+      const result = await apiForm<{ path: string }>("/api/claim-proof", form);
+      setProofFilePath(result.path);
+      setProofFileName(file.name);
+    } catch (e: unknown) {
+      setUploadError(
+        e instanceof Error
+          ? e.message
+          : "Could not upload the file — paste a link to the document instead."
+      );
+      setProofFilePath("");
+      setProofFileName("");
+    } finally {
+      setUploading(false);
+    }
+  }
+
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError("");
     setBusy(true);
     try {
-      const result = await api<{ propertySlug: string }>("/api/claims", {
+      const result = await api<{ propertySlug: string; hotelId?: string | null }>("/api/claims", {
         method: "POST",
         body: {
           kind: "new",
           claimantName,
           claimantPhone: phone,
+          claimantEmail: email,
+          claimantRole: role,
+          cacNumber,
+          hotelContact,
           proofText: proof,
           proofUrl,
+          proofFilePath,
           hotel: {
             name,
             propertyType,
@@ -95,7 +139,7 @@ export function ListNewHotelForm() {
           },
         },
       });
-      setCreatedSlug(result.propertySlug);
+      setCreated({ slug: result.propertySlug, hotelId: result.hotelId ?? null });
     } catch (e: unknown) {
       setError(e instanceof Error ? e.message : "Could not list the hotel.");
     } finally {
@@ -103,7 +147,7 @@ export function ListNewHotelForm() {
     }
   }
 
-  if (createdSlug) {
+  if (created) {
     return (
       <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-6 shadow-sm">
         <p className="flex items-center gap-2 text-base font-bold text-emerald-800">
@@ -116,6 +160,13 @@ export function ListNewHotelForm() {
           Once they confirm it, the hotel goes live for guests and you can
           edit its prices, rooms and photos from your dashboard.
         </p>
+        {created.hotelId && (
+          <p className="mt-3 rounded-xl bg-white px-4 py-3 text-sm text-emerald-800">
+            Your hotel&apos;s RoomFinder ID is{" "}
+            <span className="font-mono font-bold">{created.hotelId}</span> —
+            quote it when you contact us about this hotel.
+          </p>
+        )}
         <div className="mt-4 flex flex-wrap gap-3">
           <Link
             href="/partner"
@@ -126,15 +177,23 @@ export function ListNewHotelForm() {
           <button
             type="button"
             onClick={() => {
-              setCreatedSlug("");
+              setCreated(null);
               setName("");
               setArea("");
               setAddress("");
               setPrice("");
               setDescription("");
               setImageUrl("");
+              setClaimantName("");
+              setPhone("");
+              setEmail("");
+              setRole("");
+              setCacNumber("");
+              setHotelContact("");
               setProof("");
               setProofUrl("");
+              setProofFileName("");
+              setProofFilePath("");
             }}
             className="rounded-full border-2 border-navy-900 px-5 py-2.5 text-sm font-bold text-navy-900 transition-colors hover:bg-navy-900 hover:text-white"
           >
@@ -306,7 +365,7 @@ export function ListNewHotelForm() {
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <div>
             <label htmlFor="new-claimant" className={labelCls}>
-              Your full name
+              Your full name *
             </label>
             <input
               id="new-claimant"
@@ -320,7 +379,7 @@ export function ListNewHotelForm() {
           </div>
           <div>
             <label htmlFor="new-phone" className={labelCls}>
-              Phone number
+              Phone number *
             </label>
             <input
               id="new-phone"
@@ -332,9 +391,70 @@ export function ListNewHotelForm() {
               autoComplete="tel"
             />
           </div>
+          <div>
+            <label htmlFor="new-email" className={labelCls}>
+              Email address *
+            </label>
+            <input
+              id="new-email"
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="you@example.com"
+              className={inputCls}
+              autoComplete="email"
+            />
+          </div>
+          <div>
+            <label htmlFor="new-role" className={labelCls}>
+              Your role at the hotel *
+            </label>
+            <select
+              id="new-role"
+              value={role}
+              onChange={(e) => setRole(e.target.value)}
+              className={inputCls}
+            >
+              <option value="">Choose your role…</option>
+              {ROLES.map((r) => (
+                <option key={r} value={r}>
+                  {r}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label htmlFor="new-cac" className={labelCls}>
+              CAC / business registration number *
+            </label>
+            <input
+              id="new-cac"
+              type="text"
+              value={cacNumber}
+              onChange={(e) => setCacNumber(e.target.value)}
+              placeholder="e.g. RC 1234567"
+              className={inputCls}
+            />
+          </div>
+          <div>
+            <label htmlFor="new-hotel-contact" className={labelCls}>
+              Hotel&apos;s official contact *
+            </label>
+            <input
+              id="new-hotel-contact"
+              type="text"
+              value={hotelContact}
+              onChange={(e) => setHotelContact(e.target.value)}
+              placeholder="e.g. 0803 000 0000 or info@hotel.com"
+              className={inputCls}
+            />
+            <p className="mt-1 text-xs text-slate-500">
+              The phone or email our team uses to verify the hotel with you.
+            </p>
+          </div>
           <div className="sm:col-span-2">
             <label htmlFor="new-proof" className={labelCls}>
-              Proof — one document linking you to the hotel
+              Proof — one document linking you to the hotel *
             </label>
             <input
               id="new-proof"
@@ -346,8 +466,36 @@ export function ListNewHotelForm() {
             />
           </div>
           <div className="sm:col-span-2">
+            <span className={labelCls}>
+              The document itself — upload it, or paste a link *
+            </span>
+            <label
+              htmlFor="new-proof-file"
+              className="mt-1 flex cursor-pointer items-center gap-2 rounded-xl border border-dashed border-mist-300 bg-mist-50 px-4 py-3 text-sm font-medium text-slate-600 transition-colors hover:border-royal-600 hover:text-royal-600"
+            >
+              <Upload className="h-4 w-4 shrink-0" aria-hidden />
+              {uploading
+                ? "Uploading…"
+                : proofFileName
+                  ? `Uploaded: ${proofFileName}`
+                  : "Upload a PDF, JPG or PNG (max 5 MB)"}
+              <input
+                id="new-proof-file"
+                type="file"
+                accept=".pdf,.jpg,.jpeg,.png"
+                className="hidden"
+                onChange={(e) => void handleProofFile(e.target.files?.[0] ?? null)}
+              />
+            </label>
+            {uploadError && (
+              <p className="mt-1 text-xs font-medium text-red-600" role="alert">
+                {uploadError}
+              </p>
+            )}
+          </div>
+          <div className="sm:col-span-2">
             <label htmlFor="new-proof-url" className={labelCls}>
-              Link to the document (optional)
+              Link to the document
             </label>
             <input
               id="new-proof-url"
@@ -357,6 +505,9 @@ export function ListNewHotelForm() {
               placeholder="https://…"
               className={inputCls}
             />
+            <p className="mt-1 text-xs text-slate-500">
+              Upload the file above, or paste a link to it — one of the two is required.
+            </p>
           </div>
         </div>
       </section>
@@ -368,14 +519,14 @@ export function ListNewHotelForm() {
       )}
       <button
         type="submit"
-        disabled={busy}
+        disabled={busy || uploading}
         className="w-full rounded-full bg-royal-600 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-royal-700 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
       >
         {busy ? "Listing…" : "List hotel for review"}
       </button>
       <p className="text-xs leading-relaxed text-slate-500">
-        Listing is free. Your hotel stays hidden from guests until our team
-        has visited and approved it.
+        Listing is free. Your hotel shows in the directory as not yet
+        bookable until our team has visited and approved it.
       </p>
     </form>
   );

@@ -1,5 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { slugify } from "@/lib/utils";
+import { generateHotelId } from "@/lib/hotelId";
 
 /**
  * Creating a property row (claim a new listing, or the admin adding a
@@ -199,8 +200,13 @@ function roomSeeds(
 
 /**
  * Insert the property plus its three starter rooms. Returns the new
- * property's id and slug. Throws an Error with a plain message on
- * failure — callers turn it into a 400/500 response.
+ * property's id, slug and hotel ID. Throws an Error with a plain
+ * message on failure — callers turn it into a 400/500 response.
+ *
+ * The hotel ID (HTL-XXXXXX) is generated here and uniqueness-checked,
+ * so every property has one from birth. When the hotel_id column does
+ * not exist yet (migration 003 not run) the insert retries without it
+ * and hotelId comes back null — migration 003 backfills it later.
  */
 export async function createPropertyWithRooms(
   supabase: SupabaseClient,
@@ -210,39 +216,77 @@ export async function createPropertyWithRooms(
     claimedBy: string | null;
     /** Admin only: who marked it verified (sets verified_by/at). */
     verifiedBy?: string | null;
+    /** Keep an existing slug (directory claim) instead of deriving one. */
+    slug?: string;
   }
-): Promise<{ id: string; slug: string }> {
-  const slug = await uniqueSlug(supabase, input.name);
+): Promise<{ id: string; slug: string; hotelId: string | null }> {
+  const slug = opts.slug ?? (await uniqueSlug(supabase, input.name));
   const cover =
     input.image ||
     "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1200&q=80";
-  const { data: property, error: propertyError } = await supabase
+  // A unique hotel ID, checked against the table. If the column is
+  // not there yet the check finds nothing and the insert below
+  // retries without the ID.
+  let hotelId: string | null = null;
+  for (let attempt = 0; attempt < 5; attempt += 1) {
+    const candidate = generateHotelId();
+    const { data } = await supabase
+      .from("properties")
+      .select("id")
+      .eq("hotel_id", candidate)
+      .maybeSingle();
+    if (!data) {
+      hotelId = candidate;
+      break;
+    }
+  }
+  const base = {
+    slug,
+    name: input.name,
+    property_type: input.propertyType,
+    city: "Lagos",
+    area: input.area,
+    address: input.address || null,
+    stars: input.stars,
+    rating: 0,
+    reviews_count: 0,
+    price_per_night: input.pricePerNight,
+    image: cover,
+    facilities: input.facilities,
+    description: input.description,
+    featured: false,
+    is_active: true,
+    verification_status: opts.verificationStatus,
+    claimed_by: opts.claimedBy,
+    ...(opts.verificationStatus === "verified"
+      ? { verified_by: opts.verifiedBy ?? null, verified_at: new Date().toISOString() }
+      : {}),
+  };
+  let property: { id: string; slug: string } | null = null;
+  const withId = await supabase
     .from("properties")
-    .insert({
-      slug,
-      name: input.name,
-      property_type: input.propertyType,
-      city: "Lagos",
-      area: input.area,
-      address: input.address || null,
-      stars: input.stars,
-      rating: 0,
-      reviews_count: 0,
-      price_per_night: input.pricePerNight,
-      image: cover,
-      facilities: input.facilities,
-      description: input.description,
-      featured: false,
-      is_active: true,
-      verification_status: opts.verificationStatus,
-      claimed_by: opts.claimedBy,
-      ...(opts.verificationStatus === "verified"
-        ? { verified_by: opts.verifiedBy ?? null, verified_at: new Date().toISOString() }
-        : {}),
-    })
+    .insert({ ...base, ...(hotelId ? { hotel_id: hotelId } : {}) })
     .select("id,slug")
     .single();
-  if (propertyError || !property) {
+  if (!withId.error && withId.data) {
+    property = withId.data as { id: string; slug: string };
+  } else if (
+    withId.error &&
+    ((withId.error as { code?: string }).code === "42703" ||
+      String((withId.error as { message?: string }).message ?? "").includes("hotel_id"))
+  ) {
+    // The hotel_id column is not there yet — save without it.
+    hotelId = null;
+    const fallback = await supabase
+      .from("properties")
+      .insert(base)
+      .select("id,slug")
+      .single();
+    if (!fallback.error && fallback.data) {
+      property = fallback.data as { id: string; slug: string };
+    }
+  }
+  if (!property) {
     throw new Error("Could not save the property. Please try again.");
   }
   const propertyId = (property as { id: string }).id;
@@ -255,5 +299,5 @@ export async function createPropertyWithRooms(
     // The property exists; rooms can be added later from the dashboard.
     // Do not fail the whole claim over starter rooms.
   }
-  return { id: propertyId, slug: propertySlug };
+  return { id: propertyId, slug: propertySlug, hotelId };
 }

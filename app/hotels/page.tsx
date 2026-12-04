@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { BedDouble } from "lucide-react";
 import { HotelsResults } from "@/components/hotels/HotelsResults";
 import { PropertySearch } from "@/components/hotels/PropertySearch";
-import { getProperties } from "@/lib/data";
+import { getDirectoryProperties, getProperties } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Hotels in Lagos — RoomFinder",
@@ -54,7 +54,10 @@ async function HotelsResultsLoader({
 }) {
   const params = await searchParams;
   const query = first(params.q) || legacyQuery(params);
-  const allHotels = await getProperties();
+  const [allHotels, directoryHotels] = await Promise.all([
+    getProperties(),
+    getDirectoryProperties(),
+  ]);
   // The key remounts the results (and the search card below) whenever a
   // search changes the query — client state starts fresh from the URL.
   const key = query;
@@ -65,7 +68,12 @@ async function HotelsResultsLoader({
           <PropertySearch key={key} initialQuery={query} />
         </div>
       </div>
-      <HotelsResults key={key} hotels={allHotels} initialQuery={query} />
+      <HotelsResults
+        key={key}
+        hotels={allHotels}
+        directory={directoryHotels}
+        initialQuery={query}
+      />
     </>
   );
 }

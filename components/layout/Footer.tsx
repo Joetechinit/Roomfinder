@@ -21,7 +21,7 @@ export function Footer() {
             <Logo light />
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-slate-400">
               Find your perfect stay in Lagos — every hotel visited in
-              person and verified before guests can see it.
+              person and verified before guests can book it.
             </p>
           </div>
           <nav aria-label="Footer">

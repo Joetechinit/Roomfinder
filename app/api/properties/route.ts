@@ -9,6 +9,7 @@ import {
   getRoomsForProperty,
 } from "@/lib/data";
 import { createPropertyWithRooms, validateNewProperty } from "@/lib/propertyCreate";
+import { ensureHotelId } from "@/lib/hotelId";
 
 /**
  * /api/properties — the owner/admin property endpoint.
@@ -31,7 +32,9 @@ import { createPropertyWithRooms, validateNewProperty } from "@/lib/propertyCrea
  * PATCH on an unclaimed property by a signed-in hotel owner — saving
  *   submits the claim: the edits are saved, claimed_by is set, the
  *   status becomes "claim_requested" and a claims row is created.
- *   Requires claimantName / claimantPhone / proof (claim fields).
+ *   Requires the ownership fields (name, phone, email, role at the
+ *   hotel, CAC number, hotel contact, proof) — the same validation
+ *   as POST /api/claims.
  */
 
 function asString(value: unknown): string {
@@ -210,22 +213,67 @@ export async function PATCH(request: Request) {
     // Claim by editing: an unclaimed property saved by a signed-in
     // hotel owner submits the claim — the edits are saved, the owner
     // becomes the claimant, and a claims row is created for the
-    // admin queue. The claim fields are required for this path.
+    // admin queue. The ownership fields are required for this path.
     const isClaimByEdit =
       row.verification_status === "unclaimed" && user.role === "hotel_owner";
-    let claimFields: { name: string; phone: string; proof: string; proofUrl: string } | null =
-      null;
+    let claimFields: {
+      name: string;
+      phone: string;
+      email: string;
+      role: string;
+      cacNumber: string;
+      hotelContact: string;
+      proof: string;
+      proofUrl: string;
+      proofFilePath: string;
+    } | null = null;
     if (isClaimByEdit) {
       const claimantName = asString(body.claimantName);
       const claimantPhone = asString(body.claimantPhone);
+      const claimantEmail = asString(body.claimantEmail);
+      const claimantRole = asString(body.claimantRole);
+      const cacNumber = asString(body.cacNumber);
+      const hotelContact = asString(body.hotelContact);
       const proofText = asString(body.proofText);
       const proofUrl = asString(body.proofUrl);
+      const proofFilePath = asString(body.proofFilePath);
       if (!claimantName) return apiError("Please enter your full name.", 400);
-      if (!claimantPhone) return apiError("Please enter your phone number.", 400);
+      const phoneDigits = claimantPhone.replace(/\D/g, "");
+      if (phoneDigits.length < 10 || phoneDigits.length > 15) {
+        return apiError("Please enter a valid phone number (10–15 digits).", 400);
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(claimantEmail)) {
+        return apiError("Please enter a valid email address.", 400);
+      }
+      if (!claimantRole) {
+        return apiError("Please say your role at the hotel — e.g. Owner or General Manager.", 400);
+      }
+      if (!cacNumber) {
+        return apiError("Please enter the hotel's CAC / business registration number.", 400);
+      }
+      if (!hotelContact) {
+        return apiError("Please enter the hotel's official contact for verification.", 400);
+      }
       if (!proofText) {
         return apiError("Please say how you are connected to this hotel.", 400);
       }
-      claimFields = { name: claimantName, phone: claimantPhone, proof: proofText, proofUrl };
+      if (proofUrl && !/^https?:\/\//i.test(proofUrl)) {
+        return apiError("The proof link must start with http:// or https://.", 400);
+      }
+      if (!proofUrl && !proofFilePath) {
+        return apiError("Upload the proof document, or paste a link to it.", 400);
+      }
+      claimFields = {
+        name: claimantName,
+        phone: claimantPhone,
+        email: claimantEmail,
+        role: claimantRole,
+        cacNumber,
+        hotelContact,
+        proof: proofText,
+        proofUrl,
+        proofFilePath,
+      };
     } else if (user.role !== "admin" && row.claimed_by !== user.id) {
       return apiError("That property is not yours to edit.", 403);
     }
@@ -249,23 +297,43 @@ export async function PATCH(request: Request) {
     if (updateError) return apiError("Could not save the changes.", 500);
 
     if (isClaimByEdit && claimFields) {
+      const hotelId = await ensureHotelId(supabase, row.id);
       const { error: claimError } = await supabase.from("claims").insert({
         property_id: row.id,
         kind: "existing",
         claimant_id: user.id,
         claimant_name: claimFields.name,
         claimant_phone: claimFields.phone,
+        claimant_email: claimFields.email,
+        claimant_role: claimFields.role,
+        cac_number: claimFields.cacNumber,
+        hotel_contact: claimFields.hotelContact,
         proof_text: claimFields.proof,
         proof_url: claimFields.proofUrl,
+        proof_file_path: claimFields.proofFilePath,
         status: "pending",
       });
       if (claimError) {
-        return apiError(
-          "The changes were saved but the claim was not. Please try again.",
-          500
-        );
+        // The new claim columns arrive with migration 003 — when
+        // they are not there yet, save the claim without them.
+        const retried = await supabase.from("claims").insert({
+          property_id: row.id,
+          kind: "existing",
+          claimant_id: user.id,
+          claimant_name: claimFields.name,
+          claimant_phone: claimFields.phone,
+          proof_text: claimFields.proof,
+          proof_url: claimFields.proofUrl,
+          status: "pending",
+        });
+        if (retried.error) {
+          return apiError(
+            "The changes were saved but the claim was not. Please try again.",
+            500
+          );
+        }
       }
-      return NextResponse.json({ ok: true, claimed: true });
+      return NextResponse.json({ ok: true, claimed: true, hotelId });
     }
     return NextResponse.json({ ok: true });
   } catch {

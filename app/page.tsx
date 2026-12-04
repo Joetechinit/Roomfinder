@@ -4,14 +4,18 @@ import { Hero } from "@/components/homepage/Hero";
 import { PropertySearch } from "@/components/hotels/PropertySearch";
 import { PopularDestinations } from "@/components/homepage/PopularDestinations";
 import { FeaturedHotels } from "@/components/homepage/FeaturedHotels";
+import { DirectoryHotels } from "@/components/homepage/DirectoryHotels";
 import { Newsletter } from "@/components/homepage/Newsletter";
-import { getProperties } from "@/lib/data";
+import { getDirectoryProperties, getProperties } from "@/lib/data";
 
 /** Live data on every request — see lib/data.ts (connection()). */
 export const instant = false;
 
 export default async function Home() {
-  const properties = await getProperties();
+  const [properties, directory] = await Promise.all([
+    getProperties(),
+    getDirectoryProperties(),
+  ]);
   return (
     <>
       <Hero />
@@ -21,6 +25,10 @@ export default async function Home() {
         <PropertySearch />
       </div>
       <FeaturedHotels hotels={properties} />
+      {/* The directory — every real Lagos hotel, claimed or not. The
+          bookable stays are above; these are listed so their owners
+          can claim them. */}
+      <DirectoryHotels hotels={directory} />
       <PopularDestinations />
       {/* One line to event halls — no extra section, just a way in. */}
       <section className="mx-auto max-w-7xl px-4 pb-2 sm:px-6 lg:px-8" aria-label="Event halls">
@@ -48,7 +56,7 @@ export default async function Home() {
             <h2 className="text-xl font-extrabold text-navy-900">Own a hotel in Lagos?</h2>
             <p className="mt-1 text-sm text-slate-600">
               List your property on RoomFinder — our team visits and verifies
-              every hotel in person before guests can see it.
+              every hotel in person before guests can book it.
             </p>
           </div>
           <Link

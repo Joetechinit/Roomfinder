@@ -6,11 +6,11 @@ import { ListNewHotelForm } from "@/components/owner/ListNewHotelForm";
 export const metadata: Metadata = {
   title: "List your hotel — RoomFinder",
   description:
-    "List your Lagos hotel on RoomFinder. Our team visits and verifies every hotel in person before guests can see it.",
+    "List your Lagos hotel on RoomFinder. Our team visits and verifies every hotel in person before guests can book it.",
 };
 
-/** Owner-only new-listing form. The hotel stays hidden from guests
- *  until the RoomFinder team has verified it in person. */
+/** Owner-only new-listing form. The hotel shows in the directory as
+ *  not yet bookable until the RoomFinder team has verified it in person. */
 export default function ListHotelPage() {
   return (
     <main className="min-h-screen bg-mist-50">

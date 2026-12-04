@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <rect width="1200" height="800" fill="#0A2540"/>
+  <rect x="40" y="40" width="1120" height="720" fill="none" stroke="#C9A227" stroke-opacity="0.45" stroke-width="2"/>
+  <text x="600" y="330" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="54" fill="#FFFFFF">Photo coming soon</text>
+  <text x="600" y="390" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" fill="#FFFFFF" fill-opacity="0.75">The hotel&#8217;s own photo will appear here</text>
+  <text x="600" y="430" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" fill="#FFFFFF" fill-opacity="0.75">once the owner adds one.</text>
+  <text x="600" y="700" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="24" letter-spacing="6" fill="#C9A227">ROOMFINDER</text>
+</svg>
