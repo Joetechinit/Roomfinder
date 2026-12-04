@@ -177,8 +177,7 @@ export function DirectoryHotelDetails({
               <h2 className="text-xl font-extrabold text-navy-900 sm:text-2xl">Event halls</h2>
               <p className="mt-1 text-sm text-slate-500">
                 In-house halls for weddings, conferences and corporate events — day-hire
-                rates as published by the hotel. Hall capacities are not published;
-                confirm them with the hotel when you enquire.
+                rates and capacities as published by the hotel.
               </p>
               <div className="mt-5 space-y-3">
                 {hotel.eventHalls.map((hall) => (
@@ -186,7 +185,15 @@ export function DirectoryHotelDetails({
                     key={hall.name}
                     className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-mist-200 bg-white p-5 shadow-sm"
                   >
-                    <p className="text-base font-bold text-navy-900">{hall.name}</p>
+                    <div>
+                      <p className="text-base font-bold text-navy-900">{hall.name}</p>
+                      {hall.capacity ? (
+                        <p className="text-sm text-slate-500">
+                          {hall.name === "Stephanie Hall" ? "Up to " : ""}
+                          {hall.capacity} guests
+                        </p>
+                      ) : null}
+                    </div>
                     <p className="text-lg font-extrabold text-navy-900">
                       {formatNaira(hall.pricePerDay)}
                       <span className="text-sm font-medium text-slate-500"> / day</span>

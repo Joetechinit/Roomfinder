@@ -60,9 +60,11 @@ export interface Hotel {
    *  placeholder instead of any photo. */
   imageMissing?: boolean;
   /** In-house event halls, with the hotel's own day rates. Only set
-   *  where the hotel publishes them (De Phantom Chevron). Hall
-   *  capacities are never published until the hotel confirms them. */
-  eventHalls?: { name: string; pricePerDay: number }[];
+   *  where the hotel publishes them (De Phantom Chevron). A hall's
+   *  capacity is shown only where the hotel has confirmed it — De
+   *  Phantom confirmed Tonia 250 and Stephanie up to 150 (Joel's own
+   *  figures, Oct/Nov 2026). */
+  eventHalls?: { name: string; pricePerDay: number; capacity?: number }[];
   /** Extra photos, cover first. Undefined on demo data — the detail
    *  page falls back to the cover + room photos. */
   photos?: string[];

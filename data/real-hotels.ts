@@ -575,8 +575,8 @@ export const realHotels: Hotel[] = [
     eventHalls: [
       // JOEL'S figures, confirmed 4 Dec 2026. The hotel's own site lists
       // ₦1,500,000 / ₦1,200,000 — those are wrong, do not use them.
-      { name: "Tonia Hall", pricePerDay: 1800000 },
-      { name: "Stephanie Hall", pricePerDay: 1500000 },
+      { name: "Tonia Hall", pricePerDay: 1800000, capacity: 250 },
+      { name: "Stephanie Hall", pricePerDay: 1500000, capacity: 150 },
     ],
     guide: [
       {

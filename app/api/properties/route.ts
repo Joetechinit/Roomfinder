@@ -297,7 +297,13 @@ export async function PATCH(request: Request) {
     if (updateError) return apiError("Could not save the changes.", 500);
 
     if (isClaimByEdit && claimFields) {
-      const hotelId = await ensureHotelId(supabase, row.id);
+      // The client is cast to the minimal interface ensureHotelId
+      // needs — checking the full generic client type against it
+      // makes the compiler recurse too deep (TS2589).
+      const hotelId = await ensureHotelId(
+        supabase as unknown as Parameters<typeof ensureHotelId>[0],
+        row.id
+      );
       const { error: claimError } = await supabase.from("claims").insert({
         property_id: row.id,
         kind: "existing",
