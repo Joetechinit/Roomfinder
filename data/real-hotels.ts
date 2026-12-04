@@ -172,8 +172,9 @@ export const realHotels: Hotel[] = [
     rating: 0,
     reviewsCount: 0,
     pricePerNight: 250000,
-    image: "/hotel-photo-coming-soon.svg",
-    imageMissing: true,
+    image:
+      "https://thewheatbakerlagos.com/oatchace/2025/06/Executive-Suite-Living-Room-RV.webp",
+    imageMissing: false,
     type: "Boutique",
     facilities: [
       "Swimming pool",
@@ -423,8 +424,9 @@ export const realHotels: Hotel[] = [
     rating: 0,
     reviewsCount: 0,
     pricePerNight: 130000,
-    image: "/hotel-photo-coming-soon.svg",
-    imageMissing: true,
+    image:
+      "https://m.ahstatic.com/is/image/accorhotels/aja_p_3003-28:4by3?$1024_768$",
+    imageMissing: false,
     type: "Budget",
     facilities: [
       "Swimming pool",
@@ -486,8 +488,9 @@ export const realHotels: Hotel[] = [
     rating: 0,
     reviewsCount: 0,
     pricePerNight: 65023,
-    image: "/hotel-photo-coming-soon.svg",
-    imageMissing: true,
+    image:
+      "https://apapa.rockviewhotels.ng/wp-content/uploads/2025/07/44.jpg",
+    imageMissing: false,
     type: "Luxury",
     facilities: [
       "Free Wi-Fi",

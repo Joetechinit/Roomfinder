@@ -74,7 +74,7 @@ insert into public.properties
 values (
   'the-wheatbaker', 'The Wheatbaker', 'Boutique', 'Lagos',
   'Ikoyi', '4 Onitolo Road, Ikoyi, Lagos', 5, true,
-  0, 0, 250000, '/hotel-photo-coming-soon.svg',
+  0, 0, 250000, 'https://thewheatbakerlagos.com/oatchace/2025/06/Executive-Suite-Living-Room-RV.webp',
   ARRAY['Swimming pool', 'Free Wi-Fi', 'Restaurant', 'Gym', 'Spa', 'Parking', 'Bar', 'Conference rooms'],
   'The Wheatbaker is a boutique-scale luxury hotel on Onitolo Road in Ikoyi, built around art — Nigerian artwork runs through the property and the hotel runs an art and culture programme. Interiors are contemporary and minimalist, in black and white, with large beds, flat-screen TVs, minibars and robes in the rooms. The hotel is small by Lagos standards, with around 63–65 rooms, and the setting is a quiet, residential part of Ikoyi — a calmer base than Victoria Island, but minutes from its business district and from Lekki. Dining is a draw: Saraya Deli serves daily buffet lunches and international dishes, and The Grill Room cooks individual dishes from pasta and steak to burgers. The Wheatbaker Spa has four treatment rooms, including couples'' rooms, with massages, facials, aromatherapy and body scrubs. Other facilities include an outdoor swimming pool, a gym, two bars and lounges plus a coffee shop and snack bar, free Wi-Fi in public spaces, free self-parking, 24-hour room service, a 24-hour business centre and conference facilities for up to 250 participants. The hotel has been operating for over a decade. The airport is about 17.8 miles away, roughly a 38-minute drive.',
   'unclaimed', 'HTL-9X3K7M'
@@ -130,7 +130,7 @@ insert into public.properties
 values (
   'ibis-lagos-ikeja', 'Ibis Lagos Ikeja', 'Budget', 'Lagos',
   'Ikeja', '75 Toyin Street, Ikeja, Lagos', 3, true,
-  0, 0, 130000, '/hotel-photo-coming-soon.svg',
+  0, 0, 130000, 'https://m.ahstatic.com/is/image/accorhotels/aja_p_3003-28:4by3?$1024_768$',
   ARRAY['Swimming pool', 'Free Wi-Fi', 'Restaurant', 'Gym', 'Parking', 'Bar', 'Conference rooms'],
   'Ibis Lagos Ikeja is a 165-room Accor ibis hotel on Toyin Street in central Ikeja, five floors built for business and transit travellers who want a predictable international-brand stay near the airport. The airport is about 3 km away, roughly ten minutes'' drive, and the hotel runs a free airport shuttle on request, which is its main selling point for early departures and late arrivals. Rooms are standard double-bed rooms and a larger Premium Room of 18 square metres with extra items such as a bathrobe and slippers; all rooms have air conditioning, Wi-Fi, a safe and tea and coffee facilities. Dining centres on Ibis Kitchen, an international buffet restaurant open for breakfast, lunch and dinner, with a Sunday brunch buffet; drinks are served at the lobby bar and the pool bar. Facilities include an outdoor swimming pool with a pool bar, the Ibis Gym, five meeting rooms, a self-service business centre, room service and breakfast from 4 am. The hotel is wheelchair accessible, including five rooms for people with reduced mobility, and is a 100% non-smoking property. Check-in is from 2:00 PM and check-out until 12:00 noon. Allen Avenue and Computer Village are within walking distance, the Kalakuta Museum is about a fifteen-minute walk, and Ikeja City Mall is about 7 km away.',
   'unclaimed', 'HTL-3Q7X2N'
@@ -144,7 +144,7 @@ insert into public.properties
 values (
   'rockview-hotel-apapa', 'Rockview Hotel Apapa', 'Luxury', 'Lagos',
   'Apapa GRA', '17b Park Lane, Apapa GRA, Lagos', 4, false,
-  0, 0, 65023, '/hotel-photo-coming-soon.svg',
+  0, 0, 65023, 'https://apapa.rockviewhotels.ng/wp-content/uploads/2025/07/44.jpg',
   ARRAY['Free Wi-Fi', 'Restaurant', 'Gym', 'Parking', 'Bar', 'Conference rooms'],
   'Rockview Hotel Apapa is a 100-room, six-storey hotel on Park Lane in Apapa GRA, opened in 2010 as the Rockview group''s Apapa branch. It serves mainly port, shipping, oil-and-gas and corporate guests working in Apapa, plus weddings and social events in the area. Room categories include Classic Room, Deluxe Room, Kings Room, Royal Suites and Ambassadorial Suites, fitted with air conditioning, satellite TV, Wi-Fi, a work desk, water heater, direct-dial phone, kettle, sofa and en-suite bathroom. Food is a notable feature: an African restaurant and a continental restaurant, with Nigerian and Chinese dishes, complimentary breakfast, and a bar with cocktails and finger food. Events are a major part of the hotel — five event spaces from about 20 to 1,000 guests, including Neni Hall, Apapa Hall, Executive Hall, Umueze Hall and Classic Hall. Other facilities include an ultramodern fitness centre and gym, free Wi-Fi, parking, laundry, car hire, airport pickup and 24-hour room service, plus an elevator and in-house shops. Check-in is from 1:00 PM and check-out until 12:00 noon. Apapa is a working port district — guests stay here to be close to the port and port-side companies, not for beach or Island nightlife — and access into Apapa from the airport and other parts of Lagos can be slow because of traffic and road conditions.',
   'unclaimed', 'HTL-5W9K4P'
