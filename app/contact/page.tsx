@@ -23,7 +23,7 @@ const CONTACT_METHODS = [
   {
     icon: Mail,
     title: "Email us",
-    lines: ["hello@roomfinder.ng", "We reply within one business day"],
+    lines: ["info@joetech360.ng", "We reply within one business day"],
   },
   {
     icon: Clock,

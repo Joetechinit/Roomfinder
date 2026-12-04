@@ -108,7 +108,7 @@ export default function PressPage() {
               </p>
               <p className="mt-3 flex items-center gap-2 font-bold text-white">
                 <Mail className="h-4 w-4 text-gold-400" aria-hidden />
-                hello@roomfinder.ng
+                info@joetech360.ng
               </p>
               <Link
                 href="/contact"

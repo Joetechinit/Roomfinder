@@ -21,7 +21,7 @@ const CONTACT_POINTERS = [
   {
     icon: Mail,
     title: "Email support",
-    body: "hello@roomfinder.ng — for bookings, refunds and general help.",
+    body: "info@joetech360.ng — for bookings, refunds and general help.",
     href: "/contact",
     cta: "Email us",
   },
