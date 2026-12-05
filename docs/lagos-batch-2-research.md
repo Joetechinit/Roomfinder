@@ -38,7 +38,7 @@ Radisson and Lagos Continental publish rates in US dollars. Conversions use the 
 - **Villa Angelia — hotel first, apartments second.** A boutique hotel whose official site sells named apartment units (One-Bedroom Apartment, Two-Bedroom Maisonette with kitchenette). The listing presents the apartment units, not the whole hotel. The verified photo is the Master Suite hero image, not an apartment unit.
 - **Elomaz Hotel — image is small (372×248 px).** Usable, but ask the hotel for a larger version if a hero image is needed.
 - **Maison Fahrenheit — phone discrepancy.** The apartments research lists +234 909 876 2063 as on the official site; the hotels research found the same number only in directories, not on the official homepage. The number is in the data file; confirm with the hotel at claim time.
-- **"To source" images (1 property):** Amber Residence Ikoyi only. Verified official photos were found 5 Dec 2026 for the other six (Welcome Centre, Blowfish, Leawood, ibis Airport, Beni Apartments, Pearl Court Residence) — see their sections. Request a photo from Amber Residence Ikoyi directly; do not use aggregator photos.
+- **"To source" images (1 property):** Amber Residence Ikoyi only. Verified official photos were found 5 Dec 2026 for the other six (Welcome Centre, Blowfish, Leawood, ibis Airport, Beni Apartments, Pearl Court Residence) — see their sections. Per Joel's instruction the same day, Amber now has a generated stand-in image hosted in-repo at /images/hotels/amber-residence-ikoyi.jpg (migration 005); replace with a real photo from the hotel at claim time. Do not use aggregator photos.
 
 ---
 
@@ -390,7 +390,7 @@ Suggested slugs are given per property. All prices INDICATIVE, checked 5 Dec 202
 | 13 | ibis Lagos Airport | ibis-lagos-airport | Ajao Estate | Budget | ₦110,000 | VERIFIED |
 | 14 | Elomaz Hotel | elomaz-hotel-maryland | Maryland | Budget | ₦47,000 | VERIFIED official |
 | 15 | The George | the-george-hotel-ikoyi | Ikoyi | Luxury | ₦495,000 | VERIFIED official |
-| 16 | Amber Residence Ikoyi | amber-residence-ikoyi | Ikoyi | Apartment | ₦82,225 | TO SOURCE |
+| 16 | Amber Residence Ikoyi | amber-residence-ikoyi | Ikoyi | Apartment | ₦82,225 | GENERATED (stand-in) |
 | 17 | Beni Apartments | beni-apartments | Victoria Island | Apartment | ₦40,000 | VERIFIED |
 | 18 | The Avenue Suites | the-avenue-suites | Victoria Island | Apartment | ₦165,000 | VERIFIED official |
 | 19 | Pearl Court Residence | pearl-court-residence | Ikoyi | Apartment | ₦60,720 | VERIFIED |
@@ -401,7 +401,7 @@ Suggested slugs are given per property. All prices INDICATIVE, checked 5 Dec 202
 | 24 | Proof Residence | proof-residence | Lekki Phase 1 | Apartment | ₦150,000 | VERIFIED official |
 | 25 | Dominion Court Apartments | dominion-court-apartments | Ojodu Berger | Apartment | ₦150,000 | VERIFIED official |
 
-24 of 25 have a verified official image; 1 is "to source" (Amber Residence Ikoyi — no official photo could be verified; request one from the hotel directly).
+24 of 25 have a verified official image; 1 (Amber Residence Ikoyi — no official photo could be verified) has a generated stand-in image per Joel's instruction, to be replaced with a real photo at claim time.
 
 ## Batch log
 

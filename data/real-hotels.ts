@@ -643,8 +643,10 @@ export const realHotels: Hotel[] = [
     rating: 0,
     reviewsCount: 0,
     pricePerNight: 75000,
-    image: "/hotel-photo-coming-soon.svg",
-    imageMissing: true,
+    // Generated stand-in image (no official photo found anywhere, incl. the
+    // hotel's own site and archives). Replace with a real photo at claim time.
+    image: "/images/hotels/de-phantom-ikate.jpg",
+    imageMissing: false,
     type: "Luxury",
     facilities: [
       "Swimming pool",
@@ -1635,8 +1637,10 @@ export const realHotels: Hotel[] = [
     rating: 0,
     reviewsCount: 0,
     pricePerNight: 82225,
-    image: "/hotel-photo-coming-soon.svg",
-    imageMissing: true,
+    // Generated stand-in image (the hotel's own site is a domain-parking page
+    // and no official photo exists anywhere). Replace with a real photo at claim time.
+    image: "/images/hotels/amber-residence-ikoyi.jpg",
+    imageMissing: false,
     type: "Apartment",
     facilities: ["Swimming pool", "Free Wi-Fi", "Restaurant", "Gym", "Parking", "Bar"],
     description:

@@ -235,7 +235,7 @@ insert into public.properties
 values (
   'amber-residence-ikoyi', 'Amber Residence Ikoyi', 'Apartment', 'Lagos',
   'Ikoyi', '31 Oyinkan Abayomi Drive, Ikoyi, Lagos', 3, false,
-  0, 0, 82225, '/hotel-photo-coming-soon.svg',
+  0, 0, 82225, '/images/hotels/amber-residence-ikoyi.jpg',
   ARRAY['Swimming pool', 'Free Wi-Fi', 'Restaurant', 'Gym', 'Parking', 'Bar'],
   'Amber Residence Ikoyi sits on Oyinkan Abayomi Drive, one of Ikoyi''s quiet, tree-lined streets, and offers a calmer alternative to the busier hotel strips of Victoria Island. The property holds around forty individually furnished rooms, including one-bedroom apartments, each arranged with a separate sitting area and a desk, so longer stays feel more like living somewhere than passing through. An outdoor pool, a restaurant and a bar and lounge cover the basics on site, while a concierge and a 24-hour front desk handle the rest, from laundry to airport transfers. Housekeeping comes on request. The location suits travellers who want Ikoyi''s calm without giving up access: the Terra Kulture arts centre is roughly a 25-minute walk away, and the Lekki-Ikoyi Link Bridge, the shops and the restaurants of the neighbourhood are all close by.',
   'unclaimed', 'HTL-MGESKB'
