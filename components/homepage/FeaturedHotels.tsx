@@ -37,7 +37,7 @@ export function FeaturedHotels({ hotels }: { hotels: Hotel[] }) {
           </div>
           {hotels.length > 0 && (
             <Link
-              href="/hotels"
+              href="/hotels?kind=all"
               className="flex items-center gap-1.5 rounded-full border border-mist-300 px-4 py-2.5 text-sm font-semibold text-navy-900 transition-colors hover:border-navy-900"
             >
               View all stays

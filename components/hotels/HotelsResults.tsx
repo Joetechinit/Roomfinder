@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { ArrowUpDown, ChevronDown, SearchX, ShieldCheck } from "lucide-react";
 import type { Hotel } from "@/types";
 import { cn } from "@/lib/utils";
@@ -13,6 +14,8 @@ import {
 } from "@/lib/smartSearch";
 import { HotelCard } from "@/components/homepage/HotelCard";
 import { DirectoryHotelCard } from "@/components/homepage/DirectoryHotelCard";
+
+export type StayKind = "all" | "hotels" | "apartments";
 
 export type SortOption = "recommended" | "lowest-price" | "highest-price" | "highest-rating" | "most-popular";
 
@@ -59,13 +62,18 @@ export function HotelsResults({
   hotels,
   directory = [],
   initialQuery = "",
+  initialKind = "all",
 }: {
   /** Bookable properties — verified only, from the database. */
   hotels: Hotel[];
   /** Directory hotels — unclaimed, not yet bookable. */
   directory?: Hotel[];
   initialQuery?: string;
+  /** Which kind of stay this view shows — from the URL, via StaysPage. */
+  initialKind?: StayKind;
 }) {
+  const searchParams = useSearchParams();
+  const kind: StayKind = initialKind;
   const [area, setArea] = useState("All");
   const [sort, setSort] = useState<SortOption>("recommended");
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
@@ -75,31 +83,88 @@ export function HotelsResults({
   // A tapped chip beats the area inside the query; "All" leaves the
   // query's own area (if any) in charge.
   const effectiveArea = area === "All" ? parsed.area : area;
+  // The tab is the kind in charge: it overrides a kind named in the
+  // search text, so "apartments" typed on the Hotels tab cannot empty
+  // the list, and vice versa.
+  const effectiveSearch = { ...parsed, kind, area: effectiveArea };
+
+  const isApartment = (h: Hotel) => h.type === "Apartment";
+  const counts = useMemo(
+    () => ({
+      all: hotels.length + directory.length,
+      hotels:
+        hotels.filter((h) => !isApartment(h)).length +
+        directory.filter((h) => !isApartment(h)).length,
+      apartments:
+        hotels.filter(isApartment).length + directory.filter(isApartment).length,
+    }),
+    [hotels, directory]
+  );
+
+  /** Tab links keep the submitted search and switch only the kind. */
+  function kindHref(next: StayKind): string {
+    const p = new URLSearchParams(searchParams.toString());
+    if (next === "all") {
+      p.set("kind", "all");
+      return `/hotels?${p.toString()}`;
+    }
+    p.delete("kind");
+    const qs = p.toString();
+    return next === "apartments"
+      ? `/apartments${qs ? `?${qs}` : ""}`
+      : `/hotels${qs ? `?${qs}` : ""}`;
+  }
 
   const results = useMemo(() => {
-    const filtered = hotels.filter((h) =>
-      hotelMatches(h, { ...parsed, area: effectiveArea })
-    );
+    const filtered = hotels.filter((h) => hotelMatches(h, effectiveSearch));
     return applySort(filtered, sort);
-  }, [hotels, parsed, effectiveArea, sort]);
+  }, [hotels, effectiveSearch, sort]);
 
   // Directory matches use the same search — name, area and budget —
   // but they are listed separately and marked not yet bookable.
   const directoryResults = useMemo(() => {
-    const filtered = directory.filter((h) =>
-      hotelMatches(h, { ...parsed, area: effectiveArea })
-    );
+    const filtered = directory.filter((h) => hotelMatches(h, effectiveSearch));
     return applySort(filtered, sort);
-  }, [directory, parsed, effectiveArea, sort]);
+  }, [directory, effectiveSearch, sort]);
   const visibleDirectory = directoryResults.slice(0, visibleCount);
 
   const visible = results.slice(0, visibleCount);
   const activeSortLabel =
     SORT_OPTIONS.find((o) => o.value === sort)?.label ?? "Recommended";
-  const summary = smartSearchSummary({ ...parsed, area: effectiveArea });
+  const summary = smartSearchSummary(effectiveSearch);
 
   return (
     <div className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
+      {/* Hotels / Apartments / All — the way between the two kinds of stay */}
+      <div
+        className="mt-6 inline-flex flex-wrap rounded-full border border-mist-200 bg-white p-1"
+        role="tablist"
+        aria-label="Stays by type"
+      >
+        {(
+          [
+            { value: "hotels", label: `Hotels (${counts.hotels})` },
+            { value: "apartments", label: `Apartments (${counts.apartments})` },
+            { value: "all", label: `All (${counts.all})` },
+          ] as { value: StayKind; label: string }[]
+        ).map(({ value, label }) => (
+          <Link
+            key={value}
+            href={kindHref(value)}
+            role="tab"
+            aria-selected={kind === value}
+            className={cn(
+              "rounded-full px-5 py-2.5 text-sm font-bold transition-colors",
+              kind === value
+                ? "bg-navy-900 text-white shadow-sm"
+                : "text-slate-600 hover:text-navy-900"
+            )}
+          >
+            {label}
+          </Link>
+        ))}
+      </div>
+
       {/* Area chips — the second way in, one tap each */}
       <div
         className="mt-6 flex flex-wrap gap-2"

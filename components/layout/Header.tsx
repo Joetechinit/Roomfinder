@@ -12,6 +12,7 @@ import { getBrowserSupabase, isSupabaseConfigured } from "@/lib/supabase";
 const NAV_LINKS = [
   { label: "Home", href: "/" },
   { label: "Hotels", href: "/hotels" },
+  { label: "Apartments", href: "/apartments" },
   { label: "Event Halls", href: "/event-halls" },
   { label: "About", href: "/about" },
   { label: "Locations", href: "/destinations" },

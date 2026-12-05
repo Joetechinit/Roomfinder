@@ -1,39 +1,96 @@
+"use client";
+
+import { useMemo, useState } from "react";
 import type { Hotel } from "@/types";
 import { DirectoryHotelCard } from "@/components/homepage/DirectoryHotelCard";
+import { cn } from "@/lib/utils";
+
+type DirectoryTab = "all" | "hotels" | "apartments";
 
 /**
- * "All hotels in Lagos" — the directory below the bookable stays on
- * the homepage. These hotels are real, but their owners have not
- * claimed them yet, so guests cannot book them. Each card links to
- * the hotel's own page, where the owner can claim it.
+ * "All stays in Lagos" — the directory below the bookable stays on
+ * the homepage. These hotels and apartments are real, but their
+ * owners have not claimed them yet, so guests cannot book them.
+ * Each card links to the property's own page, where the owner can
+ * claim it. The Hotels / Apartments tabs switch which kind is shown.
  */
 export function DirectoryHotels({ hotels }: { hotels: Hotel[] }) {
+  const [tab, setTab] = useState<DirectoryTab>("all");
+
+  const counts = useMemo(
+    () => ({
+      all: hotels.length,
+      hotels: hotels.filter((h) => h.type !== "Apartment").length,
+      apartments: hotels.filter((h) => h.type === "Apartment").length,
+    }),
+    [hotels]
+  );
+
+  const shown = useMemo(() => {
+    if (tab === "apartments") return hotels.filter((h) => h.type === "Apartment");
+    if (tab === "hotels") return hotels.filter((h) => h.type !== "Apartment");
+    return hotels;
+  }, [hotels, tab]);
+
   if (hotels.length === 0) return null;
   return (
     <section
       className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8"
-      aria-label="All hotels in Lagos"
+      aria-label="All stays in Lagos"
     >
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h2 className="text-2xl font-extrabold text-navy-900 sm:text-3xl">
-            All hotels in Lagos
+            All stays in Lagos
           </h2>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-500 sm:text-base">
-            Every hotel we have listed in Lagos — including ones their
-            owners have not claimed yet. These stays are{" "}
+            Every hotel and apartment we have listed in Lagos — including
+            ones their owners have not claimed yet. These stays are{" "}
             <strong className="font-bold text-navy-900">not yet bookable</strong>{" "}
-            on RoomFinder: a hotel goes live for booking only after its
+            on RoomFinder: a property goes live for booking only after its
             owner claims it and our team verifies it in person. Own one
-            of these hotels? Claim it from the hotel&apos;s page.
+            of these stays? Claim it from the property&apos;s page.
           </p>
         </div>
         <p className="text-sm font-bold text-navy-900">
-          {hotels.length} {hotels.length === 1 ? "hotel" : "hotels"} listed
+          {shown.length} of {hotels.length}{" "}
+          {hotels.length === 1 ? "stay" : "stays"} listed
         </p>
       </div>
+
+      {/* Hotels / Apartments / All — pick a kind, see only that kind */}
+      <div
+        className="mt-6 inline-flex flex-wrap rounded-full border border-mist-200 bg-white p-1"
+        role="tablist"
+        aria-label="Directory by type"
+      >
+        {(
+          [
+            { value: "hotels", label: `Hotels (${counts.hotels})` },
+            { value: "apartments", label: `Apartments (${counts.apartments})` },
+            { value: "all", label: `All (${counts.all})` },
+          ] as { value: DirectoryTab; label: string }[]
+        ).map(({ value, label }) => (
+          <button
+            key={value}
+            type="button"
+            role="tab"
+            aria-selected={tab === value}
+            onClick={() => setTab(value)}
+            className={cn(
+              "rounded-full px-5 py-2.5 text-sm font-bold transition-colors",
+              tab === value
+                ? "bg-navy-900 text-white shadow-sm"
+                : "text-slate-600 hover:text-navy-900"
+            )}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+
       <div className="mt-6 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
-        {hotels.map((hotel) => (
+        {shown.map((hotel) => (
           <DirectoryHotelCard key={hotel.slug} hotel={hotel} />
         ))}
       </div>
