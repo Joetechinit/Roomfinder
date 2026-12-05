@@ -22,12 +22,12 @@ const VALUES = [
   {
     icon: ShieldCheck,
     title: "Trust",
-    body: "Honest prices in naira, real guest ratings and clear policies — no hidden fees, no surprises at check-in.",
+    body: "Honest prices in naira and clear policies — no hidden fees, no surprises at check-in. Every hotel is visited in person and verified before guests can book it.",
   },
   {
     icon: Zap,
     title: "Convenience",
-    body: "Search, compare and book in minutes. Filters that actually filter, and a checkout that takes a handful of steps.",
+    body: "Search, compare and book in minutes — no sign-in needed to book. Filters that actually filter, and a checkout that takes a handful of steps.",
   },
   {
     icon: BedDouble,
@@ -51,6 +51,25 @@ export default function AboutPage() {
         title="Nigeria first. Africa next."
         intro="RoomFinder helps travellers find and book great places to stay across Nigeria — hotels, apartments, resorts and shortlets, all in one place."
       />
+
+      {/* Sub-navigation — jumps to the two sections below. */}
+      <nav
+        className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-2 px-4 pt-8 sm:px-6 lg:px-8"
+        aria-label="About this page"
+      >
+        <Link
+          href="#why-choose-us"
+          className="rounded-full border border-mist-300 px-5 py-2 text-sm font-semibold text-navy-900 transition-colors hover:border-royal-600 hover:text-royal-600"
+        >
+          Why choose us
+        </Link>
+        <Link
+          href="#contact-us"
+          className="rounded-full border border-mist-300 px-5 py-2 text-sm font-semibold text-navy-900 transition-colors hover:border-royal-600 hover:text-royal-600"
+        >
+          Contact us
+        </Link>
+      </nav>
 
       {/* Mission */}
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
@@ -91,14 +110,18 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Values */}
-      <section className="bg-mist-50 py-14" aria-labelledby="values-heading">
+      {/* Why choose us */}
+      <section
+        id="why-choose-us"
+        className="scroll-mt-24 bg-mist-50 py-14"
+        aria-labelledby="values-heading"
+      >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2
             id="values-heading"
             className="text-2xl font-extrabold tracking-tight text-navy-900 sm:text-3xl"
           >
-            What we stand for
+            Why choose us
           </h2>
           <p className="mt-2 max-w-2xl text-slate-600">
             Four ideas shape every page of RoomFinder.
@@ -117,6 +140,16 @@ export default function AboutPage() {
               </article>
             ))}
           </div>
+          <p className="mt-8 text-sm leading-relaxed text-slate-600">
+            Own a hotel in Lagos?{" "}
+            <Link
+              href="/partner/claim"
+              className="font-bold text-royal-600 hover:underline"
+            >
+              Claim your listing free
+            </Link>{" "}
+            — our team visits and verifies every hotel in person.
+          </p>
         </div>
       </section>
 
@@ -157,6 +190,42 @@ export default function AboutPage() {
               </p>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Contact us */}
+      <section
+        id="contact-us"
+        className="mx-auto max-w-7xl scroll-mt-24 px-4 py-14 sm:px-6 lg:px-8"
+        aria-labelledby="contact-heading"
+      >
+        <div className="flex flex-col items-start justify-between gap-4 rounded-3xl border border-mist-200 bg-mist-50 p-6 sm:flex-row sm:items-center sm:p-8">
+          <div>
+            <h2
+              id="contact-heading"
+              className="text-xl font-extrabold text-navy-900"
+            >
+              Contact us
+            </h2>
+            <p className="mt-1 text-sm leading-relaxed text-slate-600">
+              Questions about a stay, a listing or claiming your hotel?
+              Email us at{" "}
+              <a
+                href="mailto:info@joetech360.ng"
+                className="font-bold text-royal-600 hover:underline"
+              >
+                info@joetech360.ng
+              </a>
+              .
+            </p>
+          </div>
+          <Link
+            href="/contact"
+            className="inline-flex shrink-0 items-center gap-2 rounded-full bg-navy-900 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-royal-600"
+          >
+            All contact details
+            <ArrowRight className="h-4 w-4" aria-hidden />
+          </Link>
         </div>
       </section>
 

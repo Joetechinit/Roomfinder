@@ -5,17 +5,17 @@ import Link from "next/link";
 
 /**
  * ANNOUNCEMENT BAR — edit the three lines below to change what the
- * slim strip at the very top of every page says. Each item is one
- * announcement: `text` is the line shown, `href` is where it links.
- * The bar rotates through them, one every 5 seconds, and pauses
- * while the mouse hovers over it. There is no dismiss button.
+ * slim strip directly under the header on every page says. Each item
+ * is one announcement: `text` is the line shown, `href` is where it
+ * links. The bar rotates through them, one every 5 seconds, and
+ * pauses while the mouse hovers over it. There is no dismiss button.
  *
  * The gold "NEW" pill is part of the bar itself (shown on every
  * rotation), so the texts below do not carry a "NEW:" prefix.
  */
 const ANNOUNCEMENTS: { text: string; href: string }[] = [
   {
-    text: "10 Lagos hotels now listed — from Victoria Island to Lekki, with more added daily",
+    text: "Lagos hotels now listed — from Victoria Island to Lekki, with more added daily",
     href: "/hotels",
   },
   {

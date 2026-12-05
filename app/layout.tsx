@@ -41,8 +41,8 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-white text-slate-800">
-        <AnnouncementBar />
         <Header />
+        <AnnouncementBar />
         <main className="flex-1">{children}</main>
         <Footer />
       </body>

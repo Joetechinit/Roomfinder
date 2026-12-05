@@ -10,14 +10,14 @@ export const metadata: Metadata = {
 };
 
 /**
- * The short owner path: a signed-out visitor who wants to list a
- * hotel lands here from "List your property" in the header, the
- * homepage, or the owner dashboard. Three fields — username, email,
- * password — then a 6-digit code goes to the email; once verified the
- * owner picks one of two options: edit an existing hotel (claim it)
- * or register a new one. A returning owner can also sign in with
- * email only — a code, no password. Guest registration lives at
- * /auth/signup and is guest-only — hotel owners register only here.
+ * The short owner path: a signed-out visitor who wants to claim a
+ * hotel lands here from the claim flow, the homepage, or the owner
+ * dashboard. Three fields — username, email, password — then a
+ * 6-digit code goes to the email; once verified the owner picks one
+ * of two options: edit an existing hotel (claim it) or register a
+ * new one. A returning owner can also sign in with email only — a
+ * code, no password. Guest registration lives at /auth/signup and
+ * is guest-only — hotel owners register only here.
  */
 export default function ListPropertyPage() {
   return (

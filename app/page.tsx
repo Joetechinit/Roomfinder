@@ -1,7 +1,6 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Search } from "lucide-react";
 import { Hero } from "@/components/homepage/Hero";
-import { PropertySearch } from "@/components/hotels/PropertySearch";
 import { PopularDestinations } from "@/components/homepage/PopularDestinations";
 import { FeaturedHotels } from "@/components/homepage/FeaturedHotels";
 import { DirectoryHotels } from "@/components/homepage/DirectoryHotels";
@@ -19,10 +18,17 @@ export default async function Home() {
   return (
     <>
       <Hero />
-      {/* The one search — name, area, budget — right under the hero so it
-          cannot be missed, with no dates or guest counts on first visit. */}
-      <div className="relative z-10 mx-auto -mt-10 max-w-7xl px-4 sm:px-6 lg:px-8">
-        <PropertySearch />
+      {/* Searching happens on /hotels — the hero carries one prominent
+          button there instead of the form. Same gold styling as the
+          old Search button. */}
+      <div className="relative z-10 mx-auto -mt-10 flex max-w-7xl justify-center px-4 sm:px-6 lg:px-8">
+        <Link
+          href="/hotels"
+          className="flex items-center justify-center gap-2 rounded-full bg-gold-500 px-10 py-3.5 text-base font-bold text-navy-950 shadow-lg shadow-navy-900/10 transition-colors hover:bg-gold-400"
+        >
+          <Search className="h-5 w-5" aria-hidden />
+          Search your stays
+        </Link>
       </div>
       <FeaturedHotels hotels={properties} />
       {/* The directory — every real Lagos hotel, claimed or not. The

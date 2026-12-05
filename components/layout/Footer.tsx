@@ -1,15 +1,18 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
 
-/** The only footer links: the essentials. Everything else
- * (About, Careers, Press, Deals, Travel Guide, destination lists)
- * is out of the guest's path. */
+/** The only footer links: the essentials, matching the header nav.
+ * "List your property" is deliberately NOT here — owners claim via
+ * "Claim your hotel" instead; the /auth/list-property route itself
+ * still exists for the claim flow's signed-out redirect. */
 const FOOTER_LINKS = [
+  { label: "About", href: "/about" },
+  { label: "Locations", href: "/destinations" },
+  { label: "Claim your hotel", href: "/partner/claim" },
   { label: "Contact", href: "/contact" },
   { label: "Help", href: "/help" },
   { label: "Terms", href: "/terms" },
   { label: "Privacy", href: "/privacy" },
-  { label: "List your property", href: "/auth/list-property" },
 ];
 
 export function Footer() {

@@ -3,18 +3,19 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { LogOut, Menu, X, UserRound, Building2 } from "lucide-react";
+import { LogOut, Menu, X, UserRound } from "lucide-react";
 import type { User } from "@supabase/supabase-js";
 import { Logo } from "./Logo";
 import { cn } from "@/lib/utils";
 import { getBrowserSupabase, isSupabaseConfigured } from "@/lib/supabase";
-import { fetchMyRole } from "@/components/owner/session";
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
-  { label: "Find Hotels", href: "/hotels" },
+  { label: "Hotels", href: "/hotels" },
   { label: "Event Halls", href: "/event-halls" },
-  { label: "Destinations", href: "/destinations" },
+  { label: "About", href: "/about" },
+  { label: "Locations", href: "/destinations" },
+  { label: "Claim your hotel", href: "/partner/claim" },
 ];
 
 function displayName(user: User): string {
@@ -32,10 +33,6 @@ export function Header() {
   // Starts null (the server render) and fills in on the client, so
   // hydration never mismatches.
   const [userName, setUserName] = useState<string | null>(null);
-  // The signed-in user's role, so "List Your Property" can send an
-  // owner straight to the claim list and everyone else to the short
-  // owner sign-up. Null when signed out / not loaded yet.
-  const [userRole, setUserRole] = useState<string | null>(null);
 
   useEffect(() => {
     if (!isSupabaseConfigured()) return;
@@ -45,22 +42,12 @@ export function Header() {
       supabase.auth.getSession().then(({ data }) => {
         if (mounted && data.session?.user) {
           setUserName(displayName(data.session.user));
-          fetchMyRole().then((me) => {
-            if (mounted) setUserRole(me?.role ?? null);
-          });
         }
       });
       const {
         data: { subscription },
       } = supabase.auth.onAuthStateChange((_event, session) => {
         setUserName(session?.user ? displayName(session.user) : null);
-        if (session?.user) {
-          fetchMyRole().then((me) => {
-            if (mounted) setUserRole(me?.role ?? null);
-          });
-        } else {
-          setUserRole(null);
-        }
       });
       return () => {
         mounted = false;
@@ -71,12 +58,6 @@ export function Header() {
     }
   }, []);
 
-  // Owners go straight to the two-option screen (edit an existing
-  // hotel or register a new one); everyone else goes to the short
-  // owner sign-up (username + email + password, then a code).
-  const listPropertyHref =
-    userRole === "hotel_owner" ? "/partner/start" : "/auth/list-property";
-
   const handleSignOut = async () => {
     try {
       if (isSupabaseConfigured()) {
@@ -86,7 +67,6 @@ export function Header() {
       // Sign-out is local-first; a failed call must not trap the user.
     }
     setUserName(null);
-    setUserRole(null);
     setOpen(false);
     router.push("/");
     router.refresh();
@@ -120,13 +100,6 @@ export function Header() {
 
         {/* Desktop actions */}
         <div className="hidden items-center gap-2 lg:flex">
-          <Link
-            href={listPropertyHref}
-            className="flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-mist-100 hover:text-navy-900"
-          >
-            <Building2 className="h-4 w-4" aria-hidden />
-            List Your Property
-          </Link>
           {userName ? (
             <>
               <Link
@@ -146,21 +119,13 @@ export function Header() {
               </button>
             </>
           ) : (
-            <>
-              <Link
-                href="/auth/login"
-                className="flex items-center gap-1.5 rounded-full border border-mist-300 px-4 py-2 text-sm font-semibold text-navy-900 transition-colors hover:border-navy-900"
-              >
-                <UserRound className="h-4 w-4" aria-hidden />
-                Sign In
-              </Link>
-              <Link
-                href="/auth/signup"
-                className="rounded-full bg-royal-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-royal-700"
-              >
-                Register
-              </Link>
-            </>
+            <Link
+              href="/auth/login"
+              className="flex items-center gap-1.5 rounded-full border border-mist-300 px-4 py-2 text-sm font-semibold text-navy-900 transition-colors hover:border-navy-900"
+            >
+              <UserRound className="h-4 w-4" aria-hidden />
+              Sign In
+            </Link>
           )}
         </div>
 
@@ -201,14 +166,6 @@ export function Header() {
             ))}
           </ul>
           <div className="mt-4 flex flex-col gap-2 border-t border-mist-200 pt-4">
-            <Link
-              href={listPropertyHref}
-              onClick={() => setOpen(false)}
-              className="flex items-center justify-center gap-2 rounded-full border border-mist-300 px-4 py-3 text-sm font-semibold text-navy-900"
-            >
-              <Building2 className="h-4 w-4" aria-hidden />
-              List Your Property
-            </Link>
             {userName ? (
               <>
                 <Link
@@ -228,22 +185,13 @@ export function Header() {
                 </button>
               </>
             ) : (
-              <div className="grid grid-cols-2 gap-2">
-                <Link
-                  href="/auth/login"
-                  onClick={() => setOpen(false)}
-                  className="rounded-full border border-navy-900 px-4 py-3 text-center text-sm font-semibold text-navy-900"
-                >
-                  Sign In
-                </Link>
-                <Link
-                  href="/auth/signup"
-                  onClick={() => setOpen(false)}
-                  className="rounded-full bg-royal-600 px-4 py-3 text-center text-sm font-semibold text-white"
-                >
-                  Register
-                </Link>
-              </div>
+              <Link
+                href="/auth/login"
+                onClick={() => setOpen(false)}
+                className="rounded-full border border-navy-900 px-4 py-3 text-center text-sm font-semibold text-navy-900"
+              >
+                Sign In
+              </Link>
             )}
           </div>
         </nav>
