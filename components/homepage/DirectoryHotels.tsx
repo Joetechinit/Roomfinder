@@ -60,7 +60,7 @@ export function DirectoryHotels({ hotels }: { hotels: Hotel[] }) {
 
       {/* Hotels / Apartments / All — pick a kind, see only that kind */}
       <div
-        className="mt-6 inline-flex flex-wrap rounded-full border border-mist-200 bg-white p-1"
+        className="mt-6 inline-flex w-fit max-w-full flex-nowrap items-center gap-1 overflow-x-auto rounded-full border border-mist-200 bg-white p-1 shadow-sm"
         role="tablist"
         aria-label="Directory by type"
       >
@@ -78,10 +78,10 @@ export function DirectoryHotels({ hotels }: { hotels: Hotel[] }) {
             aria-selected={tab === value}
             onClick={() => setTab(value)}
             className={cn(
-              "rounded-full px-5 py-2.5 text-sm font-bold transition-colors",
+              "whitespace-nowrap rounded-full px-3 py-2 text-xs font-bold transition-colors sm:px-5 sm:py-2.5 sm:text-sm",
               tab === value
                 ? "bg-navy-900 text-white shadow-sm"
-                : "text-slate-600 hover:text-navy-900"
+                : "text-slate-600 hover:bg-mist-100 hover:text-navy-900"
             )}
           >
             {label}
