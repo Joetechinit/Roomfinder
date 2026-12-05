@@ -30,6 +30,11 @@ export function DirectoryHotelCard({ hotel }: { hotel: Hotel }) {
         <span className="absolute bottom-3 left-3 rounded-full bg-gold-500 px-2.5 py-1 text-xs font-bold text-navy-950 shadow-sm">
           Not yet bookable
         </span>
+        {hotel.type === "Apartment" && (
+          <span className="absolute right-3 top-3 rounded-full bg-navy-900/85 px-3 py-1 text-xs font-bold uppercase tracking-wide text-white shadow-sm">
+            Apartment
+          </span>
+        )}
       </div>
 
       {/* Body */}
@@ -52,7 +57,7 @@ export function DirectoryHotelCard({ hotel }: { hotel: Hotel }) {
             href={`/hotels/${hotel.slug}`}
             className="inline-block rounded-full bg-navy-900 px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-royal-600"
           >
-            View Hotel
+            View {hotel.type === "Apartment" ? "Apartment" : "Hotel"}
           </Link>
         </div>
       </div>

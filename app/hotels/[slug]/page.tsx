@@ -32,9 +32,10 @@ export async function generateMetadata({
   }
   const title =
     hotel.metaTitle ?? `${hotel.name}, ${hotel.area}, Lagos — RoomFinder`;
+  const stayWord = hotel.type === "Apartment" ? "an apartment" : "a hotel";
   const description =
     hotel.metaDescription ??
-    `${hotel.name} — a ${hotel.type.toLowerCase()} stay in ${hotel.area}, Lagos. From ₦${hotel.pricePerNight.toLocaleString()} per night (indicative price).`;
+    `${hotel.name} — ${stayWord} stay in ${hotel.area}, Lagos. From ₦${hotel.pricePerNight.toLocaleString()} per night (indicative price).`;
   return {
     title,
     description,
@@ -80,7 +81,7 @@ export default async function HotelDetailsPage({
       .slice(0, 3);
     const jsonLd = {
       "@context": "https://schema.org",
-      "@type": "Hotel",
+      "@type": hotel.type === "Apartment" ? "Apartment" : "Hotel",
       name: hotel.name,
       description: hotel.description,
       ...(hotel.imageMissing ? {} : { image: hotel.image }),
@@ -130,7 +131,7 @@ export default async function HotelDetailsPage({
   const maxPrice = roomPrices.length > 0 ? Math.max(...roomPrices) : hotel.pricePerNight;
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Hotel",
+    "@type": hotel.type === "Apartment" ? "Apartment" : "Hotel",
     name: hotel.name,
     description: hotel.description,
     ...(hotel.imageMissing ? {} : { image: hotel.image }),

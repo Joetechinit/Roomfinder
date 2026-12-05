@@ -39,6 +39,10 @@ export function DirectoryHotelDetails({
   const realPhotos = (hotel.photos ?? [hotel.image]).filter(
     (src) => src && !src.endsWith(".svg")
   );
+  // Apartments read as apartments, not hotels, throughout the page.
+  const kind = hotel.type === "Apartment" ? "apartment" : "hotel";
+  const kindPlural =
+    hotel.type === "Apartment" ? "Apartments" : "Hotels";
 
   return (
     <div className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
@@ -63,10 +67,10 @@ export function DirectoryHotelDetails({
         <p className="flex items-start gap-2 text-sm font-semibold text-gold-600">
           <Clock className="mt-0.5 h-5 w-5 shrink-0" aria-hidden />
           <span>
-            Not yet available to book on RoomFinder. This hotel is listed
+            Not yet available to book on RoomFinder. This {kind} is listed
             so its owner can claim it — booking opens only after the
             owner claims it and our team verifies it in person. Read
-            the guide below, or contact the hotel directly.
+            the guide below, or contact the {kind} directly.
           </span>
         </p>
       </div>
@@ -95,7 +99,7 @@ export function DirectoryHotelDetails({
           {hotel.name}
         </h1>
         <p className="mt-2 text-sm text-slate-600">
-          Hotels in{" "}
+          {kindPlural} in{" "}
           <Link href="/hotels" className="font-bold text-royal-600 hover:underline">
             Lagos ({hotel.area})
           </Link>
@@ -238,10 +242,11 @@ export function DirectoryHotelDetails({
       {similar.length > 0 && (
         <section className="mt-14">
           <h2 className="text-xl font-extrabold text-navy-900 sm:text-2xl">
-            More hotels in Lagos
+            More properties in Lagos
           </h2>
           <p className="mt-1 text-sm text-slate-500">
-            Other hotels in the directory — also waiting for their owners to claim them.
+            Other hotels and apartments in the directory — also waiting
+            for their owners to claim them.
           </p>
           <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {similar.map((h) => (

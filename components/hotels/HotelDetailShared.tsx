@@ -183,18 +183,32 @@ export function HotelLocation({ hotel }: { hotel: Hotel }) {
 }
 
 /** Tags derived from the hotel's own data — stars, area, type and
- *  conference facilities. Never invented, never copied. */
+ *  conference facilities. Never invented, never copied. Apartments
+ *  get apartment wording, never "Hotel". */
 export function hotelTags(hotel: Hotel): string[] {
   const tags: string[] = [];
+  const isApartment = hotel.type === "Apartment";
   if (hotel.starsConfirmed !== false && hotel.stars > 0) {
     tags.push(`${hotel.stars}-Star Hotel Lagos Nigeria`);
   }
-  tags.push(`Best Hotels in ${hotel.area} Lagos`);
-  tags.push(`Business Hotel ${hotel.area}`);
+  tags.push(
+    isApartment
+      ? `Best Apartments in ${hotel.area} Lagos`
+      : `Best Hotels in ${hotel.area} Lagos`
+  );
+  tags.push(
+    isApartment
+      ? `Serviced Apartments ${hotel.area}`
+      : `Business Hotel ${hotel.area}`
+  );
   if (hotel.facilities.includes("Conference rooms")) {
     tags.push("Conference Venue Lagos");
   }
-  tags.push(`${hotel.type} Hotel Lagos Nigeria`);
+  tags.push(
+    isApartment
+      ? `Apartment ${hotel.area} Lagos Nigeria`
+      : `${hotel.type} Hotel Lagos Nigeria`
+  );
   return tags;
 }
 

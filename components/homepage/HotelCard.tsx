@@ -36,6 +36,11 @@ export function HotelCard({ hotel }: { hotel: Hotel }) {
             ★ Featured
           </span>
         )}
+        {hotel.type === "Apartment" && (
+          <span className="absolute right-3 top-3 rounded-full bg-navy-900/85 px-3 py-1 text-xs font-bold uppercase tracking-wide text-white shadow-sm">
+            Apartment
+          </span>
+        )}
       </div>
 
       {/* Body */}
@@ -58,7 +63,7 @@ export function HotelCard({ hotel }: { hotel: Hotel }) {
             href={`/hotels/${hotel.slug}`}
             className="inline-block rounded-full bg-navy-900 px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-royal-600"
           >
-            View Hotel
+            View {hotel.type === "Apartment" ? "Apartment" : "Hotel"}
           </Link>
         </div>
       </div>

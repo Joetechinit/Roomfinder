@@ -243,17 +243,17 @@ export function HotelsResults({
         </>
       )}
 
-      {/* Directory matches — real hotels, not yet bookable */}
+      {/* Directory matches — real hotels and apartments, not yet bookable */}
       {directoryResults.length > 0 && (
-        <section className="mt-12 border-t border-mist-200 pt-8" aria-label="More hotels in Lagos">
+        <section className="mt-12 border-t border-mist-200 pt-8" aria-label="More stays in Lagos">
           <h2 className="text-xl font-extrabold text-navy-900">
-            More hotels in Lagos — not yet bookable
+            More stays in Lagos — not yet bookable
           </h2>
           <p className="mt-1 max-w-2xl text-sm leading-relaxed text-slate-500">
-            Real hotels we have listed, waiting for their owners to claim
-            them. A hotel goes live for booking only after its owner
-            claims it and our team verifies it in person. Own one of
-            these? Claim it from the hotel&apos;s page.
+            Real hotels and apartments we have listed, waiting for their
+            owners to claim them. A property goes live for booking only
+            after its owner claims it and our team verifies it in person.
+            Own one of these? Claim it from the property&apos;s page.
           </p>
           <div className="mt-6 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
             {visibleDirectory.map((hotel) => (
@@ -267,7 +267,7 @@ export function HotelsResults({
                 onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
                 className="rounded-full border-2 border-navy-900 px-8 py-3 text-sm font-bold text-navy-900 transition-colors hover:bg-navy-900 hover:text-white"
               >
-                Load more hotels
+                Load more stays
               </button>
             </div>
           )}
