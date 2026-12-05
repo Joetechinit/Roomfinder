@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Globe, MessageCircle, Phone } from "lucide-react";
+import { Globe, MessageCircle } from "lucide-react";
 import type { Hotel } from "@/types";
 import { VerifiedBadge } from "@/components/claims/VerifiedBadge";
 
@@ -9,21 +9,25 @@ import { VerifiedBadge } from "@/components/claims/VerifiedBadge";
  * action bar, a Contact Details block, a Location map and a tags
  * line — in RoomFinder's own navy/blue/gold branding.
  *
- * Contact rows and buttons render ONLY where the hotel's own
- * contact is verified. Nothing is invented: a missing phone, email,
+ * Contact goes through RoomFinder, not the hotel's own phone:
+ * no phone number is shown anywhere on the detail page. Email is
+ * always info@roomfinder.com.ng and WhatsApp is Joetech's link
+ * (https://wa.me/message/RKDWPWCNYQKTG1). The website and
+ * check-in/out rows still render ONLY where verified — a missing
  * website or check-in/out time simply omits that row or button.
  */
 
-function phoneDigits(phone: string): string {
-  return phone.replace(/[^0-9]/g, "");
-}
+// RoomFinder's central contact for every hotel detail page.
+export const ROOMFINDER_CONTACT_EMAIL = "info@roomfinder.com.ng";
+export const ROOMFINDER_WHATSAPP_URL =
+  "https://wa.me/message/RKDWPWCNYQKTG1";
 
 /**
- * The dark navy action bar: orange Call pill, green WhatsApp pill
- * and white-outline Visit website pill — then the claim line for
- * unclaimed hotels ("Prices and availability are confirmed directly
- * with the hotel. Own this hotel? Claim this listing."), or the gold
- * Verified badge for verified hotels.
+ * The dark navy action bar: green WhatsApp pill and white-outline
+ * Visit website pill — then the claim line for unclaimed hotels
+ * ("Prices and availability are confirmed directly with the hotel.
+ * Own this hotel? Claim this listing."), or the gold Verified badge
+ * for verified hotels. No phone number is shown.
  */
 export function HotelActionBar({
   hotel,
@@ -32,30 +36,18 @@ export function HotelActionBar({
   hotel: Hotel;
   verified: boolean;
 }) {
-  const digits = hotel.phone ? phoneDigits(hotel.phone) : "";
   return (
     <div className="mt-6 rounded-3xl bg-navy-900 px-5 py-5 sm:px-6">
       <div className="flex flex-wrap items-center gap-3">
-        {digits && (
-          <a
-            href={`tel:+${digits}`}
-            className="flex items-center gap-2 rounded-full bg-amber-500 px-5 py-3 text-sm font-bold text-navy-950 transition-colors hover:bg-amber-400"
-          >
-            <Phone className="h-4 w-4" aria-hidden />
-            Call {hotel.phone}
-          </a>
-        )}
-        {digits && (
-          <a
-            href={`https://wa.me/${digits}`}
-            target="_blank"
-            rel="noreferrer"
-            className="flex items-center gap-2 rounded-full bg-green-500 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-green-600"
-          >
-            <MessageCircle className="h-4 w-4" aria-hidden />
-            Chat on WhatsApp
-          </a>
-        )}
+        <a
+          href={ROOMFINDER_WHATSAPP_URL}
+          target="_blank"
+          rel="noreferrer"
+          className="flex items-center gap-2 rounded-full bg-green-500 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-green-600"
+        >
+          <MessageCircle className="h-4 w-4" aria-hidden />
+          Chat on WhatsApp
+        </a>
         {hotel.website && (
           <a
             href={hotel.website}
@@ -88,43 +80,38 @@ export function HotelActionBar({
   );
 }
 
-/** Contact Details — only rows with verified data are rendered. */
+/** Contact Details — email and WhatsApp are RoomFinder's central
+ *  contact on every hotel; the hotel's own phone is never shown. */
 export function HotelContactDetails({ hotel }: { hotel: Hotel }) {
   const rows: { label: string; value: React.ReactNode }[] = [
     { label: "Hotel Name", value: hotel.name },
     ...(hotel.address
       ? [{ label: "Address", value: hotel.address }]
       : []),
-    ...(hotel.phone
-      ? [
-          {
-            label: "Telephone",
-            value: (
-              <a
-                href={`tel:+${phoneDigits(hotel.phone as string)}`}
-                className="font-medium text-royal-600 hover:underline"
-              >
-                {hotel.phone}
-              </a>
-            ),
-          },
-        ]
-      : []),
-    ...(hotel.email
-      ? [
-          {
-            label: "Email",
-            value: (
-              <a
-                href={`mailto:${hotel.email}`}
-                className="font-medium text-royal-600 hover:underline"
-              >
-                {hotel.email}
-              </a>
-            ),
-          },
-        ]
-      : []),
+    {
+      label: "Email",
+      value: (
+        <a
+          href={`mailto:${ROOMFINDER_CONTACT_EMAIL}`}
+          className="font-medium text-royal-600 hover:underline"
+        >
+          {ROOMFINDER_CONTACT_EMAIL}
+        </a>
+      ),
+    },
+    {
+      label: "WhatsApp",
+      value: (
+        <a
+          href={ROOMFINDER_WHATSAPP_URL}
+          target="_blank"
+          rel="noreferrer"
+          className="font-medium text-royal-600 hover:underline"
+        >
+          Chat on WhatsApp
+        </a>
+      ),
+    },
     ...(hotel.website
       ? [
           {
