@@ -43,13 +43,13 @@ function Stars({ rating }: { rating: number }) {
 }
 
 /**
- * Reviews — the Easy Hotel Search pattern: approved guest reviews
- * listed, or "No reviews yet. Be the first to review this hotel.",
- * plus a write-a-review form. Approved reviews come from
- * GET /api/reviews; the form posts to POST /api/reviews and the
- * review stays pending until an admin approves it from
- * /admin/reviews — so the note "Reviews are checked before they
- * appear on the page." is literally true.
+ * Reviews — the write-a-review form first, with approved guest
+ * reviews listed below it, or "No reviews yet. Be the first to
+ * review this hotel." Approved reviews come from GET /api/reviews;
+ * the form posts to POST /api/reviews and the review stays pending
+ * until an admin approves it from /admin/reviews — so the note
+ * "Reviews are checked before they appear on the page." is
+ * literally true.
  *
  * `demoReviews` are the old demonstration reviews for a verified
  * hotel: they show only when no approved real review exists, and
@@ -130,62 +130,8 @@ export function HotelReviews({
       <h2 className="text-xl font-extrabold text-navy-900 sm:text-2xl">
         Reviews
       </h2>
-      {!loaded ? (
-        <div className="mt-5 animate-pulse space-y-3" aria-busy="true">
-          <div className="h-4 w-2/3 rounded bg-mist-100" />
-          <div className="h-20 rounded-2xl bg-mist-100" />
-        </div>
-      ) : reviews.length > 0 ? (
-        <div className="mt-5 space-y-4">
-          {reviews.map((r) => (
-            <article
-              key={r.id}
-              className="rounded-2xl border border-mist-200 bg-white p-5 shadow-sm"
-            >
-              <div className="flex flex-wrap items-center gap-2">
-                <p className="text-sm font-bold text-navy-900">{r.guestName}</p>
-                <Stars rating={r.rating} />
-                <span className="ml-auto text-xs text-slate-400">
-                  {formatReviewDate(r.createdAt)}
-                </span>
-              </div>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                {r.review}
-              </p>
-            </article>
-          ))}
-        </div>
-      ) : showDemo ? (
-        <div className="mt-5 space-y-4">
-          <p className="text-xs font-medium text-slate-400">
-            Demonstration reviews — not real guest stays.
-          </p>
-          {demoReviews.map((r) => (
-            <article
-              key={r.id}
-              className="rounded-2xl border border-mist-200 bg-white p-5 shadow-sm"
-            >
-              <div className="flex flex-wrap items-center gap-2">
-                <p className="text-sm font-bold text-navy-900">{r.guestName}</p>
-                <Stars rating={Math.round(r.rating / 2)} />
-                <span className="ml-auto text-xs text-slate-400">{r.date}</span>
-              </div>
-              <h3 className="mt-2 text-base font-bold text-navy-900">
-                {r.title}
-              </h3>
-              <p className="mt-1 text-sm leading-relaxed text-slate-600">
-                {r.comment}
-              </p>
-            </article>
-          ))}
-        </div>
-      ) : (
-        <p className="mt-3 text-base text-slate-600">
-          No reviews yet. Be the first to review this hotel.
-        </p>
-      )}
 
-      <h3 className="mt-8 text-lg font-extrabold text-navy-900">
+      <h3 className="mt-5 text-lg font-extrabold text-navy-900">
         Write a review
       </h3>
       {submitted ? (
@@ -269,6 +215,62 @@ export function HotelReviews({
             Reviews are checked before they appear on the page.
           </p>
         </form>
+      )}
+
+      {/* Approved guest reviews, below the form. */}
+      {!loaded ? (
+        <div className="mt-8 animate-pulse space-y-3" aria-busy="true">
+          <div className="h-4 w-2/3 rounded bg-mist-100" />
+          <div className="h-20 rounded-2xl bg-mist-100" />
+        </div>
+      ) : reviews.length > 0 ? (
+        <div className="mt-8 space-y-4">
+          {reviews.map((r) => (
+            <article
+              key={r.id}
+              className="rounded-2xl border border-mist-200 bg-white p-5 shadow-sm"
+            >
+              <div className="flex flex-wrap items-center gap-2">
+                <p className="text-sm font-bold text-navy-900">{r.guestName}</p>
+                <Stars rating={r.rating} />
+                <span className="ml-auto text-xs text-slate-400">
+                  {formatReviewDate(r.createdAt)}
+                </span>
+              </div>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                {r.review}
+              </p>
+            </article>
+          ))}
+        </div>
+      ) : showDemo ? (
+        <div className="mt-8 space-y-4">
+          <p className="text-xs font-medium text-slate-400">
+            Demonstration reviews — not real guest stays.
+          </p>
+          {demoReviews.map((r) => (
+            <article
+              key={r.id}
+              className="rounded-2xl border border-mist-200 bg-white p-5 shadow-sm"
+            >
+              <div className="flex flex-wrap items-center gap-2">
+                <p className="text-sm font-bold text-navy-900">{r.guestName}</p>
+                <Stars rating={Math.round(r.rating / 2)} />
+                <span className="ml-auto text-xs text-slate-400">{r.date}</span>
+              </div>
+              <h3 className="mt-2 text-base font-bold text-navy-900">
+                {r.title}
+              </h3>
+              <p className="mt-1 text-sm leading-relaxed text-slate-600">
+                {r.comment}
+              </p>
+            </article>
+          ))}
+        </div>
+      ) : (
+        <p className="mt-8 text-base text-slate-600">
+          No reviews yet. Be the first to review this hotel.
+        </p>
       )}
     </section>
   );

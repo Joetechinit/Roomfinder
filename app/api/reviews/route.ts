@@ -14,10 +14,30 @@ import { getRealHotelBySlug } from "@/data/real-hotels";
  * admin approves it from /admin/reviews. No sign-in is needed, so
  * the route validates strictly: the hotel must exist, the name must
  * be a real name, the rating 1–5, and the review 10–1000 characters.
+ *
+ * If migration 004 has not been run yet, the hotel_reviews table
+ * does not exist and no review can be stored: POST answers 503 with
+ * a truthful "not available yet" message instead of a generic 500,
+ * so the form tells the guest the truth rather than inviting
+ * futile retries.
  */
 
 function error(message: string, status: number) {
   return NextResponse.json({ error: message }, { status });
+}
+
+/** True when a Supabase error means the table itself is missing
+ *  (PostgREST PGRST205 / Postgres 42P01) — i.e. migration 004 has
+ *  not been run yet, not a problem with this review. */
+function isMissingTable(errorValue: unknown): boolean {
+  if (!errorValue || typeof errorValue !== "object") return false;
+  const record = errorValue as { code?: unknown; message?: unknown };
+  if (record.code === "PGRST205" || record.code === "42P01") return true;
+  return (
+    typeof record.message === "string" &&
+    record.message.includes("hotel_reviews") &&
+    /does not exist|Could not find the table/i.test(record.message)
+  );
 }
 
 function asString(value: unknown): string {
@@ -141,6 +161,12 @@ export async function POST(request: Request) {
         status: "pending",
       });
     if (insertError) {
+      if (isMissingTable(insertError)) {
+        return error(
+          "Reviews are not available yet. Please try again later.",
+          503
+        );
+      }
       return error(
         "Your review could not be saved. Please try again.",
         500
