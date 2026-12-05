@@ -6,7 +6,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Building2, CheckCircle2, MapPin, Search, Upload } from "lucide-react";
 import type { Claim, Hotel } from "@/types";
 import { formatNaira } from "@/lib/utils";
-import { api, apiForm } from "@/components/owner/session";
+import { api, apiForm, authHeaders } from "@/components/owner/session";
 import { isSupabaseConfigured } from "@/lib/supabase";
 import { StatusPill } from "@/components/claims/StatusPill";
 import {
@@ -38,7 +38,7 @@ const ROLES = [
  * team has visited and approved it.
  *
  * Sign-in comes first: a signed-out owner is sent to
- * /auth/list-property (6-digit email code) and brought back here.
+ * /auth/list-property (magic link by email) and brought back here.
  * A ?hotel=<slug> link preselects that hotel — the detail pages and
  * directory cards link here that way.
  */
@@ -76,14 +76,20 @@ function ClaimSearchInner() {
       .then((loaded) => {
         if (!cancelled) setData(loaded);
       })
-      .catch((e: unknown) => {
+      .catch(async (e: unknown) => {
         if (cancelled) return;
         // Sign-in comes first: no session means back to the owner
         // sign-in, then straight back here (or to the preselected hotel).
+        // But ONLY when there really is no session — a signed-in owner
+        // whose token the server rejects (bad service key, missing
+        // profile) must see the error here, not loop back to sign-in.
         if (e instanceof Error && e.message === "Sign in to continue.") {
-          const next = `/partner/claim${hotelParam ? `?hotel=${encodeURIComponent(hotelParam)}` : ""}`;
-          router.replace(`/auth/list-property?next=${encodeURIComponent(next)}`);
-          return;
+          const headers = await authHeaders();
+          if (!headers) {
+            const next = `/partner/claim${hotelParam ? `?hotel=${encodeURIComponent(hotelParam)}` : ""}`;
+            router.replace(`/auth/list-property?next=${encodeURIComponent(next)}`);
+            return;
+          }
         }
         setError(e instanceof Error ? e.message : "Could not load the hotels.");
       });

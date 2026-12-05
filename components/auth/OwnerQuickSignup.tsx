@@ -5,39 +5,40 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { getBrowserSupabase, isSupabaseConfigured } from "@/lib/supabase";
 import { api, fetchMyRole } from "@/components/owner/session";
-import { GoogleButton, OAUTH_NEXT_KEY } from "@/components/auth/GoogleButton";
+import {
+  GoogleButton,
+  OAUTH_NEXT_KEY,
+  OAUTH_ROLE_KEY,
+} from "@/components/auth/GoogleButton";
 import { isValidEmail, isValidUsername, usernameError } from "@/lib/ownerAuth";
 
 /**
  * The way in for hotel owners, kept as simple as possible:
  *
- * 1. Register — three fields only: username, email, password.
- * 2. RoomFinder sends a 6-digit code to that email; the owner types
- *    it in here. (Supabase Auth email OTP: signUp then verifyOtp
- *    type "signup". The code only arrives if the project's "Confirm
- *    signup" email template includes the 6-digit token
- *    {{ .Token }} — with the default link-only template the owner
- *    gets a link instead of a code.)
- * 3. Once verified, the owner lands on the two-option screen
- *    (/partner/start): edit an existing hotel, or register a new one.
+ * 1. Register — two fields only: username and email. RoomFinder
+ *    sends a magic link to that email; the owner clicks it and lands
+ *    on the two-option screen (/partner/start): edit an existing
+ *    hotel, or register a new one. No password, no code to type in.
+ * 2. A returning owner signs in with email only — same magic link,
+ *    no password, no code.
  *
- * A returning owner can also sign in with email only — no password:
- * "Already have an account? Sign in with email" sends a 6-digit code
- * (signInWithOtp, then verifyOtp type "email"; the "Magic Link"
- * template must likewise include {{ .Token }}). The email+password
- * sign-in at /auth/login stays as a fallback.
- *
- * The username is for the profile only. Login and verification
- * always use the real email — there is no username sign-in and no
- * internal-email mapping (the old <username>@roomfinder.local scheme
- * could not receive a code, so it was removed).
+ * The magic link points at /auth/callback, which exchanges it for a
+ * session and creates the profiles row server-side
+ * (POST /api/me/ensure). The intended role ("hotel_owner") and the
+ * return link (?next=, e.g. back to /partner/claim?hotel=…) are
+ * stored in localStorage before the link is sent — the same pattern
+ * the Google button uses — so the claim redirect survives the
+ * round trip through the email inbox.
  *
  * A `?next=` parameter (set when the claim page sends a signed-out
  * owner here) is honoured after sign-in: the owner lands back on
  * that owner page — e.g. /partner/claim?hotel=eko-hotels-and-suites
- * — instead of /partner/start. Only /partner/… links are accepted,
- * and the Google path carries it through localStorage, read by
- * /auth/callback.
+ * — instead of /partner/start. Only /partner/… links are accepted.
+ *
+ * The username is for the profile only. Login always uses the real
+ * email — there is no username sign-in and no internal-email mapping
+ * (the old <username>@roomfinder.local scheme could not receive a
+ * link, so it was removed).
  */
 
 /** Where the owner lands after sign-in, from ?next= — /partner/… only. */
@@ -50,45 +51,52 @@ const inputCls =
 const labelCls =
   "mb-1.5 block text-xs font-bold uppercase tracking-wide text-slate-500";
 
-/** Create the profiles row for a new owner. Never blocks the flow. */
-async function ensureOwnerProfile(
-  userId: string,
-  username: string | null
-): Promise<void> {
+/**
+ * Create the profiles row for a new owner, SERVER-SIDE
+ * (POST /api/me/ensure). The old browser-side insert failed silently
+ * (RLS, or the username column migration 002 had not added yet) and
+ * left the owner signed in with no profiles row — so every owner API
+ * 401d with no clue why. This throws on failure so the caller can
+ * show the error instead of landing the owner on a broken dashboard.
+ */
+async function ensureOwnerProfile(username: string | null): Promise<void> {
+  const supabase = getBrowserSupabase();
+  const { data } = await supabase.auth.getSession();
+  const token = data.session?.access_token;
+  if (!token) throw new Error("Sign in to continue.");
+  const response = await fetch("/api/me/ensure", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ role: "hotel_owner", username }),
+  });
+  let payload: { error?: unknown } = {};
   try {
-    const supabase = getBrowserSupabase();
-    const { data } = await supabase
-      .from("profiles")
-      .select("id")
-      .eq("id", userId)
-      .maybeSingle();
-    if (data) return;
-    const { error } = await supabase.from("profiles").insert({
-      id: userId,
-      username,
-      role: "hotel_owner",
-    });
-    if (error) {
-      // The username column arrives with migration 002 — if it has
-      // not run yet, retry without it so the role is still recorded.
-      await supabase.from("profiles").insert({
-        id: userId,
-        role: "hotel_owner",
-      });
-    }
+    payload = (await response.json()) as typeof payload;
   } catch {
-    // Profile creation must never block sign-in.
+    payload = {};
+  }
+  if (!response.ok) {
+    throw new Error(
+      typeof payload.error === "string" && payload.error
+        ? payload.error
+        : "Your profile could not be created. Please try signing in again."
+    );
   }
 }
 
 type SignedIn = "signed-out" | "customer" | "hotel_owner" | "admin" | "error";
-type View = "register" | "passwordless" | "code";
+type View = "register" | "signin" | "sent";
 
 export function OwnerQuickSignup() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const next = safeNext(searchParams.get("next"));
-  // Keep the return link for the Google path, which leaves the page.
+  // Keep the return link for the magic-link round trip: the owner
+  // leaves for their inbox and comes back through /auth/callback,
+  // which reads this key to land them where they started.
   useEffect(() => {
     if (!next) return;
     try {
@@ -100,15 +108,9 @@ export function OwnerQuickSignup() {
   const [view, setView] = useState<View>("register");
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [code, setCode] = useState("");
-  // The address the code went to, and which OTP flow it belongs to:
-  // "signup" for a new registration, "email" for passwordless sign-in.
-  const [pendingEmail, setPendingEmail] = useState("");
-  const [otpType, setOtpType] = useState<"signup" | "email">("signup");
-  const [codePurpose, setCodePurpose] = useState<"register" | "passwordless">(
-    "register"
-  );
+  // The address the magic link went to, and which send it belongs to.
+  const [sentEmail, setSentEmail] = useState("");
+  const [sentMode, setSentMode] = useState<"register" | "signin">("register");
   const [error, setError] = useState("");
   const [info, setInfo] = useState("");
   const [busy, setBusy] = useState(false);
@@ -139,7 +141,7 @@ export function OwnerQuickSignup() {
     };
   }, []);
 
-  // Resend cooldown countdown (Supabase also rate-limits code emails).
+  // Resend cooldown countdown (Supabase also rate-limits link emails).
   useEffect(() => {
     if (resendIn <= 0) return;
     const timer = setTimeout(() => setResendIn((n) => n - 1), 1000);
@@ -167,32 +169,85 @@ export function OwnerQuickSignup() {
     }
   }
 
-  /** After a code is verified: finish the profile, then land by role. */
-  async function finishVerifiedSignIn(userId: string, name: string | null) {
-    if (codePurpose === "register") {
-      await ensureOwnerProfile(userId, name);
+  /**
+   * Store the magic-link return details before the owner leaves for
+   * their inbox: /auth/callback reads these to give the new profile
+   * the owner role and to land the owner back where they started.
+   */
+  function storeMagicLinkReturn() {
+    try {
+      window.localStorage.setItem(OAUTH_ROLE_KEY, "hotel_owner");
+      if (next) window.localStorage.setItem(OAUTH_NEXT_KEY, next);
+    } catch {
+      // Private browsing — the callback falls back to /partner/start.
     }
-    const me = await fetchMyRole();
-    if (me?.role === "hotel_owner") setSignedIn("hotel_owner");
-    else if (me?.role === "admin") setSignedIn("admin");
-    else if (me) setSignedIn("customer");
-    else setSignedIn("error");
-    router.refresh();
   }
 
-  function startCodeStep(
-    address: string,
-    type: "signup" | "email",
-    purpose: "register" | "passwordless"
-  ) {
-    setPendingEmail(address);
-    setOtpType(type);
-    setCodePurpose(purpose);
-    setCode("");
-    setError("");
-    setInfo(`We sent a 6-digit code to ${address}. Enter it below.`);
+  /** Send the magic link for a new registration or a returning sign-in.
+   * Both go through signInWithOtp (passwordless): for a new owner it
+   * creates the account (shouldCreateUser defaults to true) and the
+   * username + role travel as user metadata; for a returning owner it
+   * only sends the link (shouldCreateUser: false). signUp() cannot be
+   * used here — this supabase-js version types it as password-only.
+   */
+  async function sendMagicLink(mode: "register" | "signin"): Promise<boolean> {
+    const supabase = getBrowserSupabase();
+    const address = email.trim().toLowerCase();
+    const callbackUrl = `${window.location.origin}/auth/callback`;
+    storeMagicLinkReturn();
+    const { error: linkError } = await supabase.auth.signInWithOtp({
+      email: address,
+      options: {
+        ...(mode === "register"
+          ? { data: { username: username.trim().toLowerCase(), role: "hotel_owner" } }
+          : { shouldCreateUser: false }),
+        emailRedirectTo: callbackUrl,
+      },
+    });
+    if (linkError) {
+      const message = linkError.message.toLowerCase();
+      if (
+        mode === "signin" &&
+        (message.includes("not found") ||
+          message.includes("no user") ||
+          message.includes("unable to validate"))
+      ) {
+        setError(
+          "No owner account with that email yet — create one below, it takes a minute."
+        );
+        setView("register");
+      } else {
+        setError(linkError.message);
+      }
+      return false;
+    }
+    if (mode === "register") {
+      // Email confirmation is switched off: sending the link also
+      // signs the owner straight in — check for a live session. If
+      // there is one, finish the profile here; if the profile cannot
+      // be created, say so instead of landing on a dashboard whose
+      // owner pages would all fail.
+      const { data: sessionData } = await supabase.auth.getSession();
+      if (sessionData.session?.user) {
+        try {
+          await ensureOwnerProfile(username.trim().toLowerCase());
+        } catch (e: unknown) {
+          setError(
+            e instanceof Error
+              ? e.message
+              : "Your profile could not be created. Please try signing in again."
+          );
+          return false;
+        }
+        setSignedIn("hotel_owner");
+        return true;
+      }
+    }
+    setSentEmail(address);
+    setSentMode(mode);
     setResendIn(60);
-    setView("code");
+    setView("sent");
+    return true;
   }
 
   const handleRegister = async (e: React.FormEvent) => {
@@ -208,46 +263,12 @@ export function OwnerQuickSignup() {
       return;
     }
     if (!isValidEmail(email)) {
-      setError("Enter a valid email address — the verification code goes there.");
-      return;
-    }
-    if (password.length < 6) {
-      setError("Password must be at least 6 characters.");
+      setError("Enter a valid email address — the sign-in link goes there.");
       return;
     }
     setBusy(true);
     try {
-      const supabase = getBrowserSupabase();
-      const address = email.trim().toLowerCase();
-      const name = username.trim().toLowerCase();
-      const { data, error: signUpError } = await supabase.auth.signUp({
-        email: address,
-        password,
-        options: {
-          data: { username: name, role: "hotel_owner" },
-        },
-      });
-      if (signUpError) {
-        const message = signUpError.message.toLowerCase();
-        if (message.includes("already registered") || message.includes("already exists")) {
-          setError(
-            "That email already has an account — sign in with a code instead."
-          );
-          setView("passwordless");
-        } else {
-          setError(signUpError.message);
-        }
-        return;
-      }
-      if (data.session?.user) {
-        // Email confirmation is switched off: already signed in, no
-        // code needed — straight to the two-option screen.
-        await ensureOwnerProfile(data.session.user.id, name);
-        setSignedIn("hotel_owner");
-      } else {
-        // Confirmation is on: the code is in the email just sent.
-        startCodeStep(address, "signup", "register");
-      }
+      await sendMagicLink("register");
     } catch {
       setError("Something went wrong. Please try again.");
     } finally {
@@ -255,7 +276,7 @@ export function OwnerQuickSignup() {
     }
   };
 
-  const handlePasswordless = async (e: React.FormEvent) => {
+  const handleSignin = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
     setInfo("");
@@ -269,69 +290,7 @@ export function OwnerQuickSignup() {
     }
     setBusy(true);
     try {
-      const supabase = getBrowserSupabase();
-      const address = email.trim().toLowerCase();
-      const { error: otpError } = await supabase.auth.signInWithOtp({
-        email: address,
-        options: { shouldCreateUser: false },
-      });
-      if (otpError) {
-        const message = otpError.message.toLowerCase();
-        if (
-          message.includes("not found") ||
-          message.includes("no user") ||
-          message.includes("unable to validate")
-        ) {
-          setError(
-            "No owner account with that email yet — create one below, it takes a minute."
-          );
-          setView("register");
-        } else {
-          setError(otpError.message);
-        }
-        return;
-      }
-      startCodeStep(address, "email", "passwordless");
-    } catch {
-      setError("Something went wrong. Please try again.");
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  const handleCode = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setError("");
-    setInfo("");
-    const token = code.trim();
-    if (!/^\d{6}$/.test(token)) {
-      setError("Enter the 6-digit code from your email.");
-      return;
-    }
-    setBusy(true);
-    try {
-      const supabase = getBrowserSupabase();
-      const { data, error: verifyError } = await supabase.auth.verifyOtp({
-        email: pendingEmail,
-        token,
-        type: otpType,
-      });
-      if (verifyError) {
-        const message = verifyError.message.toLowerCase();
-        if (message.includes("expired") || message.includes("invalid")) {
-          setError("That code did not work — it may have expired. Ask for a new one below.");
-        } else {
-          setError(verifyError.message);
-        }
-        return;
-      }
-      if (data.session?.user) {
-        const name =
-          codePurpose === "register" ? username.trim().toLowerCase() : null;
-        await finishVerifiedSignIn(data.session.user.id, name);
-      } else {
-        setError("Verification did not sign you in. Ask for a new code and try again.");
-      }
+      await sendMagicLink("signin");
     } catch {
       setError("Something went wrong. Please try again.");
     } finally {
@@ -345,28 +304,8 @@ export function OwnerQuickSignup() {
     setInfo("");
     setBusy(true);
     try {
-      const supabase = getBrowserSupabase();
-      if (otpType === "signup") {
-        const { error } = await supabase.auth.resend({
-          type: "signup",
-          email: pendingEmail,
-        });
-        if (error) {
-          setError(error.message);
-          return;
-        }
-      } else {
-        const { error } = await supabase.auth.signInWithOtp({
-          email: pendingEmail,
-          options: { shouldCreateUser: false },
-        });
-        if (error) {
-          setError(error.message);
-          return;
-        }
-      }
-      setInfo(`A new code is on its way to ${pendingEmail}.`);
-      setResendIn(60);
+      await sendMagicLink(sentMode);
+      setInfo(`A new sign-in link is on its way to ${sentEmail}.`);
     } catch {
       setError("Something went wrong. Please try again.");
     } finally {
@@ -427,28 +366,17 @@ export function OwnerQuickSignup() {
     );
   }
 
-  if (view === "code") {
+  if (view === "sent") {
     return (
-      <form onSubmit={handleCode} className="mt-6 space-y-4" noValidate>
-        <div>
-          <label htmlFor="owner-code" className={labelCls}>
-            Verification code
-          </label>
-          <input
-            id="owner-code"
-            type="text"
-            inputMode="numeric"
-            autoComplete="one-time-code"
-            value={code}
-            onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
-            placeholder="6-digit code"
-            className="w-full rounded-xl border border-mist-300 bg-white px-3 py-2.5 text-center text-lg font-bold tracking-[0.5em] text-navy-900 outline-none transition-colors placeholder:text-slate-400 focus:border-royal-600"
-          />
-          <p className="mt-1.5 text-xs leading-relaxed text-slate-500">
-            Sent to {pendingEmail}. The code expires after a short time — if
-            it does not arrive, check your spam folder.
-          </p>
-        </div>
+      <div className="mt-6 space-y-4 text-center">
+        <p className="text-base font-bold text-navy-900">Check your email</p>
+        <p className="text-sm leading-relaxed text-slate-500">
+          We sent a sign-in link to{" "}
+          <span className="font-bold text-navy-900">{sentEmail}</span>.
+          Click the link and you will land straight on your hotels — no
+          password, no code to type in. The link expires after a short
+          time, and if it does not arrive, check your spam folder.
+        </p>
         {error && (
           <p className="rounded-xl bg-red-50 px-3 py-2 text-sm font-medium text-red-600" role="alert">
             {error}
@@ -460,29 +388,23 @@ export function OwnerQuickSignup() {
           </p>
         )}
         <button
-          type="submit"
-          disabled={busy}
+          type="button"
+          onClick={handleResend}
+          disabled={busy || resendIn > 0}
           className="w-full rounded-full bg-royal-600 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-royal-700 disabled:cursor-not-allowed disabled:opacity-60"
         >
-          {busy ? "Please wait…" : "Verify my email"}
+          {busy
+            ? "Please wait…"
+            : resendIn > 0
+              ? `Send the link again in ${resendIn}s`
+              : "Send the link again"}
         </button>
-        <p className="text-center text-sm text-slate-500">
-          No code yet?{" "}
-          <button
-            type="button"
-            onClick={handleResend}
-            disabled={busy || resendIn > 0}
-            className="font-bold text-royal-600 hover:underline disabled:cursor-not-allowed disabled:opacity-60"
-          >
-            {resendIn > 0 ? `Resend code in ${resendIn}s` : "Send a new code"}
-          </button>
-        </p>
-        <p className="text-center text-sm text-slate-500">
+        <p className="text-sm text-slate-500">
           Wrong email?{" "}
           <button
             type="button"
             onClick={() => {
-              setView(codePurpose === "register" ? "register" : "passwordless");
+              setView(sentMode === "register" ? "register" : "signin");
               setError("");
               setInfo("");
             }}
@@ -491,11 +413,11 @@ export function OwnerQuickSignup() {
             Go back
           </button>
         </p>
-      </form>
+      </div>
     );
   }
 
-  if (view === "passwordless") {
+  if (view === "signin") {
     return (
       <div className="mt-6 space-y-4">
         <GoogleButton role="hotel_owner" />
@@ -506,7 +428,7 @@ export function OwnerQuickSignup() {
           </span>
           <span className="h-px flex-1 bg-mist-200" />
         </div>
-        <form onSubmit={handlePasswordless} className="space-y-4" noValidate>
+        <form onSubmit={handleSignin} className="space-y-4" noValidate>
         <div>
           <label htmlFor="owner-email" className={labelCls}>
             Email address
@@ -521,8 +443,8 @@ export function OwnerQuickSignup() {
             autoComplete="email"
           />
           <p className="mt-1.5 text-xs leading-relaxed text-slate-500">
-            No password needed — we send a 6-digit code to this email and
-            that signs you in.
+            No password needed — we send a sign-in link to this email and
+            clicking it signs you in.
           </p>
         </div>
         {error && (
@@ -540,7 +462,7 @@ export function OwnerQuickSignup() {
           disabled={busy}
           className="w-full rounded-full bg-royal-600 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-royal-700 disabled:cursor-not-allowed disabled:opacity-60"
         >
-          {busy ? "Please wait…" : "Send me a sign-in code"}
+          {busy ? "Please wait…" : "Email me a sign-in link"}
         </button>
         <p className="text-center text-sm text-slate-500">
           New here?{" "}
@@ -609,22 +531,9 @@ export function OwnerQuickSignup() {
           autoComplete="email"
         />
         <p className="mt-1.5 text-xs leading-relaxed text-slate-500">
-          Any email address works. We send a verification code here.
+          Any email address works. We send a sign-in link here — click it
+          and you are in, no password needed.
         </p>
-      </div>
-      <div>
-        <label htmlFor="owner-password" className={labelCls}>
-          Password
-        </label>
-        <input
-          id="owner-password"
-          type="password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          placeholder="At least 6 characters"
-          className={inputCls}
-          autoComplete="new-password"
-        />
       </div>
       {error && (
         <p className="rounded-xl bg-red-50 px-3 py-2 text-sm font-medium text-red-600" role="alert">
@@ -641,14 +550,14 @@ export function OwnerQuickSignup() {
         disabled={busy}
         className="w-full rounded-full bg-royal-600 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-royal-700 disabled:cursor-not-allowed disabled:opacity-60"
       >
-        {busy ? "Please wait…" : "Create my owner account"}
+        {busy ? "Please wait…" : "Email me a sign-in link"}
       </button>
       <p className="text-center text-sm text-slate-500">
         Already have an account?{" "}
         <button
           type="button"
           onClick={() => {
-            setView("passwordless");
+            setView("signin");
             setError("");
             setInfo("");
           }}

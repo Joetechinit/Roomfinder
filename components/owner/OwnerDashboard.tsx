@@ -209,7 +209,7 @@ export function OwnerDashboard() {
               Hotel owner dashboard
             </h1>
             <Link
-              href="/partner/claim"
+              href="/partner/start"
               className="flex items-center gap-2 rounded-full bg-gold-500 px-5 py-2.5 text-sm font-bold text-navy-950 transition-colors hover:bg-gold-400"
             >
               <PlusCircle className="h-4 w-4" aria-hidden />

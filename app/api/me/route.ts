@@ -12,6 +12,14 @@ import { apiError, authedUser, userIdFromRequest } from "@/lib/auth";
  * PATCH /api/me — a guest switches their own account to a hotel owner
  * account, so they can claim or list a hotel. Only customer → 
  * hotel_owner, only their own row, and never to admin.
+ *
+ * POST /api/me/ensure lives in app/api/me/ensure/route.ts — it
+ * creates the caller's profiles row server-side (service key) when
+ * it does not exist yet. The browser-side insert used to fail
+ * silently (RLS / a column migration 002 had not added yet) and
+ * leave a signed-in user with no profiles row — so every owner API
+ * 401d with no clue why. An existing row keeps its role and is
+ * never overwritten.
  */
 
 export async function GET(request: Request) {

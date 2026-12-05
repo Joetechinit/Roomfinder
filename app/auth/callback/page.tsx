@@ -114,33 +114,53 @@ export default function AuthCallbackPage() {
             ? meta.name
             : null;
 
+      // Create the profiles row SERVER-SIDE (POST /api/me/ensure):
+      // a browser-side insert can fail silently and leave a signed-in
+      // user with no profiles row, so every owner API 401s with no
+      // clue why. The server verifies the session token and upserts
+      // the row; an existing profile keeps its role. If it fails, say
+      // so here instead of landing on a dashboard that cannot work.
       let role: OAuthRole | "admin" = intended;
       try {
-        const { data: existing } = await supabase
-          .from("profiles")
-          .select("id, role")
-          .eq("id", user.id)
-          .maybeSingle();
-        if (existing) {
-          const existingRole = (existing as { role?: string }).role;
-          if (
-            existingRole === "customer" ||
-            existingRole === "hotel_owner" ||
-            existingRole === "admin"
-          ) {
-            role = existingRole;
-          } else if (existingRole === "partner") {
-            role = "hotel_owner";
+        const response = await fetch("/api/me/ensure", {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${session.access_token}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ role: intended, full_name: fullName }),
+        });
+        if (!response.ok) {
+          let message =
+            "Your profile could not be created. Please try signing in again.";
+          try {
+            const payload = (await response.json()) as { error?: unknown };
+            if (typeof payload.error === "string" && payload.error) {
+              message = payload.error;
+            }
+          } catch {
+            // Keep the plain fallback.
           }
-        } else {
-          await supabase.from("profiles").insert({
-            id: user.id,
-            full_name: fullName,
-            role: intended,
-          });
+          setError(message);
+          return;
+        }
+        const ensured = (await response.json()) as { role?: unknown };
+        const ensuredRole =
+          typeof ensured.role === "string" ? ensured.role : null;
+        if (
+          ensuredRole === "customer" ||
+          ensuredRole === "hotel_owner" ||
+          ensuredRole === "admin"
+        ) {
+          role = ensuredRole;
+        } else if (ensuredRole === "partner") {
+          role = "hotel_owner";
         }
       } catch {
-        // Profile creation must never block sign-in.
+        setError(
+          "Your profile could not be created. Please try signing in again."
+        );
+        return;
       }
 
       if (cancelled) return;

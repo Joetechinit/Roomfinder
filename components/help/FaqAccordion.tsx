@@ -77,7 +77,7 @@ const FAQS: Faq[] = [
     category: "Listing",
     question: "How do I list my hotel on RoomFinder?",
     answer:
-      "Go to List Your Property, create your owner account with a username, email and password — we send a 6-digit code to your email to verify it — then either claim your hotel or add it as new. Our team reviews every listing before it goes live — usually within 2 business days.",
+      "Go to List Your Property, create your owner account with a username and email — we send a sign-in link to your email, click it and you are in, no password needed — then either claim your hotel or add it as new. Our team reviews every listing before it goes live — usually within 2 business days.",
   },
   {
     category: "Listing",

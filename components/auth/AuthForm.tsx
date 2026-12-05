@@ -10,17 +10,17 @@ import { GoogleButton } from "@/components/auth/GoogleButton";
  *
  * This form is for GUESTS only. Sign-up here always creates a guest
  * account (role "customer") — there is no role choice on this page.
- * Hotel owners register only at /auth/list-property (username, email,
- * password, then a 6-digit email code), so the two sides can never be
- * mixed up. Sign-in is shared: both roles sign in here, and the role
- * comes from the profiles row.
+ * Hotel owners register only at /auth/list-property (username and
+ * email, then a magic link by email — no password), so the two sides
+ * can never be mixed up. Sign-in is shared: both roles sign in here,
+ * and the role comes from the profiles row.
  *
  * Sign-in is by email address only. An earlier version accepted a
  * username here and mapped it to an internal email — that scheme was
- * removed (2026-12-03) because it cannot receive a verification
- * code; login and verification always use the real email now. Owners
- * who prefer no password sign in with an email code from
- * /auth/list-property instead.
+ * removed (2026-12-03) because it cannot receive a sign-in link;
+ * login and verification always use the real email now. Owners who
+ * prefer a password sign in with one from /auth/list-property's
+ * password sign-in link instead.
  *
  * "Continue with Google" is on both modes (Supabase OAuth). A Google
  * sign-in from this page creates a guest profile; from the owner

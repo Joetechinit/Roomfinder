@@ -1,9 +1,10 @@
 /**
  * Owner identity validation for the "List your property" flow.
  *
- * The owner registers with THREE fields — username, email, password —
- * and the email must be real: RoomFinder sends a 6-digit verification
- * code to it, and the owner signs in with that email afterwards.
+ * The owner registers with TWO fields — username and email — and
+ * the email must be real: RoomFinder sends a sign-in link to it, and
+ * the owner signs in by clicking that link afterwards. No password,
+ * no code to type in.
  *
  * The username is collected for the profile only (shown on the owner
  * account, used to address the owner). It is NEVER used to sign in
