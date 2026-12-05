@@ -600,13 +600,23 @@ export function mapClaim(row: ClaimRow): Claim {
   };
 }
 
+/**
+ * The claimant's name comes from the embedded profiles row. The embed
+ * MUST name the foreign key (profiles!claims_claimant_id_fkey) — a
+ * bare profiles(full_name) is ambiguous because claims references
+ * profiles twice (claimant_id and decided_by), and PostgREST rejects
+ * it with PGRST201. That rejection made every claims read return
+ * null, which /api/owner reported as "tables have not been set up".
+ * The embedded object still arrives under the key `profiles`, so
+ * mapClaim reads it unchanged.
+ */
 const CLAIM_COLUMNS =
-  "id,property_id,kind,claimant_id,claimant_name,claimant_phone,claimant_email,claimant_role,cac_number,hotel_contact,proof_text,proof_url,proof_file_path,status,admin_notes,created_at,properties(name,slug,area,city,hotel_id),profiles(full_name)";
+  "id,property_id,kind,claimant_id,claimant_name,claimant_phone,claimant_email,claimant_role,cac_number,hotel_contact,proof_text,proof_url,proof_file_path,status,admin_notes,created_at,properties(name,slug,area,city,hotel_id),profiles!claims_claimant_id_fkey(full_name)";
 
 /** The same list without the migration 003 columns — used as a
  *  fallback when the database has migration 002 but not 003 yet. */
 const CLAIM_COLUMNS_002 =
-  "id,property_id,kind,claimant_id,claimant_name,claimant_phone,proof_text,proof_url,status,admin_notes,created_at,properties(name,slug,area,city),profiles(full_name)";
+  "id,property_id,kind,claimant_id,claimant_name,claimant_phone,proof_text,proof_url,status,admin_notes,created_at,properties(name,slug,area,city),profiles!claims_claimant_id_fkey(full_name)";
 
 /** Run a claims select with the full column list, falling back to
  *  the pre-003 list when the new columns do not exist yet. */
