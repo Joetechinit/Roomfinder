@@ -24,7 +24,7 @@ Radisson and Lagos Continental publish rates in US dollars. Conversions use the 
 1. **"De Renaissance Hotel" no longer trades under that name.** The property at 172 Obafemi Awolowo Way, Ikeja, is now **De Rembrandt Hotels & Suites** (derembrandthotels.com; old site derenaissancehotelng.com is dead). Listed under its current name.
 2. **"Golden Tulip Festac" no longer trades under that name.** Golden Tulip management ended in 2018; the property is now **Festival Hotel Conference Centre & Spa** (festivalhotellagos.com), managed by Premium Swiss Hospitality. Listed under its current name. The old 471-room figure is Golden Tulip-era — the hotel now states 200 rooms.
 3. **"Fahrenheit Lofts" no longer trades under that name.** The property at 80 Adetokunbo Ademola Street is now **Maison Fahrenheit** (maisonfahrenheit.com; fahrenheitlofts.com is dead). It was researched twice — once as a hotel, once as an apartment. It is ONE property: a boutique hotel with apartment-style suites. **Listed ONCE, as a hotel (type Boutique, slug `maison-fahrenheit`)**, with the verified official image found in the apartments research.
-4. **"Whitewood Hotel, Lekki" does NOT exist as named.** No Lagos hotel of this name could be verified. **Substituted with Leawood Hotel, Ajah** (Km 23 Lekki-Epe Expressway) — the similar name is the most likely source of the error. Leawood has no verified official website, so its image is "to source".
+4. **"Whitewood Hotel, Lekki" does NOT exist as named.** No Lagos hotel of this name could be verified. **Substituted with Leawood Hotel, Ajah** (Km 23 Lekki-Epe Expressway) — the similar name is the most likely source of the error. Leawood has no verified official website; its image is the Ace Lounge photo from the hotel's official Instagram @leawoodhotels, hosted in-repo at /images/hotels/leawood-hotel.jpg.
 5. **"Best Western Plus Elomaz Hotel, Maryland" is the WRONG city/brand.** Best Western Plus Elomaz is in Asaba, Delta State. The Lagos property is the independent **Elomaz Hotel, Maryland** (elomazhotels.com). Listed WITHOUT Best Western Plus branding. Do NOT list a pool for Elomaz (one booking site claims one; a guest review denies it; the official facilities page lists none).
 6. **"Blowfish Hotel — blowfishhotel.com" is the WRONG DOMAIN.** The official site is **theblowfishhotel.com**. Verified live.
 7. **Apartments substitutions:** Parkview Astoria is hotel-only (no apartment units) → replaced by **Limewood Villa, Lekki**. BON Hotel Lekki Residence no longer trades under that name (3 Grace Anjous Drive is now MISAN Hotel, rooms/suites only) → replaced by **George Residence, Ikoyi**. Whitewood Apartments/Hotel does not exist → replaced by **Proof Residence, Lekki**. Beni Apartments is in Victoria Island, NOT Lekki. Pearl Court Residence is in Ikoyi, NOT Lekki. Amber Residence Ikoyi's own site is dead (Namecheap parking); its parent group site does not list the Ikoyi property.
@@ -38,7 +38,7 @@ Radisson and Lagos Continental publish rates in US dollars. Conversions use the 
 - **Villa Angelia — hotel first, apartments second.** A boutique hotel whose official site sells named apartment units (One-Bedroom Apartment, Two-Bedroom Maisonette with kitchenette). The listing presents the apartment units, not the whole hotel. The verified photo is the Master Suite hero image, not an apartment unit.
 - **Elomaz Hotel — image is small (372×248 px).** Usable, but ask the hotel for a larger version if a hero image is needed.
 - **Maison Fahrenheit — phone discrepancy.** The apartments research lists +234 909 876 2063 as on the official site; the hotels research found the same number only in directories, not on the official homepage. The number is in the data file; confirm with the hotel at claim time.
-- **"To source" images (7 properties):** Welcome Centre Hotels (official site returns HTTP 500), The Blowfish Hotel, Leawood Hotel, ibis Lagos Airport, Amber Residence Ikoyi, Beni Apartments, Pearl Court Residence. Request a photo from each hotel directly; do not use aggregator photos.
+- **"To source" images (1 property):** Amber Residence Ikoyi only. Verified official photos were found 5 Dec 2026 for the other six (Welcome Centre, Blowfish, Leawood, ibis Airport, Beni Apartments, Pearl Court Residence) — see their sections. Request a photo from Amber Residence Ikoyi directly; do not use aggregator photos.
 
 ---
 
@@ -143,7 +143,7 @@ Suggested slugs are given per property. All prices INDICATIVE, checked 5 Dec 202
 - **Check-in/out:** NOT confirmed — sources conflict (2:00 pm vs 3:00 pm check-in). Omit.
 - **Amenities (official site):** 80 air-conditioned bedrooms with king-sized beds; private sports and health club; 10-foot-deep swimming pool; gym; squash court; lawn tennis; volleyball; badminton; table soccer and air hockey; restaurant (local + continental); landscaped gardens; conference and events venues seating over 3,000; wedding hall; co-working hub; CCTV, armed guards, secured perimeter; parking for over 200 cars
 - **Description points:** Opened October 2008; overlooks the international airport complex, ~5 minutes' drive from the airport; one of Lagos's largest private conference/event venues; rooms oversized with free Wi-Fi, cable TV and in-room safes
-- **Image:** TO SOURCE. The official site returns HTTP 500 ("Requirements Not Met" WordPress error) to direct requests (tested http/https, with and without a browser user-agent, 5 Dec 2026), so no official image URL could be extracted or verified. Do not substitute an aggregator photo.
+- **Image:** VERIFIED official — https://web.archive.org/web/20260810074942im_/https://welcomecentrehotels.com/wp-content/uploads/2024/03/WCH-Building-e1716502118696.jpg (Wayback Machine capture 2026-08-10 of the hotel's own official site; HTTP 200, image/jpeg, 1200x710, viewed — daytime exterior with "WELCOME CENTRE HOTELS" signage). The live site still returns HTTP 500, so the archived copy of the hotel's own photo is used.
 - **Sources:** welcomecentrehotels.com (site text via search crawl, 9 Nov 2026); trip.com; hotels.ng; expedia.it; naijarooms.ng
 
 #### 9. De Rembrandt Hotels & Suites — Ikeja GRA
@@ -179,7 +179,7 @@ Suggested slugs are given per property. All prices INDICATIVE, checked 5 Dec 202
 - **Check-in/out:** Check-in 2:00 pm, check-out 12:00 pm — CONFIRMED on the official site (Deluxe Room page, "Hotel Rules")
 - **Amenities (official site):** 50 rooms and suites (Level, Focus, Deluxe, Supreme); 24/7 front desk; free Wi-Fi; laundry; bar and lounge (24-hour bar); restaurants; lift; in-room safe; air shuttle; non-smoking rooms; orthopaedic beds; spa and relaxation; children's playground. Independent confirmation (Oxford Business Group): outdoor swimming pool, poolside bar, fitness centre, 35-delegate conference room with AV, 24-hour reception and security, laundry and dry-cleaning, satellite TV, mini-bar, on-site parking, supermarket on site
 - **Description points:** Modern boutique hotel, ~35 minutes' drive from the airport; seven restaurants and bars on site — La Veranda (Italian, overlooking the pool), Woks (Chinese, Indian, Thai), the Purple Restaurant, Izanagi (Japanese), Mahawis (Lebanese grill); part of the Blowfish Group, which also runs a supermarket and several restaurants on the same site
-- **Image:** TO SOURCE. The official homepage text fetch exposes only the logo and a booking icon; the Deluxe Room page exposes no image; the Blowfish Group site exposes only icons and food/delivery pictures. The hotel's Instagram (@theblowfishhotel) carries room photos but no direct image URL was obtainable. Do NOT substitute an aggregator photo.
+- **Image:** VERIFIED official — https://theblowfishhotel.com/wp-content/uploads/2023/06/lagos-hotel.jpg (HTTP 200, image/jpeg, 1200x801, viewed — La Veranda poolside restaurant at night, from the hotel's own official site theblowfishhotel.com).
 - **Sources:** theblowfishhotel.com (homepage, /contact/, /accommodation/deluxe/); theblowfishgroup.com; oxfordbusinessgroup.com; crystalbeds.com.ng; bookhotels.ng
 
 #### 12. Leawood Hotel — Ajah, Lekki [SUBSTITUTE for "Whitewood Hotel, Lekki"]
@@ -193,7 +193,7 @@ Suggested slugs are given per property. All prices INDICATIVE, checked 5 Dec 202
 - **Check-in/out:** NOT CONFIRMED on any official site (none verified). Third-party listings say check-in 12:00–20:00, check-out before 12:00. Do not publish as confirmed.
 - **Amenities (independent listings — no verified official site):** Free Wi-Fi (listed at 500+ Mbps on Hotels.com); free continental breakfast daily 7:00–11:00 am; free on-site self and valet parking; restaurant and bar; room service; gym/fitness centre; laundry and dry-cleaning; 24-hour front desk; concierge; luggage storage; car hire. Rooms have private balconies, air conditioning, private bathrooms with bathtub or shower, flat-screen TV and refrigerator.
 - **Description points:** Boutique hotel opened with 43 rooms (BusinessDay, 2016), now listed with 40 rooms; 5-minute drive from Lagos Business School and Novare Lekki, ~10 minutes from Lekki Conservation Centre; Junior Room with balcony and city view is the featured room type (26 sqm, sleeps 3, king bed); managed at opening by Elmeyor Premier Limited
-- **Image:** TO SOURCE. No verified official website exists to take a photo from, and the hotel's social pages were not verified. Do NOT use aggregator photos.
+- **Image:** VERIFIED official — the hotel's Ace Lounge photo from its official Instagram @leawoodhotels (post 2020-03-02, https://www.instagram.com/p/B9OueIjpV02/), hosted in-repo at /images/hotels/leawood-hotel.jpg because Instagram CDN URLs expire (HTTP 200, image/jpeg, 1080x718, viewed — set lounge tables). Leawood has no official website.
 - **Sources:** businessday.ng (opening report); google.co.uk/travel (Google Hotels); hoteles.com; traveloka.com; trip.com; wakaabuja.com; om.almosafer.com
 
 #### 13. ibis Lagos Airport — Ajao Estate
@@ -207,7 +207,7 @@ Suggested slugs are given per property. All prices INDICATIVE, checked 5 Dec 202
 - **Check-in/out:** NOT CONFIRMED on any official site. Third-party listings say check-in from 14:30, check-out before 12:00. Do not publish as confirmed.
 - **Amenities (Accor's Lagos budget page):** Free Wi-Fi throughout; hot buffet breakfast (also takeaway); secure private parking; private bathroom in every room; baby cots, high chairs and a playground for families; kitchen facilities and tea/coffee making in rooms; laundry service; room service; on-site restaurant OOPEN Pasta & Grill (international and traditional cuisine, vegetarian and gluten-free options); ibis Bar. Independent listings add: outdoor swimming pool, fitness centre, 3 meeting rooms, 24-hour front desk, airport shuttle (fee applies), massage treatments, babysitting services.
 - **Description points:** 188 rooms over 5 floors; ~5 km / 5 minutes by car from the airport, ~25 minutes' drive from central Lagos; a separate property from ibis Lagos Ikeja (75 Toyin Street) — never merge; Accor listed it in its May–June 2024 members' private sale; Instagram @ibisairport promoted Easter rates in April 2025 — the most recent dated sign of the hotel trading under the ibis name; Google Places carries a conflicting "Lagos Airport Hotel — Permanently Closed" entry linking to the same Accor hotel code 6708 — treat that entry as unreliable rather than proof of closure
-- **Image:** TO SOURCE. The dedicated Accor property page is gone (HTTP 410) and the Accor budget page exposes no hotel photo; the hotel's Instagram carries photos but no direct image URL was obtainable. Do NOT substitute an aggregator photo.
+- **Image:** VERIFIED official — https://www.ahstatic.com/photos/6708_ho_00_p_1024x768.jpg (Accor's own image CDN; the hotel's hero photo from the archived Accor property page for hotel 6708, HTTP 200, image/jpeg, viewed — dusk exterior with red "ibis HOTEL" rooftop sign; EXIF/GPS confirm Accor hotel code 6708, not ibis Ikeja). Accor affiliation itself still to phone-check before any branding claim.
 - **Sources:** all.accor.com (Lagos budget page, opened 2026-12-05); all.accor.com/hotel/6708 (HTTP 410); lagosmove.com.ng (guide, updated 2 Dec 2026); places.com.ng; traveloka.com; ourtrip.global; instagram.com/p/DICIVCOOC2j
 
 #### 14. Elomaz Hotel — Maryland, Ikeja [NOT Best Western Plus]
@@ -265,7 +265,7 @@ Suggested slugs are given per property. All prices INDICATIVE, checked 5 Dec 202
 - **Check-in/out:** NOT confirmed on an official site (site dead). hotels.ng lists check-in from 12:00 PM, check-out by 12:00 PM — unverified.
 - **Amenities (independent sources only):** Restaurant (local and international dishes), open bar, large swimming pool, fully equipped fitness centre / gym and health club with spa services, conference hall seating 30 delegates with AV, business centre, free Wi-Fi, 24-hour room service, 24-hour reception, babysitting service, airport shuttle (nominal fee), currency exchange, personal chef service on request, valet service, free uncovered parking, laundry service, complimentary breakfast
 - **Description points:** Nine-storey serviced-apartment block; 60 apartments — 11 Classic Twin (twin beds, kitchenette, balcony/terrace) and 49 Classic Deluxe (larger bed, separate living room with kitchenette, dining table for four, sofas); two minutes' drive from the British Embassy; close to the Nigerian Law School and Muri Okunola Park; long-running property (BusinessDay profiled it in 2016); registered company Beni Apartments Hotels and Suites Ltd, RC-1027437
-- **Image:** TO SOURCE — no official photo could be verified (official site dead; no official socials found). Do not substitute an aggregator photo.
+- **Image:** VERIFIED official — https://web.archive.org/web/20120217095852im_/http://www.beniapartments.com/images/bed_pic.jpg (Wayback Machine capture 2012-02-17 of the hotel's own official site beniapartments.com; HTTP 200, image/jpeg, 600x227, viewed — genuine bedroom photo; old and small, but the property's own photography). Live site is a domain-parking page.
 - **Sources:** beniapartments.com (dead, checked 2026-12-05); hotels.ng; businessday.ng; naijarooms.ng; finelib.com; b2bhint.com; trip.com
 
 #### 18. The Avenue Suites — Victoria Island
@@ -291,7 +291,7 @@ Suggested slugs are given per property. All prices INDICATIVE, checked 5 Dec 202
 - **Check-in/out:** NOT confirmed on an official site (site dead). Listings conflict (2:00 PM vs 1:00 PM check-in, 12:00 PM check-out) — unverified.
 - **Amenities (independent sources only):** Swimming pool, restaurant, bar & lounge, laundry service, business centre, air conditioning, security, concierge, study desk, 24-hour electricity, event hall, elevator/lift, Wi-Fi, conference facility, housekeeping, terrace, porter service, nightclub (per trivago), hot tub (per trivago), gym (per trivago)
 - **Description points:** Apartment-style residence in the gated Parkview Estate, Onikoyi; ~500 metres from the Lekki–Ikoyi Link Bridge; ~4-minute drive from Ikoyi Golf Club; eight TripAdvisor reviews; guests praise the location and security; apartment-style rooms with a small lounge — Signature Room and Business Room, each with one king bed, sleeping three; established 2012
-- **Image:** TO SOURCE — no official photo could be verified (official site dead). Do not substitute an aggregator photo.
+- **Image:** VERIFIED official — https://web.archive.org/web/20111212044221im_/http://pearlcourthotel.com/appres/images/rooms_icons/view3_je3kvh8etj27n6sujhxe.JPG (Wayback Machine capture 2011-12-12 of the hotel's own official site booking engine; HTTP 200, image/jpeg, 605x402, viewed — suite interior with gold-patterned bedding). Template stock from the old site's gallery was excluded — only the hotel's own uploads were used.
 - **Sources:** pearlcourthotel.com (dead, checked 2026-12-05); naijarooms.ng; crystalbeds.com.ng; trivago.com; glotels.com; dutable.com; tripadvisor.co.uk
 
 #### 20. The Habitat Suites — Lekki Phase 1
@@ -382,18 +382,18 @@ Suggested slugs are given per property. All prices INDICATIVE, checked 5 Dec 202
 | 5 | Radisson Hotel, Lagos Ikeja | radisson-hotel-lagos-ikeja | Ikeja GRA | Luxury | ₦289,000 | VERIFIED official |
 | 6 | Protea Hotel by Marriott Ikeja Select | protea-hotel-ikeja-select | Ikeja | Luxury | ₦180,000 | VERIFIED official |
 | 7 | Maison Fahrenheit | maison-fahrenheit | Victoria Island | Boutique | ₦180,000 | VERIFIED official |
-| 8 | Welcome Centre Hotels | welcome-centre-hotels | Ikeja | Luxury | ₦35,950 | TO SOURCE |
+| 8 | Welcome Centre Hotels | welcome-centre-hotels | Ikeja | Luxury | ₦35,950 | VERIFIED |
 | 9 | De Rembrandt Hotels & Suites | de-rembrandt-hotels-and-suites | Ikeja GRA | Luxury | ₦90,000 | VERIFIED official |
 | 10 | Festival Hotel Conference Centre & Spa | festival-hotel-festac-lagos | Festac Town | Luxury | ₦70,000 | VERIFIED official |
-| 11 | The Blowfish Hotel | the-blowfish-hotel | Victoria Island | Boutique | ₦139,150 | TO SOURCE |
-| 12 | Leawood Hotel | leawood-hotel | Ajah | Boutique | ₦27,000 | TO SOURCE |
-| 13 | ibis Lagos Airport | ibis-lagos-airport | Ajao Estate | Budget | ₦110,000 | TO SOURCE |
+| 11 | The Blowfish Hotel | the-blowfish-hotel | Victoria Island | Boutique | ₦139,150 | VERIFIED |
+| 12 | Leawood Hotel | leawood-hotel | Ajah | Boutique | ₦27,000 | VERIFIED |
+| 13 | ibis Lagos Airport | ibis-lagos-airport | Ajao Estate | Budget | ₦110,000 | VERIFIED |
 | 14 | Elomaz Hotel | elomaz-hotel-maryland | Maryland | Budget | ₦47,000 | VERIFIED official |
 | 15 | The George | the-george-hotel-ikoyi | Ikoyi | Luxury | ₦495,000 | VERIFIED official |
 | 16 | Amber Residence Ikoyi | amber-residence-ikoyi | Ikoyi | Apartment | ₦82,225 | TO SOURCE |
-| 17 | Beni Apartments | beni-apartments | Victoria Island | Apartment | ₦40,000 | TO SOURCE |
+| 17 | Beni Apartments | beni-apartments | Victoria Island | Apartment | ₦40,000 | VERIFIED |
 | 18 | The Avenue Suites | the-avenue-suites | Victoria Island | Apartment | ₦165,000 | VERIFIED official |
-| 19 | Pearl Court Residence | pearl-court-residence | Ikoyi | Apartment | ₦60,720 | TO SOURCE |
+| 19 | Pearl Court Residence | pearl-court-residence | Ikoyi | Apartment | ₦60,720 | VERIFIED |
 | 20 | The Habitat Suites | the-habitat-suites-lekki | Lekki Phase 1 | Apartment | ₦110,000 | VERIFIED official |
 | 21 | Villa Angelia | villa-angelia-ikoyi | Ikoyi | Apartment | ₦180,000 | VERIFIED official |
 | 22 | Limewood Villa | limewood-villa | Lekki Phase 1 | Apartment | ₦250,000 | VERIFIED official |
@@ -401,7 +401,7 @@ Suggested slugs are given per property. All prices INDICATIVE, checked 5 Dec 202
 | 24 | Proof Residence | proof-residence | Lekki Phase 1 | Apartment | ₦150,000 | VERIFIED official |
 | 25 | Dominion Court Apartments | dominion-court-apartments | Ojodu Berger | Apartment | ₦150,000 | VERIFIED official |
 
-18 of 25 have a verified official image; 7 are "to source" (Welcome Centre, Blowfish, Leawood, ibis Airport, Amber Residence, Beni Apartments, Pearl Court Residence).
+24 of 25 have a verified official image; 1 is "to source" (Amber Residence Ikoyi — no official photo could be verified; request one from the hotel directly).
 
 ## Batch log
 

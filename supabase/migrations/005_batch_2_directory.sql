@@ -123,7 +123,7 @@ insert into public.properties
 values (
   'welcome-centre-hotels', 'Welcome Centre Hotels', 'Luxury', 'Lagos',
   'Ikeja', '70 International Airport Road, Ikeja, Lagos', 4, false,
-  0, 0, 35950, '/hotel-photo-coming-soon.svg',
+  0, 0, 35950, 'https://web.archive.org/web/20260810074942im_/https://welcomecentrehotels.com/wp-content/uploads/2024/03/WCH-Building-e1716502118696.jpg',
   ARRAY['Swimming pool', 'Free Wi-Fi', 'Restaurant', 'Gym', 'Parking', 'Conference rooms'],
   'Welcome Centre Hotels has stood on International Airport Road since October 2008, pitching itself as affordable luxury a few minutes from the airport. Its 80 rooms are deliberately oversized, with king-sized beds, free Wi-Fi, cable TV and in-room safes, and the rate card starts at ₦35,950 for a Standard Room, rising through Superior and Deluxe rooms to Business and Penthouse Suites. What sets it apart is scale: the conference and events halls seat more than 3,000 people, making it a wedding and corporate venue as much as a hotel, and the leisure side is just as generous, with a 10-foot-deep pool, gym, squash and tennis courts, volleyball, badminton and games for younger guests. Security is tight, with CCTV, armed guards and a fenced perimeter, and the restaurant covers local and continental dishes. For airport travellers, event organisers and families who want space without a five-star bill, it is one of Ikeja''s most practical picks.',
   'unclaimed', 'HTL-BXX6FT'
@@ -165,7 +165,7 @@ insert into public.properties
 values (
   'the-blowfish-hotel', 'The Blowfish Hotel', 'Boutique', 'Lagos',
   'Victoria Island', '17 Oju Olobun Close, Victoria Island, Lagos', 4, false,
-  0, 0, 139150, '/hotel-photo-coming-soon.svg',
+  0, 0, 139150, 'https://theblowfishhotel.com/wp-content/uploads/2023/06/lagos-hotel.jpg',
   ARRAY['Swimming pool', 'Free Wi-Fi', 'Restaurant', 'Gym', 'Parking', 'Bar', 'Conference rooms'],
   'Set on a quiet close off Adeola Odeku in Victoria Island, The Blowfish Hotel is a modern boutique stay that packs a surprising amount into one low-rise building. Its fifty rooms and suites run from the entry Level rooms to the Supreme Suite, all furnished in a clean, contemporary style with orthopaedic beds, air conditioning, a safe, a mini-bar and free Wi-Fi. What sets the hotel apart is the food: seven restaurants and bars share the site, from Italian cooking at La Veranda beside the pool to Asian dishes at Woks, Japanese at Izanagi and Lebanese grilling at Mahawis. Outside, an outdoor pool with a poolside bar, a fitness centre and a children''s playground give the place a resort feel in the middle of the business district. A 35-delegate conference room, a lounge and round-the-clock reception make it workable for meetings and events as well as for short business trips, family visits and weekend breaks. Laundry and an airport shuttle are available, and Victoria Island offices and shops are close by.',
   'unclaimed', 'HTL-HGZPN5'
@@ -179,7 +179,7 @@ insert into public.properties
 values (
   'leawood-hotel', 'Leawood Hotel', 'Boutique', 'Lagos',
   'Ajah', 'Km 23, Lekki-Epe Expressway, Ajah, Lekki, Lagos', 3, true,
-  0, 0, 27000, '/hotel-photo-coming-soon.svg',
+  0, 0, 27000, '/images/hotels/leawood-hotel.jpg',
   ARRAY['Free Wi-Fi', 'Restaurant', 'Gym', 'Parking', 'Bar'],
   'Leawood Hotel sits on the Lekki-Epe Expressway at Km 23 in Ajah, a practical base for anyone doing business or visiting along the Lekki corridor. The three-star boutique hotel lists forty rooms, each with its own balcony, air conditioning, a private bathroom and free Wi-Fi, and its featured Junior Rooms add a city view and space for three guests. Mornings start with a complimentary continental breakfast, and parking — self-park or valet — is free, which matters on this stretch of the expressway. The hotel also offers a restaurant and bar, room service, a gym, laundry and dry-cleaning, a 24-hour front desk and car hire, covering the basics for short business stays and weekend visits alike. Its location is the main draw: Lagos Business School and the Novare Lekki mall are about five minutes away by car, and the Lekki Conservation Centre is roughly ten minutes away. The hotel opened as a boutique property aiming for attentive, personal service at modest rates, and it still trades on that combination of a quiet setting, straightforward comfort and easy expressway access.',
   'unclaimed', 'HTL-JB882Q'
@@ -193,7 +193,7 @@ insert into public.properties
 values (
   'ibis-lagos-airport', 'ibis Lagos Airport', 'Budget', 'Lagos',
   'Ajao Estate', '35/37 Murtala Muhammed International Airport Road, Ajao Estate, Lagos', 3, true,
-  0, 0, 110000, '/hotel-photo-coming-soon.svg',
+  0, 0, 110000, 'https://www.ahstatic.com/photos/6708_ho_00_p_1024x768.jpg',
   ARRAY['Swimming pool', 'Free Wi-Fi', 'Restaurant', 'Gym', 'Parking', 'Conference rooms'],
   'ibis Lagos Airport is the practical choice for travellers who want to be close to Murtala Muhammed International Airport without paying island prices. The hotel stands on Airport Road in Ajao Estate, about five minutes by car from the terminals, and its 188 rooms are set up in the plain, functional ibis style: air conditioning, a desk, a private bathroom and free Wi-Fi throughout the building. Guests can start the day with a hot buffet breakfast, eat at the OOPEN Pasta & Grill restaurant, which serves international and traditional dishes with vegetarian and gluten-free options, or wind down at the ibis Bar. Families get baby cots, high chairs and a playground; business travellers get three meeting rooms, laundry and room service. An outdoor pool and a fitness centre round out the stay, and secure private parking is available for those driving in. The hotel suits short overnight stops, flight crews, airport meetings and anyone who wants a predictable, budget-priced base on the mainland side of the airport.',
   'unclaimed', 'HTL-JU88GC'
@@ -249,7 +249,7 @@ insert into public.properties
 values (
   'beni-apartments', 'Beni Apartments', 'Apartment', 'Lagos',
   'Victoria Island', 'Plot 37 Ahmed Onibudo Street, Victoria Island, Lagos', 3, false,
-  0, 0, 40000, '/hotel-photo-coming-soon.svg',
+  0, 0, 40000, 'https://web.archive.org/web/20120217095852im_/http://www.beniapartments.com/images/bed_pic.jpg',
   ARRAY['Swimming pool', 'Free Wi-Fi', 'Restaurant', 'Gym', 'Parking', 'Bar', 'Conference rooms'],
   'Beni Apartments is a nine-storey serviced-apartment block on Ahmed Onibudo Street, right in the middle of Victoria Island and a two-minute drive from the British Embassy. Its sixty apartments are built for stays that last longer than a night or two: every unit has a kitchenette with full cooking facilities, a refrigerator and tea and coffee making equipment, while the larger Classic Deluxe apartments add a separate living room, a dining table and sofas. The building covers the rest of a longer stay as well, with a restaurant serving local and international dishes, an open bar, a large swimming pool, a gym and health club with spa services, and a conference hall for thirty delegates backed by a business centre. Around-the-clock reception and room service, valet parking, laundry, a personal chef on request and an airport shuttle fill in the practical details. The Nigerian Law School and Muri Okunola Park are nearby, and the shops, offices and restaurants of the Island are all within a short drive.',
   'unclaimed', 'HTL-N2F85F'
@@ -277,7 +277,7 @@ insert into public.properties
 values (
   'pearl-court-residence', 'Pearl Court Residence', 'Apartment', 'Lagos',
   'Ikoyi', '204 Aso Street, Parkview, Onikoyi Estate, Ikoyi, Lagos', 3, false,
-  0, 0, 60720, '/hotel-photo-coming-soon.svg',
+  0, 0, 60720, 'https://web.archive.org/web/20111212044221im_/http://pearlcourthotel.com/appres/images/rooms_icons/view3_je3kvh8etj27n6sujhxe.JPG',
   ARRAY['Swimming pool', 'Free Wi-Fi', 'Restaurant', 'Parking', 'Bar', 'Conference rooms'],
   'Pearl Court Residence sits inside Parkview Estate, one of Ikoyi''s quietest gated neighbourhoods, on Aso Street a short walk from the Lekki-Ikoyi Link Bridge. The property is built around apartment-style rooms rather than standard hotel rooms: each has a small lounge, a king-size bed, a desk and an en-suite bathroom with a bathtub, which makes it a comfortable base for stays of several days. A swimming pool, restaurant and bar and lounge cover the daytime and evenings on site, while an event hall and conference facilities handle small gatherings, and 24-hour reception and housekeeping keep things running. The location is the main draw — Ikoyi Golf Club is a few minutes'' drive away, the bridge puts Lekki within easy reach, and the estate itself is secure and residential, a world away from the traffic of the Island.',
   'unclaimed', 'HTL-R24VWF'
