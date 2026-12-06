@@ -42,6 +42,19 @@ const nextConfig = {
       { protocol: "https", hostname: "thewheatbakerlagos.com", pathname: "/oatchace/**" },
       { protocol: "https", hostname: "www.elomazhotels.com", pathname: "/wp-content/uploads/**" },
       { protocol: "https", hostname: "www.habitatsuiteslagos.com.ng", pathname: "/wp-content/uploads/**" },
+      // Batch-3 hosts (6 Dec 2026) — each is one real property's own site.
+      { protocol: "https", hostname: "preskenhotels.com", pathname: "/images/post/**" },
+      { protocol: "https", hostname: "citiheighthotel.com", pathname: "/assets/img/**" },
+      { protocol: "https", hostname: "eperesort.com", pathname: "/wp-content/uploads/**" },
+      { protocol: "https", hostname: "thedoverhotels.com", pathname: "/wp-content/uploads/**" },
+      { protocol: "https", hostname: "lacampagnetropicana.com", pathname: "/asset/img/**" },
+      { protocol: "https", hostname: "bookings.whisperingpalmsresort.com", pathname: "/**" },
+      { protocol: "https", hostname: "leola.ng", pathname: "/wp-content/**" },
+      { protocol: "https", hostname: "www.lagosairporthotel.com.ng", pathname: "/images/**" },
+      { protocol: "https", hostname: "thedelborough.com", pathname: "/img/**" },
+      { protocol: "https", hostname: "static.wixstatic.com", pathname: "/media/**" },
+      { protocol: "https", hostname: "heristays.com", pathname: "/wp-content/uploads/**" },
+      { protocol: "https", hostname: "sujimotonig.com", pathname: "/wp-content/uploads/**" },
       // Image-fix hosts (5 Dec 2026) — Wayback captures of hotels' own
       // sites (live sites down), Accor's own CDN, Blowfish's own site.
       { protocol: "https", hostname: "web.archive.org", pathname: "/web/**" },
