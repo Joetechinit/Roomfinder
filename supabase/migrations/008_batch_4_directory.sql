@@ -28,6 +28,17 @@
 -- Apartment) or a downloaded official photo hosted in-repo
 -- (/images/hotels/white-orchid-hotel.jpg — the hotel's own site 406s
 -- plain fetches); replace with real photos at claim time.
+--
+-- IMAGES NOTE (7 Dec 2026): Next.js caps images.remotePatterns at 50
+-- entries and the list had reached 51, which failed the Vercel build.
+-- The 12 batch-4 official photos that needed NEW allowlist hosts are
+-- instead downloaded once from the properties' own sites and hosted
+-- in-repo at /images/hotels/<slug>.jpg (BWC, Bon Voyage, Sojourner,
+-- Victoria Crown Plaza, Legend, Orchid, Eden Heights, Kevron,
+-- Lifestyle18, Platinum Eko Homes, Aishar, Tiara's). The allowlist is
+-- back to 39 entries. FUTURE BATCHES: do not add new remotePatterns
+-- hosts — download the official photo and host it in-repo instead,
+-- or the build will fail again at 50.
 
 insert into public.properties
   (slug, name, property_type, city, area, address, stars, stars_confirmed,
@@ -50,7 +61,7 @@ insert into public.properties
 values (
   'legend-hotel-lagos-airport', 'Legend Hotel Lagos Airport, Curio Collection by Hilton', 'Luxury', 'Lagos',
   'Ikeja', 'Quits Aviation Services Free Zone, Airport Road, Ikeja, Lagos', 5, false,
-  0, 0, 350000, 'https://www.hilton.com/im/en/LOSLHQQ/7897297/loslh-exterior-front-day.jpg?impolicy=crop&cw=4500&ch=2531&gravity=NorthWest&xposition=0&yposition=234&rw=1280&rh=720',
+  0, 0, 350000, '/images/hotels/legend-hotel-lagos-airport.jpg',
   ARRAY['Swimming pool', 'Gym', 'Restaurant', 'Bar', 'Room service', 'Conference rooms', 'Concierge', 'Parking'],
   'Hilton''s first Curio Collection hotel in Africa and the first internationally branded hotel at the airport, opened in 2018 inside the Quits Aviation Free Zone, steps from the international terminal. Its 164 rooms and suites are dressed in Art Deco style with a fusion of African and modern design, and the hotel even has in-house immigration facilities for private jet passengers. The indoor pool, De Bull steakhouse and the Legend lounges make it a comfortable base for a night between flights or a longer Lagos stay.',
   'unclaimed', 'HTL-1PNQ9A'
@@ -92,7 +103,7 @@ insert into public.properties
 values (
   'orchid-hotels-lekki', 'Orchid Hotels', 'Luxury', 'Lagos',
   'Lekki', 'Plot 3, Orchid Road, Lekki, Lagos', 3, false,
-  0, 0, 70000, 'https://orchidhotelsgroup-ng.com/wp-content/uploads/2024/03/Exterior-IMG_2683-scaled.jpg',
+  0, 0, 70000, '/images/hotels/orchid-hotels-lekki.jpg',
   ARRAY['Swimming pool', 'Gym', 'Restaurant', 'Bar', 'Free Wi-Fi', 'Room service', 'Conference rooms', 'Tennis court'],
   'A large full-service hotel on the Lekki peninsula with around 250 rooms in six categories, from Royal Standard rooms to a Presidential Suite. It sits on Orchid Road just after the second Lekki toll gate, two minutes from the Chevron offices and a short walk from Dreamworld Africana theme park. Two restaurants, an executive bar, a VIP lounge, a tennis court and event halls for conferences and weddings make it as much a local venue as a place to stay.',
   'unclaimed', 'HTL-7SOHKF'
@@ -106,7 +117,7 @@ insert into public.properties
 values (
   'bwc-hotel-victoria-island', 'BWC Hotel', 'Luxury', 'Lagos',
   'Victoria Island', '1228B Ahmadu Bello Way, Victoria Island, Lagos', 4, false,
-  0, 0, 115000, 'https://bwchotels.com/wp-content/uploads/2024/07/FRONT-VIEW-3-1920x1334.jpg',
+  0, 0, 115000, '/images/hotels/bwc-hotel-victoria-island.jpg',
   ARRAY['Swimming pool', 'Gym', 'Spa', 'Restaurant', 'Free Wi-Fi', 'Parking', 'Concierge'],
   'A luxury hotel on Ahmadu Bello Way in the heart of Victoria Island, aimed at business executives, leisure travellers and families. Rooms and suites have city-skyline or ocean views, and the hotel has a spa salon and gym on site. It sits in the middle of the VI business district among multinationals and banks, close to Bar Beach and the Kuramo waterfront.',
   'unclaimed', 'HTL-AINJ07'
@@ -120,7 +131,7 @@ insert into public.properties
 values (
   'hotel-bon-voyage', 'Hotel Bon Voyage', 'Boutique', 'Lagos',
   'Victoria Island', '57A A.J. Marinho Drive, off Ajose Adeogun Street, Victoria Island, Lagos', 4, true,
-  0, 0, 105000, 'https://www.hotelbonvoyageng.com/uploads/2013/11/photo3-1400x500.jpg',
+  0, 0, 105000, '/images/hotels/hotel-bon-voyage.jpg',
   ARRAY['Swimming pool', 'Spa', 'Restaurant', 'Bar', 'Free Wi-Fi', 'Concierge', 'Conference rooms'],
   'A self-described luxury and affordable boutique hotel of 85 rooms on the shores of Kuramo Lagoon, overlooking Kuramo Beach. Room types include Deluxe Seaview, Super Deluxe and Junior Suite, some with sea views, dressed in bright African décor. The outdoor pool, spa, restaurant and two bars make it a calm base on the lagoon side of Victoria Island, about 6 km from the National Museum.',
   'unclaimed', 'HTL-AN7T51'
@@ -134,7 +145,7 @@ insert into public.properties
 values (
   'the-sojourner-by-genesis', 'The Sojourner by Genesis', 'Boutique', 'Lagos',
   'Ikeja GRA', '16A Oba Akinjobi Way, Ikeja GRA, Lagos', 4, true,
-  0, 0, 200000, 'https://sojournerbygenesis.com/_next/static/media/sojourner-front-1.387029ed.jpg',
+  0, 0, 200000, '/images/hotels/the-sojourner-by-genesis.jpg',
   ARRAY['Swimming pool', 'Gym', 'Restaurant', 'Spa', 'Free Wi-Fi', 'Parking', 'Room service', 'Concierge', 'Laundry service', 'Conference rooms'],
   'A 94-room boutique hotel in leafy Ikeja GRA, run by the Genesis group, with more than 20 years in hospitality behind it. It is a business-and-leisure base with conference rooms, projectors and event space, an outdoor pool and a gym, and spa, massage and yoga sessions. Computer Village and Ikeja Golf Club are about a 15-minute walk away, and Murtala Muhammed Airport is a short drive.',
   'unclaimed', 'HTL-BE88CO'
@@ -148,7 +159,7 @@ insert into public.properties
 values (
   'victoria-crown-plaza-hotel', 'Victoria Crown Plaza Hotel', 'Boutique', 'Lagos',
   'Victoria Island', '292B Ajose Adeogun Street, Victoria Island, Lagos', 4, true,
-  0, 0, 150000, 'https://vcphotels.com/wp-content/uploads/2026/07/upscaled_Studio-Suite-2-1024x768.jpg',
+  0, 0, 150000, '/images/hotels/victoria-crown-plaza-hotel.jpg',
   ARRAY['Swimming pool', 'Gym', 'Spa', 'Restaurant', 'Bar', 'Free Wi-Fi', 'Parking', 'Conference rooms'],
   'A 49-room boutique hotel in the Ajose Adeogun banking district, opened in 2006 and renovated in 2022, with classic-luxury styling and modern amenities. It is minutes from Landmark Centre, Eko Atlantic and Elegushi Beach, near Palms Mall and the Lagos Motor Boat Club. The Alo Alo restaurant runs a Sunday Brunch, and the conference and banqueting space seats up to 400.',
   'unclaimed', 'HTL-CQO0CA'
@@ -204,7 +215,7 @@ insert into public.properties
 values (
   'eden-heights', 'Eden Heights', 'Apartment', 'Lagos',
   'Victoria Island', '6 Elsie Femi Pearse Street, off Adeola Odeku Street, Victoria Island, Lagos', 0, false,
-  0, 0, 480000, 'https://royalresidenceslagos.com/wp-content/uploads/2022/06/Apartment-a-1.jpg',
+  0, 0, 480000, '/images/hotels/eden-heights.jpg',
   ARRAY['Swimming pool', 'Gym', 'Restaurant', 'Bar', 'Free Wi-Fi', 'Parking', 'Spa', 'Conference rooms', 'Concierge', 'Tennis court'],
   'A luxury high-rise apartment tower on Elsie Femi Pearse Street, off Adeola Odeku, developed by Design Union and operated as Royal Residences by DU, with serviced apartments, guest rooms and penthouses bookable daily, weekly or monthly. The building has 27 apartments — 18 three-bedroom and nine four-bedroom penthouses, all ensuite, with fitted kitchens and floor-to-ceiling windows — and it won the Multiple Residence category for Africa at the 2020/21 International Property Awards. Guests use the infinity pool, Ehima Cave Spa, gym, tennis court and two restaurants on site.',
   'unclaimed', 'HTL-FU6ZOQ'
@@ -218,7 +229,7 @@ insert into public.properties
 values (
   'kevron-suites-and-apartments', 'Kevron Suites and Apartments', 'Apartment', 'Lagos',
   'Adeniyi Jones, Ikeja', '7B Regina Coker Street, Adeniyi Jones, Ikeja, Lagos', 0, false,
-  0, 0, 150000, 'https://kevronapartments.com/pictures/master-bedroom.jpg',
+  0, 0, 150000, '/images/hotels/kevron-suites-and-apartments.jpg',
   ARRAY['Free Wi-Fi', 'Kitchenette'],
   'A serviced-apartment brand in Adeniyi Jones, Ikeja, offering luxury one- to four-bedroom ensuite suites for families, executives, business travellers and long-stay guests. Every suite has a fully equipped kitchen, high-speed Wi-Fi, 24-hour power and keyless smart locks, and the building has a PlayStation 5 and snooker tables. It is positioned as an airport-access stay, about eight minutes from the domestic terminals.',
   'unclaimed', 'HTL-G7YKAZ'
@@ -232,7 +243,7 @@ insert into public.properties
 values (
   'lifestyle18-lekki', 'Lifestyle18', 'Apartment', 'Lagos',
   'Ikate-Elegushi, Lekki', '50 Gbangbala Street, Ikate-Elegushi, Lekki, Lagos', 0, false,
-  0, 0, 55000, 'https://lifestyle18shortlet.com/wp-content/uploads/2025/08/53c7fa0b-d083-404a-8ab6-cf482e3dcc71.jpg',
+  0, 0, 55000, '/images/hotels/lifestyle18-lekki.jpg',
   ARRAY['Swimming pool', 'Gym', 'Spa', 'Restaurant', 'Bar', 'Free Wi-Fi', 'Parking', 'Kitchenette'],
   'A block of short-let apartments on Gbangbala Street in Ikate-Elegushi, Lekki, offering studios, one-bedroom and two-bedroom units. Each apartment is furnished with air conditioning, a flat-screen TV with streaming, a fitted kitchen and a private bathroom with a walk-in shower. Shared facilities include a swimming pool, a gym, spa and wellness rooms, and a rooftop lounge and grill. The property runs on 24-hour power with super-speed Wi-Fi, secure parking and controlled access, and airport transport can be arranged on request.',
   'unclaimed', 'HTL-JNCU6W'
@@ -274,7 +285,7 @@ insert into public.properties
 values (
   'platinum-eko-homes-eko-pearl-towers', 'Platinum Eko Homes — Eko Pearl Towers', 'Apartment', 'Lagos',
   'Victoria Island', 'Eko Pearl Towers, Eko Atlantic City, Victoria Island, Lagos', 0, false,
-  0, 0, 350000, 'https://platinumekohomes.com/assets/eko-pearl-pool-iSN9MV-W.jpg',
+  0, 0, 350000, '/images/hotels/platinum-eko-homes-eko-pearl-towers.jpg',
   ARRAY['Swimming pool', 'Gym', 'Spa', 'Restaurant', 'Bar', 'Free Wi-Fi', 'Concierge', 'Kitchenette'],
   'Platinum Eko Homes lets short-stay apartments inside Eko Pearl Towers, a residential high-rise in Eko Atlantic City off Victoria Island. The listed units are two-, three- and four-bedroom apartments, each with its own bathrooms, a fitted kitchen and balconies facing the city or the sea. Guests use the tower''s shared gym, swimming pool, spa and concierge, and the building has its own restaurant and steakhouse. Booking and guest support run through the operator by phone, email and WhatsApp, with nightly rates starting at ₦350,000.',
   'unclaimed', 'HTL-P2L1XC'
@@ -288,7 +299,7 @@ insert into public.properties
 values (
   'aishar-residence', 'Aishar Residence', 'Apartment', 'Lagos',
   'Maryland, Ikeja', '2 Olatunbosun Street, Shonibare Estate, Ikeja, Lagos', 0, false,
-  0, 0, 47500, 'https://aisharresidence.com/wp-content/uploads/2021/02/1a-bedroom.jpg',
+  0, 0, 47500, '/images/hotels/aishar-residence.jpg',
   ARRAY['Swimming pool', 'Gym', 'Spa', 'Free Wi-Fi', 'Parking', 'Kitchenette', 'Laundry service'],
   'A serviced-apartment residence inside the gated Shonibare Estate in Maryland, Ikeja, offering studio, one-bedroom and two-bedroom flats for short stays, holidays and corporate housing. Every flat has its own kitchen with fridge, gas cooker, microwave and cooking utensils, plus a flat-screen TV with DStv, air conditioning and hypoallergenic bedding. Guests get free WiFi, free on-site parking, round-the-clock power and security, biweekly housekeeping, and complimentary use of the outdoor pool, gym, sauna, steam room, whirlpool and gardens.',
   'unclaimed', 'HTL-P6PX3Q'
@@ -302,7 +313,7 @@ insert into public.properties
 values (
   'tiaras-apartment', 'Tiara''s Shortlet Apartment', 'Apartment', 'Lagos',
   'Lekki Phase 1', 'Dapo Solanke Close, Lekki Phase 1, Lagos', 0, false,
-  0, 0, 350000, 'https://imagedelivery.net/lQXBOiWhryoKuSLrRL1F3w/72d1af49-7cca-4089-84ae-a7a6b9af2e00/large',
+  0, 0, 350000, '/images/hotels/tiaras-apartment.jpg',
   ARRAY['Free Wi-Fi', 'Parking', 'Kitchenette'],
   'A furnished four-bedroom, four-and-a-half-bathroom serviced apartment on Dapo Solanke Close in Lekki Phase 1, run by the Shortlethomes operator and listed as verified and available on its platform. It sleeps up to six guests across four bedrooms, each ensuite, and is aimed at families, small groups and business travellers staying for short or longer periods. The living room has a 65-inch TV and a pool table, bedrooms have smart TVs, and the operator lists round-the-clock power, security, fast Wi-Fi and daily cleaning.',
   'unclaimed', 'HTL-R8UKEA'

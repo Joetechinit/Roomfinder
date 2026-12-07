@@ -55,19 +55,6 @@ const nextConfig = {
       { protocol: "https", hostname: "static.wixstatic.com", pathname: "/media/**" },
       { protocol: "https", hostname: "heristays.com", pathname: "/wp-content/uploads/**" },
       { protocol: "https", hostname: "sujimotonig.com", pathname: "/wp-content/uploads/**" },
-      // Batch-4 hosts (7 Dec 2026) — each is one real property's own site.
-      { protocol: "https", hostname: "bwchotels.com", pathname: "/wp-content/uploads/**" },
-      { protocol: "https", hostname: "www.hotelbonvoyageng.com", pathname: "/uploads/**" },
-      { protocol: "https", hostname: "sojournerbygenesis.com", pathname: "/_next/static/media/**" },
-      { protocol: "https", hostname: "vcphotels.com", pathname: "/wp-content/uploads/**" },
-      { protocol: "https", hostname: "www.hilton.com", pathname: "/im/en/**" },
-      { protocol: "https", hostname: "orchidhotelsgroup-ng.com", pathname: "/wp-content/uploads/**" },
-      { protocol: "https", hostname: "royalresidenceslagos.com", pathname: "/wp-content/uploads/**" },
-      { protocol: "https", hostname: "kevronapartments.com", pathname: "/pictures/**" },
-      { protocol: "https", hostname: "lifestyle18shortlet.com", pathname: "/wp-content/uploads/**" },
-      { protocol: "https", hostname: "platinumekohomes.com", pathname: "/assets/**" },
-      { protocol: "https", hostname: "aisharresidence.com", pathname: "/wp-content/uploads/**" },
-      { protocol: "https", hostname: "imagedelivery.net", pathname: "/**" },
       // Image-fix hosts (5 Dec 2026) — Wayback captures of hotels' own
       // sites (live sites down), Accor's own CDN, Blowfish's own site.
       { protocol: "https", hostname: "web.archive.org", pathname: "/web/**" },

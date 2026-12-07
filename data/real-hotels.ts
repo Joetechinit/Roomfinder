@@ -3647,7 +3647,7 @@ export const realHotels: Hotel[] = [
     reviewsCount: 0,
     pricePerNight: 350000,
     image:
-      "https://www.hilton.com/im/en/LOSLHQQ/7897297/loslh-exterior-front-day.jpg?impolicy=crop&cw=4500&ch=2531&gravity=NorthWest&xposition=0&yposition=234&rw=1280&rh=720",
+      "/images/hotels/legend-hotel-lagos-airport.jpg",
     type: "Luxury",
     facilities: [
       "Swimming pool",
@@ -3835,7 +3835,7 @@ export const realHotels: Hotel[] = [
     reviewsCount: 0,
     pricePerNight: 70000,
     image:
-      "https://orchidhotelsgroup-ng.com/wp-content/uploads/2024/03/Exterior-IMG_2683-scaled.jpg",
+      "/images/hotels/orchid-hotels-lekki.jpg",
     type: "Luxury",
     facilities: [
       "Swimming pool",
@@ -3898,7 +3898,7 @@ export const realHotels: Hotel[] = [
     reviewsCount: 0,
     pricePerNight: 115000,
     image:
-      "https://bwchotels.com/wp-content/uploads/2024/07/FRONT-VIEW-3-1920x1334.jpg",
+      "/images/hotels/bwc-hotel-victoria-island.jpg",
     type: "Luxury",
     facilities: [
       "Swimming pool",
@@ -3959,7 +3959,7 @@ export const realHotels: Hotel[] = [
     reviewsCount: 0,
     pricePerNight: 105000,
     image:
-      "https://www.hotelbonvoyageng.com/uploads/2013/11/photo3-1400x500.jpg",
+      "/images/hotels/hotel-bon-voyage.jpg",
     type: "Boutique",
     facilities: [
       "Swimming pool",
@@ -4020,7 +4020,7 @@ export const realHotels: Hotel[] = [
     reviewsCount: 0,
     pricePerNight: 200000,
     image:
-      "https://sojournerbygenesis.com/_next/static/media/sojourner-front-1.387029ed.jpg",
+      "/images/hotels/the-sojourner-by-genesis.jpg",
     type: "Boutique",
     facilities: [
       "Swimming pool",
@@ -4085,7 +4085,7 @@ export const realHotels: Hotel[] = [
     reviewsCount: 0,
     pricePerNight: 150000,
     image:
-      "https://vcphotels.com/wp-content/uploads/2026/07/upscaled_Studio-Suite-2-1024x768.jpg",
+      "/images/hotels/victoria-crown-plaza-hotel.jpg",
     type: "Boutique",
     facilities: [
       "Swimming pool",
@@ -4320,7 +4320,7 @@ export const realHotels: Hotel[] = [
     reviewsCount: 0,
     pricePerNight: 480000,
     image:
-      "https://royalresidenceslagos.com/wp-content/uploads/2022/06/Apartment-a-1.jpg",
+      "/images/hotels/eden-heights.jpg",
     type: "Apartment",
     facilities: [
       "Swimming pool",
@@ -4384,7 +4384,7 @@ export const realHotels: Hotel[] = [
     rating: 0,
     reviewsCount: 0,
     pricePerNight: 150000,
-    image: "https://kevronapartments.com/pictures/master-bedroom.jpg",
+    image: "/images/hotels/kevron-suites-and-apartments.jpg",
     type: "Apartment",
     facilities: ["Free Wi-Fi", "Kitchenette"],
     description:
@@ -4438,7 +4438,7 @@ export const realHotels: Hotel[] = [
     reviewsCount: 0,
     pricePerNight: 55000,
     image:
-      "https://lifestyle18shortlet.com/wp-content/uploads/2025/08/53c7fa0b-d083-404a-8ab6-cf482e3dcc71.jpg",
+      "/images/hotels/lifestyle18-lekki.jpg",
     type: "Apartment",
     facilities: [
       "Swimming pool",
@@ -4602,7 +4602,7 @@ export const realHotels: Hotel[] = [
     rating: 0,
     reviewsCount: 0,
     pricePerNight: 350000,
-    image: "https://platinumekohomes.com/assets/eko-pearl-pool-iSN9MV-W.jpg",
+    image: "/images/hotels/platinum-eko-homes-eko-pearl-towers.jpg",
     type: "Apartment",
     facilities: [
       "Swimming pool",
@@ -4665,7 +4665,7 @@ export const realHotels: Hotel[] = [
     reviewsCount: 0,
     pricePerNight: 47500,
     image:
-      "https://aisharresidence.com/wp-content/uploads/2021/02/1a-bedroom.jpg",
+      "/images/hotels/aishar-residence.jpg",
     type: "Apartment",
     facilities: [
       "Swimming pool",
@@ -4729,7 +4729,7 @@ export const realHotels: Hotel[] = [
     reviewsCount: 0,
     pricePerNight: 350000,
     image:
-      "https://imagedelivery.net/lQXBOiWhryoKuSLrRL1F3w/72d1af49-7cca-4089-84ae-a7a6b9af2e00/large",
+      "/images/hotels/tiaras-apartment.jpg",
     type: "Apartment",
     facilities: ["Free Wi-Fi", "Parking", "Kitchenette"],
     description:
