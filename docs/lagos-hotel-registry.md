@@ -79,6 +79,31 @@
 | 57 | Sujimoto Residences | Ikoyi | sujimoto-residences | listed |
 | 58 | 234Lofts Resort | Ikate | 234lofts-resort | listed |
 
+## Batch 4 — researched 7 Dec 2026, listed 7 Dec 2026 (10 hotels + 10 apartments = 20 listings)
+
+| # | Property | Area | Suggested slug | Status |
+|---|---|---|---|---|
+| 59 | BON Hotel Conservation Lekki | Lekki | bon-hotel-conservation-lekki | listed |
+| 60 | Legend Hotel Lagos Airport, Curio Collection by Hilton | Ikeja (Airport Road) | legend-hotel-lagos-airport | listed |
+| 61 | Ziroc Residence | Lekki Phase 1 | ziroc-residence-lekki | listed |
+| 62 | Protea Hotel by Marriott Lagos Kuramo Waters | Victoria Island | protea-hotel-lagos-kuramo-waters | listed |
+| 63 | Orchid Hotels | Lekki | orchid-hotels-lekki | listed |
+| 64 | BWC Hotel | Victoria Island | bwc-hotel-victoria-island | listed |
+| 65 | Hotel Bon Voyage | Victoria Island | hotel-bon-voyage | listed |
+| 66 | The Sojourner by Genesis | Ikeja GRA | the-sojourner-by-genesis | listed |
+| 67 | Victoria Crown Plaza Hotel | Victoria Island | victoria-crown-plaza-hotel | listed |
+| 68 | White Orchid Hotel | Victoria Island | white-orchid-hotel | listed |
+| 69 | Novara Apartments | Ilasan, Lekki | novara-apartments | listed |
+| 70 | House 4 Apartments | Osapa, Lekki | house-4-apartments | listed |
+| 71 | Eden Heights | Victoria Island | eden-heights | listed |
+| 72 | Kevron Suites and Apartments | Adeniyi Jones, Ikeja | kevron-suites-and-apartments | listed |
+| 73 | Lifestyle18 | Ikate-Elegushi, Lekki | lifestyle18-lekki | listed |
+| 74 | Havenn Nest Shortlet Apartments | Ilasan, Lekki | havenn-nest-shortlet-apartments | listed |
+| 75 | Achikare Short Let Apartment | Victoria Island | achikare-short-let-apartment | listed |
+| 76 | Platinum Eko Homes — Eko Pearl Towers | Eko Atlantic City | platinum-eko-homes-eko-pearl-towers | listed |
+| 77 | Aishar Residence | Maryland, Ikeja | aishar-residence | listed |
+| 78 | Tiara's Shortlet Apartment | Lekki Phase 1 | tiaras-apartment | listed |
+
 ## Names to AVOID (collisions / confusion)
 
 - **Lagos Continental Hotel** — was held back in batch 1 because the invented demo "Lagos Continental Suites" was confusingly similar. The demo was retired with migration 003, so the real hotel is now listed (row 11). Remove this warning when the demo is gone from all live copies — it is.
@@ -94,8 +119,20 @@
 - **MISAN Hotel** — formerly BON Hotel Lekki Residence (3 Grace Anjous Drive, Lekki Phase 1). The old name is an alias, not a separate row. BON Hotel Conservation Lekki (16/17 Sule Olusesi Road, beside Lekki Conservation Centre) is a DIFFERENT, still-operating BON property — never merge the two.
 - **Presken Hotels** — 6+ Ikeja branches (Alade Ave, Awolowo Way, Kuramo, Waters, White House, Airport Rd, Majekodunmi St). Only the Awolowo Way branch (144 Obafemi Awolowo Way, Allen) is listed (row 37). Each branch is a separate property; never merge.
 - **L'eola Hotel** — formerly Protea Leadway Hotel; managed by Mantis Collection. The old name is an alias, not a separate row. A sister property, L'eola Suites Abuja, exists — the listing is the Lagos hotel only.
-- **Novara Apartments + House 4 Apartments (Heristays)** — HELD BACK from batch 3: verified only from the operator's own site + brochure, no independent second source found. Do not list until an independent source turns up. Batch 3 is 23 listings, not 25, because of this.
-- **Ziroc Residence, Lekki** — a 50-room 3-star HOTEL, not an apartment property; possible hotel candidate later. Conflicting addresses (34 Jay Jay Oladimeji St vs 5 Professor Olagoke Olabisi St) — resolve before listing.
+- **Novara Apartments + House 4 Apartments (Heristays)** — CLEARED in batch 4 (rows 69–70): an independent second source was found for both (Weemzy marketplace, live and bookable, prices matching the operator; Novara also has a Google Places listing). Weemzy is the operator's booking engine, so House 4's second source is weaker — recorded in the batch-4 research doc.
+- **Ziroc Residence, Lekki** — address conflict RESOLVED in batch 4: the hotel is 34 Jay Jay Oladimeji Street, off Freedom Way, Lekki Phase 1 (row 61). **5 Professor Olagoke Olabisi Street belongs to a different listing, "Ziroc Apartment"** (a shortlet apartment with a different phone) — never use it for the hotel.
+- **Signature Apartments Lagos** — HELD BACK from batch 4: identity, address and facilities verify, but no verified naira nightly price anywhere (Trip.com lists INR only). Do not list until a naira price is verified.
+- **Maison Apartments Lekki** — HELD BACK from batch 4: address, facilities, official photo and phone (+234 817 987 7754, now confirmed on the official site) all verify, but NO naira nightly price exists on any aggregator. Unblock by phoning the property for current 1-bed/2-bed rates. This is the real property behind the non-existent name "Maison K Suites" — never list "Maison K Suites". Distinct from Maison Fahrenheit (row 17) and Maison Be Residences (Ikoyi, below).
+- **Maison Be Residences, Ikoyi** — HELD BACK from batch 4: real bookable apart-hotel, but no verified street address (only "Ikoyi, Lagos") and USD-only prices ($500/night suites, $1,100/night penthouse). Do not list until a street address and naira price are verified.
+- **Lawview Residential Services Apartment, Lekki** — HELD BACK from batch 4: bookable (Agoda + Google Hotels $154/night) but no naira price, no official website/socials/phone/email (so no official photo), and the street address comes from a single thin aggregator.
+- **God's Touch Apartments Signature, Ikeja GRA** — HELD BACK from batch 4: everything verifies except price — the only naira figure (₦99,100) is a third-party site's conversion of a US$74.45 rate, not a naira rate quoted by the property or an OTA. Do not list until a quoted naira rate is found. Do NOT merge with its sister branches God's Touch Apartments RFK or GTA Hotel Amore.
+- **The Envoy Hotel, Lekki** — HELD BACK: identity muddle. The well-known Envoy is in Abuja (305 Diplomatic Drive); a Lekki address appears only in one Trip.com itinerary snippet, with no verifiable official Lagos site or second source. Do not list until a distinct Lagos Envoy is confirmed.
+- **Heights Hotels Lekki / "Lekki Heights Hotel"** — HELD BACK: naming confusion. Official site brands "Heights Hotels Lekki" at 1 General Ogomudia Blvd, off Admiralty Way, Lekki Phase 1, while aggregators list "Lekki Heights Hotel" at both that address and 47 Erastus Akingbola St. Unclear whether one property or two, or a rebrand — needs clarification before listing.
+- **"The Double H — Eko Pearl Towers"** — DUPLICATE of row 51, already listed as `the-double-h`. Never add a second row. **Platinum Eko Homes — Eko Pearl Towers is a DIFFERENT operator** letting apartments in the same tower (row 76) — not a duplicate.
+- **Royal Residences Lagos, VI** — the Eden Heights tower (row 71) under its operator brand. Never list separately.
+- **Lily Signature and Suites, Ikeja** — HELD BACK: single source only (Agoda), no naira price, no street address, no official site/socials/photo.
+- **The Signature Apartments by Deluxe Residences, Oniru** — NOT a bookable operation: only a passing mention of a residential development for sale; no booking listing, price, address, contact or photo. Drop.
+- **Boardroom Apartments, Ikate Lekki** — HELD BACK: USD-only prices ($57–$118), no official website/photo.
 - **Lekki Shortlet Apartments** — reserve only: official site + verified image, but no street address published anywhere and no independent second source. Do not list until both exist.
 - **Lagos Airport Hotel vs ibis Lagos Airport vs Legend Hotel Lagos Airport** — three different properties near the airport (rows 23 and 49 are the first two). Never merge.
 
@@ -105,3 +142,4 @@
 - **Batch 2** — 5 Dec 2026 — 15 hotels + 10 apartments (rows 11–35 above). Research: `docs/lagos-batch-2-research.md`. First batch under the daily-25 rule.
 - **Image fix** — 5 Dec 2026 — verified official photos added for 7 listings that had none: De Phantom Chevron (night exterior with signage, Wayback capture of the hotel's own site; migration 006), Welcome Centre Hotels (Wayback capture of its own site), The Blowfish Hotel (own official site), Leawood Hotel (Ace Lounge photo from its official Instagram @leawoodhotels, hosted in-repo at /images/hotels/leawood-hotel.jpg), ibis Lagos Airport (Accor's own CDN, hotel 6708 hero), Beni Apartments + Pearl Court Residence (Wayback captures of their own sites). Still without a verified official photo: De Phantom Ikate and Amber Residence Ikoyi — per Joel's instruction (5 Dec 2026) both now have generated stand-in images hosted in-repo (Ikate: /images/hotels/de-phantom-ikate.jpg, migration 006; Amber: /images/hotels/amber-residence-ikoyi.jpg, migration 005), each unique to its hotel; replace with real photos from the hotels at claim time. Also fixed: `next.config.mjs` remotePatterns was missing 20 image hosts (incl. all batch-2 hosts), so those photos returned 400 from the image optimizer and never displayed; all now allowlisted.
 - **Batch 3** — 6 Dec 2026 — 15 hotels + 8 apartments (23 listings, rows 36–58 above). Research: `docs/lagos-batch-3-research.md`. Two apartment candidates (Novara Apartments, House 4 Apartments) held back — single-source only, no independent second source found. Stand-in images generated for 5 properties with no usable official photo (Inagbe, MISAN, Monty Suites, Westwood, 234Lofts); The Double H's official photo is hosted in-repo because its site bot-blocks non-browser fetches. New `remotePatterns` hosts added for 12 image hosts.
+- **Batch 4** — 7 Dec 2026 — 10 hotels + 10 apartments (20 listings, rows 59–78 above). Research: `docs/lagos-batch-4-research.md`. Five apartment candidates held back, all on price verification (no verified naira nightly rate): Signature Apartments Lagos, Maison Apartments Lekki, Maison Be Residences, Lawview Residential Services Apartment, God's Touch Apartments Signature. The two batch-3 held-back apartments (Novara, House 4) cleared in this batch — Weemzy marketplace found as an independent second source for both. Ziroc Residence address conflict resolved (34 Jay Jay Oladimeji Street; the Olabisi Street address is a different shortlet). Stand-in images generated for 4 properties with no usable official photo (BON Conservation, Ziroc, Havenn Nest, Achikare); White Orchid's official photo is hosted in-repo because its site 406s plain fetches. New `remotePatterns` hosts added for 12 image hosts.
