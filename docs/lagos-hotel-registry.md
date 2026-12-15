@@ -279,6 +279,36 @@
 | 222 | The Milton Apartments | Oregun, Ikeja | the-milton-apartments-oregun-ikeja | listed |
 | 223 | Adunola Villa Serviced Apartment | Surulere (Bode Thomas/Akerele axis) | adunola-villa-surulere | listed |
 
+## Batch 11 — researched 14 Dec 2026, listed 15 Dec 2026 (15 hotels + 10 apartments = 25 listings)
+
+| # | Property | Area | Suggested slug | Status |
+|---|---|---|---|---|
+| 224 | Offshoreroomz Hotel | Agege | offshoreroomz-hotel-agege | listed |
+| 225 | Dipri Suites | Festac Town | dipri-suites-festac | listed |
+| 226 | Rollykings Hotel and Suites | Badagry | rollykings-hotel-and-suites-badagry | listed |
+| 227 | Sun On Hotel | Opebi, Ikeja | sun-on-hotel-opebi-ikeja | listed |
+| 228 | Maple Hotel | Lekki Phase 1 | maple-hotel-lekki-phase-1 | listed |
+| 229 | Angel Hotel | Victoria Island | angel-hotel-victoria-island | listed |
+| 230 | Aso Rock Hotel | Ikotun | aso-rock-hotel-ikotun | listed |
+| 231 | Excellence Hotel and Conference Centre | Ogba-Aguda, Ikeja | excellence-hotel-ogba | listed |
+| 232 | Greenbelt Hotel and Suites | Agege | greenbelt-hotel-and-suites-agege | listed |
+| 233 | Sheriffyt Royale Hotel and Suites | Odogunyan, Ikorodu | sheriffyt-royale-hotel-ikorodu | listed |
+| 234 | BOSS Hotels & Suites | Oshodi-Isolo | boss-hotels-suites-oshodi-isolo | listed |
+| 235 | Brighams Suites | Festac Town | brighams-suites-festac | listed |
+| 236 | Hilton Euphoria Hotel | Egbeda (Gowon Estate) | hilton-euphoria-hotel-egbeda | listed |
+| 237 | KingsCelia Hotel & Suites | Yaba (Jibowu) | kingscelia-hotel-suites-yaba | listed |
+| 238 | Class Suites Ogudu | Ogudu / Ojota | class-suites-ogudu-ojota | listed |
+| 239 | Nimbus Nook Apartments | Ikeja GRA | nimbus-nook-apartments-ikeja-gra | listed |
+| 240 | Pearls End Apartments | Oniru, Victoria Island | pearls-end-apartments-oniru | listed |
+| 241 | T.W Residence | Iponri, Surulere | tw-residence-surulere | listed |
+| 242 | Debra's Suites | Ajara-Topa, Badagry | debras-suites-badagry | listed |
+| 243 | Citiscape Apartment | Opebi, Ikeja | citiscape-apartment-opebi-ikeja | listed |
+| 244 | Diolux Serviced Apartments | Sangotedo, Ajah | diolux-serviced-apartments-sangotedo | listed |
+| 245 | Cozy Court Apartments | Ogba, Ikeja | cozy-court-apartments-ogba-ikeja | listed |
+| 246 | The Residences @ Festac | Festac, Amuwo-Odofin | the-residences-festac | listed |
+| 247 | Osborne Foreshore Estate | Osborne, Ikoyi | osborne-foreshore-estate-ikoyi | listed |
+| 248 | 1004 Estate | Victoria Island | 1004-estate-victoria-island | listed |
+
 ## Names to AVOID (collisions / confusion)
 
 - **Lagos Continental Hotel** — was held back in batch 1 because the invented demo "Lagos Continental Suites" was confusingly similar. The demo was retired with migration 003, so the real hotel is now listed (row 11). Remove this warning when the demo is gone from all live copies — it is.
@@ -443,6 +473,32 @@
 - **Badagry** remains uncovered beyond already-listed properties — Rollykings is the closest candidate (batch 11 reserve); Diaspora Suites (no address) and More Care (no second source) held.
 - **Batch 11 hotel reserves:** Offshoreroomz Agege ₦25,000, Dipri Suites Festac ₦28,875, Rollykings Badagry ₦19,800 (rollykingshotel.com dead, never publish), Sun On Opebi ₦22,000 (≠ Sun Heavens chain), Maple Lekki Phase 1 ₦90,000 (≠ Maple Lagos restaurant, ≠ Mapleview Ajah), Angel Hotel VI ₦120,000 suite-only, Aso Rock Ikotun ₦17,000, Excellence Ogba ₦81,000 Royal Suite only (not a from-price).
 
+- **Offshoreroomz Hotel** (offshoreroomz-hotel-agege): Reserve verified: Plistbooking Dec 2026-Jan 2027 calendar ₦25,000 (headline ₦25,875 incl. fees). No official website/social found; contacts/check-in withheld, stand-in image needed. Wikivoyage second source stale (2021) used for address/facilities only.
+- **Dipri Suites** (dipri-suites-festac): Reserve verified: Plistbooking Super Executive calendar ₦28,875 Dec 2026-Jan 2027. Name is Dipri Suites (not Dipri Hotel). Address conflict U Close vs 204 Rd; breakfast and check-in conflicts, none official. No official site found; stand-in image needed.
+- **Rollykings Hotel and Suites** (rollykings-hotel-and-suites-badagry): Reserve verified: Plistbooking calendar ₦19,800 Dec 2026-Jan 2027. Former official domain hijacked - never publish website. Phone conflicts, none official, withheld. Stand-in image needed.
+- **Sun On Hotel** (sun-on-hotel-opebi-ikeja): Reserve verified: Plistbooking calendar ₦22,000 Dec 2026-Jan 2027. 3-star is aggregator claim only, starsConfirmed must be false. No official site found; stand-in image needed.
+- **Maple Hotel** (maple-hotel-lekki-phase-1): Reserve verified: Plistbooking Standard calendar ₦90,000 Dec 2026-Jan 2027. Also trades as Maple Cottage. Do NOT confuse with Maple Lagos restaurant or Mapleview Ajah. 3-star aggregator claim only, starsConfirmed false. No official site; stand-in image needed.
+- **Angel Hotel** (angel-hotel-victoria-island): Reserve verified suite-only: Plistbooking Executive Suite ₦120,000 Dec 2026 - not a from-rate for standard rooms. 5-star Google claim only, starsConfirmed false. Official contacts from official site; second phone +234 803 309 9986 also official. No extractable official image; stand-in needed.
+- **Aso Rock Hotel** (aso-rock-hotel-ikotun): PRICE CORRECTED: reserve ₦17,000 could not be re-verified; current Plistbooking King Executive quote ₦40,000 Dec 2026 used. 3-star claim only, starsConfirmed false. No official web presence; stand-in image needed.
+- **Excellence Hotel and Conference Centre** (excellence-hotel-ogba): Reserve verified Royal-Suite-only ₦81,000 Plistbooking Dec 2026 - not a from-rate. 3-star claim only, starsConfirmed false. Official image verified HTTP 200 image/jpeg 14 Dec 2026. Front office also +234 817 051 6370, info@excellencehotelonline.com.ng.
+- **Greenbelt Hotel and Suites** (greenbelt-hotel-and-suites-agege): New. Standard ₦33,000 / Deluxe ₦38,500 current Bookdirect listing; official site shows no tariff. Official og:image verified HTTP 200 14 Dec 2026. No star claim.
+- **Sheriffyt Royale Hotel and Suites** (sheriffyt-royale-hotel-ikorodu): New. Official price conflict: homepage Deluxe ₦25,000 vs Suites page ₦13,000 - higher figure used. 3-star claim only (one source 4), starsConfirmed false. Official image verified HTTP 200. Second phone 0909 567 4460, bookings@sheriffyt-royale.com.
+- **BOSS Hotels & Suites** (boss-hotels-suites-oshodi-isolo): New. Official site 2025-2026 posts: rooms from ₦15,000/night. No direct official image URL extractable; stand-in needed.
+- **Brighams Suites** (brighams-suites-festac): New. BookDirect Royale ₦44,000/night tax-inclusive current; guide ₦40,000 close. 3-star Google claim only, starsConfirmed false. Phone conflicts withheld. Stand-in image needed.
+- **Hilton Euphoria Hotel** (hilton-euphoria-hotel-egbeda): New. NAME CAUTION: no evidence of Hilton Hotels & Resorts affiliation - never imply brand membership. CrystalBeds Junior Suite ₦56,925 current; official site publishes no rates. 3-star claim only, starsConfirmed false. A Next Level Hotel listing shares the address - possible former name, verify at claim. Stand-in image needed.
+- **KingsCelia Hotel & Suites** (kingscelia-hotel-suites-yaba): New. Official Standard ₦40,000 paid at check-in; check-in/out 12:00/12:00 official. 3-star claim only, starsConfirmed false. Official image verified HTTP 200 image/webp 14 Dec 2026.
+- **Class Suites Ogudu** (class-suites-ogudu-ojota): New. Plistbooking Executive calendar ₦22,800 Dec 2026. Official chain site confirms Ogudu branch; gallery images not branch-labelled so stand-in image needed. Distinct from class-apartments-opebi-ikeja already listed.
+- **Nimbus Nook Apartments** (nimbus-nook-apartments-ikeja-gra): Official site prices Alpha from ₦170,000, Charlie ₦200,000, Bravo ₦220,000 (14 Dec 2026); Daily Post 14 Jul 2025 corroborates identity/facilities; City Spaces ₦220,000 matches Bravo. Official site says 24-hour check-in but no check-in/out times, so times omitted. Capacity conflict: aggregator/guide said 6, official says 4 - use 4. Image official, curl 200 image/jpeg.
+- **Pearls End Apartments** (pearls-end-apartments-oniru): Official guide 7 Sep 2026 prices; later official guide Nov 2026 confirms operation. NPC Dec 2026 agent listings for named suites Phantom Moss/Ocean Breeze ₦105,000-₦107,825 (caution ₦50,000 on one) above official ~₦90,000 - agent/December markup, re-confirm ₦60,000 floor. 'Pelsand' NPC branding unproven. Do not publish booking@cozystay.com/NY footer template details or second footer phone without confirmation. Image official curl 200 (browser UA needed).
+- **T.W Residence** (tw-residence-surulere): Official site + NPC listing 19 Nov 2026 both ₦230,000/day. Caution conflict: official ₦150,000 vs NPC ₦100,000 - use official. Official schema price range ₦180,000-₦250,000 vs visible from ₦230,000 - use visible. No house number verified. Not Abuja Tw-Residence. Image official curl 200 image/jpeg.
+- **Debra's Suites** (debras-suites-badagry): Official booktala.com lists same 4 units/codes and fees; operator marketplace ads (updated ~early Dec 2026) quote ₦50,000/₦100,000 - price source is operator-placed, identity/facilities corroborated officially. Marketplace address No.1 Owolabani St, Agric Road unverified as property address; official footer Akoka address is operator office, do not publish as property. Image official curl 200 image/png.
+- **Citiscape Apartment** (citiscape-apartment-opebi-ikeja): Batch-10 hold lifted: PlistBooking Dec 2026/Jan 2027 calendar ₦90,000/night studio, but same page price panel ₦93,150 - possible fees/markup, flag. Official site confirms identity/facilities/contacts; BookHotels corroborates address. Aggregator check-in/out conflict, omitted. No official image safely verified (batch-10 stock-image warning) - stand-in needed.
+- **Diolux Serviced Apartments** (diolux-serviced-apartments-sangotedo): NPC page crawled 14 Dec 2026 ₦85,000/day (two units); Google Hotels/Booking-sourced entity and Tripadvisor list corroborate identity/facilities. Ignore ₦330,000/week and garbled ₦1,200,000/day monthly-format figure. Agent contact not official. Aggregator check-in/out omitted. No official image - stand-in.
+- **Cozy Court Apartments** (cozy-court-apartments-ogba-ikeja): NPC Ogba listings + BHR Hotel 2026 Ikeja guide both ₦75,000; BHR may derive from NPC, independence moderate. No official site/contacts/image - guide phone not published as official. Similar ₦120,000 listing may be same/similar unit, do not merge. Stand-in image.
+- **The Residences @ Festac** (the-residences-festac): NPC Festac page 14 Dec 2026 multiple agent quotes; BusinessDay/Wikipedia corroborate building history (UPDC redevelopment, 192 vs 196 unit conflict). Lowest ₦60,000 listing has bed-count inconsistency; ₦70,000/₦80,000 may be more reliable comparators. Individual agents, no central operator/contacts/image verified. Stand-in.
+- **Osborne Foreshore Estate** (osborne-foreshore-estate-ikoyi): NPC Ikoyi listings current 13 Dec 2026 (1-bed ₦110,000/day; estate average ₦280,000) + CW area guide + BuyRentLagos guide 7 Dec 2026 + LagosMove Ikoyi guide. ₦110,000 far below average - verify unit or consider ₦140,000 guide floor at claim. Many operators, no central contacts/image. Stand-in.
+- **1004 Estate** (1004-estate-victoria-island): NPC listings current 13 Dec 2026 ₦135,000 2-bed (caution ₦50,000) + CW VI guide + Airbnb unit corroboration. Dozens of landlords/agents, no single operator/contacts/image; aggregator check-in omitted. Stand-in.
+
 ## Batch log
 
 - **Batch 1** — 4 Dec 2026 — 10 hotels (above). Research: `docs/lagos-batch-1-research.md`.
@@ -456,3 +512,4 @@
 - **Batch 8** — 11 Dec 2026 — 15 hotels + 10 apartments (25 listings, rows 149–173 above). Research: `docs/lagos-batch-8-research.md`. Full daily batch verified this round; several earlier holds cleared (Best Western Plus Ambience — official naira tariff found; Serena, Suru Express Plus Ikorodu, Providha, La Vintage Apartelle). Best Western Plus Ambience is the only confirmed star rating in the batch (4-star). Stand-in images generated for 8 properties with no usable official photo; 17 official photos downloaded and hosted in-repo. No new `remotePatterns` hosts (cap 50, currently 39). Migrations 007 (batch 3), 008 (batch 4), 009 (batch 5), 010 (batch 6), 011 (batch 7) and 012 (batch 8) will ALL await manual Supabase SQL Editor runs once pushed — the DB still holds only 35 rows. Listed 15 Dec 2026 (batches 5–12 pushed together on Joel's go-ahead).
 - **Batch 9** — 12 Dec 2026 — 15 hotels + 10 apartments (25 listings, rows 174–198 above). Research: `docs/lagos-batch-9-research.md`. Full daily batch verified; 9 of 10 starting hotel candidates listed (City End Ikorodu held — no naira rate). No confirmed star rating in this batch. Stand-in images generated for 18 properties with no usable official photo; 7 official photos downloaded and hosted in-repo. No new `remotePatterns` hosts (cap 50, currently 39). Migrations 007 (batch 3), 008 (batch 4), 009 (batch 5), 010 (batch 6), 011 (batch 7), 012 (batch 8) and 013 (batch 9) will ALL await manual Supabase SQL Editor runs once pushed — the DB still holds only 35 rows. Listed 15 Dec 2026 (batches 5–12 pushed together on Joel's go-ahead).
 - **Batch 10** — 13 Dec 2026 — 15 hotels + 10 apartments (25 listings, rows 199–223 above). Research: `docs/lagos-batch-10-research.md`. Full daily batch verified; RingRuby branch confusion resolved (United Estate + Oduduwa Way listed as separate rows), Five Clover Inn Abijo and Somerset Surulere cleared, Epe covered (Ivy Hotel), Metropolis and IcEmpire Ogba holds lifted. No confirmed star rating in this batch. Stand-in images generated for 13 properties with no usable official photo; 12 official photos downloaded and hosted in-repo. No new `remotePatterns` hosts (cap 50, currently 39). Migrations 007 (batch 3) through 014 (batch 10) will ALL await manual Supabase SQL Editor runs once pushed — the DB still holds only 35 rows. Listed 15 Dec 2026 (batches 5–12 pushed together on Joel's go-ahead).
+- **Batch 11** — 14 Dec 2026 — 15 hotels + 10 apartments (25 listings, rows 224–248 above). Research: `docs/lagos-batch-11-research.md`. Badagry covered (Rollykings, Debra's Suites); Agege, Festac, Ikotun, Oshodi-Isolo, Egbeda, Ogudu added. No confirmed star rating. Stand-in images generated for 17 properties with no usable official photo; 8 official photos downloaded and hosted in-repo. No new `remotePatterns` hosts. Migrations 007–015 will ALL await manual Supabase SQL Editor runs once pushed — DB still 35 rows. Listed 15 Dec 2026 (batches 5–12 pushed together on Joel's go-ahead).
