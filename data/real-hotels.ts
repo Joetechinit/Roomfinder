@@ -7254,6 +7254,1504 @@ export const realHotels: Hotel[] = [
     ],
   },
 
+{
+    id: 1124,
+    slug: "george-residence-tlc",
+    name: "George Residence TLC",
+    city: "Lagos",
+    area: "Lekki Phase 1",
+    address: "The Providence Street, Lekki Phase 1, Lagos 106104",
+    stars: 3,
+    starsConfirmed: false,
+    rating: 0,
+    reviewsCount: 0,
+    pricePerNight: 90000,
+    image: "/images/hotels/george-residence-tlc.jpg",
+    type: "Boutique",
+    facilities: ["Restaurant", "Swimming pool", "Event centre"],
+    description:
+      "A compact 19-room hotel on The Providence Street in Lekki Phase 1, run by the George Residence group. Breakfast is available as an add-on, and the hotel pairs a restaurant and a pool with an event centre for small gatherings. It is a hotel in its own right — separate from the group's serviced apartments in Parkview, Ikoyi, and from its Lekki apartments on Admiralty Road.",
+    verificationStatus: "unclaimed",
+    hotelId: "HTL-9T44PJ",
+    website: "https://georgeresidence.com/",
+    checkIn: "2:00 PM",
+    checkOut: "12:00 PM",
+    metaTitle: "George Residence TLC, Lekki Phase 1, Lagos",
+    metaDescription:
+      "Nineteen-room boutique hotel in Lekki Phase 1 with a restaurant, pool and event centre, from ₦90,000 a night.",
+    priceNote: PRICE_NOTE,
+    guide: [
+      {
+        heading: "Where it is",
+        paragraphs: [
+          "On The Providence Street, a residential street in Lekki Phase 1 (postcode 106104), close to Admiralty Way and the Lekki waterfront. The area is quiet and residential, with restaurants, cafes and shops a short drive away.",
+        ],
+      },
+      {
+        heading: "Rooms & living space",
+        paragraphs: [
+          "Nineteen rooms across Executive and Deluxe categories. The hotel opened in 2025 and keeps its room count small, so the stay feels more personal than a large chain property.",
+        ],
+      },
+      {
+        heading: "Eating & drinking",
+        paragraphs: [
+          "A restaurant serves guests on site, and breakfast is available as an add-on to the room-only rate. Lekki Phase 1's restaurants and cafes are nearby for eating out.",
+        ],
+      },
+      {
+        heading: "Facilities & good to know",
+        paragraphs: [
+          "A swimming pool and an event centre are on site. Check-in is from 2 PM and check-out is at noon. The hotel is part of the George Residence group but is a separate property from the group's Parkview serviced apartments in Ikoyi.",
+        ],
+      },
+    ],
+  },
+  {
+    id: 1125,
+    slug: "kilo-royal-hotel",
+    name: "Kilo Royal Hotel",
+    city: "Lagos",
+    area: "Surulere",
+    address: "16 Adeniyi Adefioye Street, Kilo Bus Stop, Surulere, Lagos 101241",
+    stars: 2,
+    starsConfirmed: false,
+    rating: 0,
+    reviewsCount: 0,
+    pricePerNight: 28000,
+    image: "/images/hotels/kilo-royal-hotel.jpg",
+    type: "Budget",
+    facilities: [
+      "Restaurant",
+      "Bar/Lounge",
+      "24-hour front desk",
+      "Dry cleaning/Laundry",
+      "Free self parking",
+      "Designated smoking areas",
+    ],
+    description:
+      "An affordable 53-room hotel on Adeniyi Adefioye Street in Surulere, a short walk from the Kilo bus stop. It keeps things simple — a restaurant, a bar and a round-the-clock front desk, with laundry and free parking for guests. One of the cheapest verified stays on the Lagos mainland.",
+    verificationStatus: "unclaimed",
+    hotelId: "HTL-0TSGX8",
+    website: "https://kiloroyalhotel.com/",
+    metaTitle: "Kilo Royal Hotel, Surulere, Lagos",
+    metaDescription:
+      "Budget 53-room hotel in Surulere with a restaurant, bar and 24-hour front desk, from ₦28,000 a night.",
+    priceNote: PRICE_NOTE,
+    guide: [
+      {
+        heading: "Where it is",
+        paragraphs: [
+          "On Adeniyi Adefioye Street by the Kilo bus stop in Surulere (postcode 101241), in a busy mainland neighbourhood with markets, eateries and bus routes close by.",
+        ],
+      },
+      {
+        heading: "Rooms & living space",
+        paragraphs: [
+          "Fifty-three guestrooms, kept simple and functional. The hotel is aimed at travellers who want a cheap mainland base rather than frills.",
+        ],
+      },
+      {
+        heading: "Eating & drinking",
+        paragraphs: [
+          "A restaurant and a bar/lounge serve guests on site. Surulere's street food and local restaurants are within walking distance.",
+        ],
+      },
+      {
+        heading: "Facilities & good to know",
+        paragraphs: [
+          "A 24-hour front desk, dry cleaning and laundry, free self parking and designated smoking areas. No check-in or check-out times are confirmed on an official site, so confirm them with the hotel before arriving.",
+        ],
+      },
+    ],
+  },
+  {
+    id: 1126,
+    slug: "presken-hotels-kone-place",
+    name: "Presken Hotels @Kone Place",
+    city: "Lagos",
+    area: "Opebi, Ikeja",
+    address: "23 Sogunle Street, off Mobolaji Bank Anthony Way, Opebi, Ikeja 101233",
+    stars: 0,
+    starsConfirmed: false,
+    rating: 0,
+    reviewsCount: 0,
+    pricePerNight: 54000,
+    image: "/images/hotels/presken-hotels-kone-place.jpg",
+    type: "Boutique",
+    facilities: [],
+    description:
+      "A Presken branch on Sogunle Street in Opebi, just off Mobolaji Bank Anthony Way in Ikeja. Rooms come in Executive, Executive Royal and Supreme Royal categories. Like every Presken branch it is listed on its own, at its own address — separate from the group's Alade, Airport Road, White House, Freedom Way, Residence, GRA, Ikoyi and Signature branches.",
+    verificationStatus: "unclaimed",
+    hotelId: "HTL-IK28D6",
+    website: "https://preskenhotels.com/",
+    metaTitle: "Presken Hotels @Kone Place, Opebi, Ikeja",
+    metaDescription:
+      "Presken branch in Opebi, Ikeja, with Executive and Supreme Royal rooms, from ₦54,000 a night.",
+    priceNote: PRICE_NOTE,
+    guide: [
+      {
+        heading: "Where it is",
+        paragraphs: [
+          "On Sogunle Street off Mobolaji Bank Anthony Way in Opebi, Ikeja (postcode 101233), close to the airport road and the Ikeja business district.",
+        ],
+      },
+      {
+        heading: "Rooms & living space",
+        paragraphs: [
+          "Rooms in Executive, Executive Royal and Supreme Royal categories. The branch is one of Presken's newer Ikeja locations.",
+        ],
+      },
+      {
+        heading: "Eating & drinking",
+        paragraphs: [
+          "No restaurant or bar is confirmed for this branch, so none is promised here. Opebi and the Allen Avenue area have restaurants and cafes a short drive away.",
+        ],
+      },
+      {
+        heading: "Facilities & good to know",
+        paragraphs: [
+          "No facilities are confirmed for this branch at present — the Presken website was not returning rates or photos when checked in December 2026. Confirm what is on offer with the hotel before booking; the branch's details will be completed when its owner claims the listing.",
+        ],
+      },
+    ],
+  },
+  {
+    id: 1127,
+    slug: "benestar-suites",
+    name: "Benestar Suites",
+    city: "Lagos",
+    area: "Surulere",
+    address: "34 Tafawa Balewa Crescent, off Adeniran Ogunsanya Street, Surulere, Lagos 101241",
+    stars: 3,
+    starsConfirmed: false,
+    rating: 0,
+    reviewsCount: 0,
+    pricePerNight: 30000,
+    image: "/images/hotels/benestar-suites.jpg",
+    type: "Budget",
+    facilities: [
+      "Restaurant",
+      "24-hour bar",
+      "Terrace",
+      "Free Wi-Fi",
+      "Free parking",
+      "Room service",
+      "Dry cleaning/Laundry",
+      "Luggage storage",
+    ],
+    description:
+      "A small 12-room suites hotel on Tafawa Balewa Crescent in Surulere, a short walk from Adeniran Ogunsanya Street. A restaurant and a 24-hour bar sit alongside the basics — free Wi-Fi, free parking and room service — at a budget price. Sources disagree on the rate (from ₦30,000 to ₦45,000), so confirm the current price with the hotel.",
+    verificationStatus: "unclaimed",
+    hotelId: "HTL-9EP3GV",
+    phone: "+234 701 457 5375",
+    website: "https://benestarsuites.com.ng/",
+    metaTitle: "Benestar Suites, Surulere, Lagos",
+    metaDescription:
+      "Twelve-room budget suites hotel in Surulere with a restaurant, 24-hour bar and free Wi-Fi, from ₦30,000 a night.",
+    priceNote: PRICE_NOTE,
+    guide: [
+      {
+        heading: "Where it is",
+        paragraphs: [
+          "On Tafawa Balewa Crescent, just off Adeniran Ogunsanya Street in Surulere (postcode 101241), in a busy mainland neighbourhood with shops, markets and bus routes nearby.",
+        ],
+      },
+      {
+        heading: "Rooms & living space",
+        paragraphs: [
+          "Twelve air-conditioned guestrooms. The hotel is small and straightforward, aimed at travellers who want a comfortable mainland base without paying Victoria Island prices.",
+        ],
+      },
+      {
+        heading: "Eating & drinking",
+        paragraphs: [
+          "A restaurant and a 24-hour bar serve guests on site, with room service available. Surulere's local restaurants and street food are close by.",
+        ],
+      },
+      {
+        heading: "Facilities & good to know",
+        paragraphs: [
+          "A terrace, free Wi-Fi and free parking, dry cleaning and laundry, luggage storage and room service. No pool is confirmed for this property — an Agoda listing that mentions a pool belongs to an adjacent property, so it is not listed here.",
+        ],
+      },
+    ],
+  },
+  {
+    id: 1128,
+    slug: "the-safron-hotel-ikeja",
+    name: "The Safron Hotel Ikeja",
+    city: "Lagos",
+    area: "Ikeja GRA",
+    address: "57 Joel Ogunnaike Street, GRA Ikeja, Lagos",
+    stars: 0,
+    starsConfirmed: false,
+    rating: 0,
+    reviewsCount: 0,
+    pricePerNight: 105000,
+    image: "/images/hotels/the-safron-hotel-ikeja.jpg",
+    type: "Luxury",
+    facilities: [
+      "Outdoor pool",
+      "Gym",
+      "Full-service spa",
+      "2 restaurants",
+      "2 bars",
+      "Rooftop terrace",
+      "Free parking",
+      "Free Wi-Fi",
+      "24-hour front desk",
+      "Airport shuttle",
+      "Banquet hall",
+    ],
+    description:
+      "A full-service hotel on Joel Ogunnaike Street in Ikeja GRA, run under the BON Hotels brand. It is one of the better-equipped GRA options, with a pool, spa and gym, two restaurants, two bars and a rooftop terrace, plus an airport shuttle. It opened in May 2021 with 54 rooms. Rates vary widely across sources (from ₦105,000 to around ₦205,000), so confirm the current price before booking.",
+    verificationStatus: "unclaimed",
+    hotelId: "HTL-Y4AYYU",
+    phone: "+234 906 649 8862",
+    website: "https://www.thesafronhotel.com/",
+    metaTitle: "The Safron Hotel Ikeja, Ikeja GRA, Lagos",
+    metaDescription:
+      "Full-service BON hotel in Ikeja GRA with a pool, spa, gym and rooftop terrace, from ₦105,000 a night.",
+    priceNote: PRICE_NOTE,
+    guide: [
+      {
+        heading: "Where it is",
+        paragraphs: [
+          "On Joel Ogunnaike Street in GRA Ikeja, a quiet, leafy government-residential-area street a few minutes from Murtala Muhammed International Airport.",
+        ],
+      },
+      {
+        heading: "Rooms & living space",
+        paragraphs: [
+          "Fifty-four rooms, opened in May 2021. The hotel is run under the BON Hotels brand, one of the larger GRA properties, with room categories running up to suites.",
+        ],
+      },
+      {
+        heading: "Eating & drinking",
+        paragraphs: [
+          "Two restaurants and two bars serve guests on site, alongside a rooftop terrace. Ikeja GRA has further restaurants and cafes a short drive away.",
+        ],
+      },
+      {
+        heading: "Facilities & good to know",
+        paragraphs: [
+          "An outdoor pool, gym and full-service spa, a banquet hall, free parking and free Wi-Fi, a 24-hour front desk and an airport shuttle (charged per vehicle). No check-in or check-out times are confirmed on an official site.",
+        ],
+      },
+    ],
+  },
+  {
+    id: 1129,
+    slug: "suru-express-plus-gra-ikeja",
+    name: "Suru Express Plus GRA Ikeja",
+    city: "Lagos",
+    area: "Ikeja GRA",
+    address: "49A Joel Ogunnaike Street, GRA Ikeja, Lagos 100271",
+    stars: 0,
+    starsConfirmed: false,
+    rating: 0,
+    reviewsCount: 0,
+    pricePerNight: 40000,
+    image: "/images/hotels/suru-express-plus-gra-ikeja.jpg",
+    type: "Budget",
+    facilities: [
+      "Air-conditioning",
+      "Fridge",
+      "Internet",
+      "Reading table",
+      "Room service",
+      "Safes",
+      "Ironing boards",
+    ],
+    description:
+      "The GRA branch of the Suru Express chain, on Joel Ogunnaike Street in Ikeja GRA. A straightforward 32-room hotel aimed at business and airport travellers, with room service and in-room safes and fridges. It is a separate property from Suru Express Surulere (now BeeSprings Hotel) and from Suru Express Plus Ikorodu.",
+    verificationStatus: "unclaimed",
+    hotelId: "HTL-1R0UZC",
+    phone: "+234 703 398 8703",
+    website: "https://www.suruexpress.com/",
+    metaTitle: "Suru Express Plus GRA Ikeja, Ikeja GRA, Lagos",
+    metaDescription:
+      "Thirty-two-room business hotel in Ikeja GRA with room service and in-room safes, from ₦40,000 a night.",
+    priceNote: PRICE_NOTE,
+    guide: [
+      {
+        heading: "Where it is",
+        paragraphs: [
+          "On Joel Ogunnaike Street in GRA Ikeja (postcode 100271), a few minutes from the airport and the Ikeja business district, on the same street as The Safron Hotel and Shoregate Hotels.",
+        ],
+      },
+      {
+        heading: "Rooms & living space",
+        paragraphs: [
+          "Thirty-two rooms in Suite, Deluxe, Standard and Express Gold categories, each with air-conditioning, a fridge, a safe and an ironing board.",
+        ],
+      },
+      {
+        heading: "Eating & drinking",
+        paragraphs: [
+          "Room service is available for guests. No restaurant is confirmed for this branch, so none is promised here; Ikeja GRA has restaurants and cafes nearby.",
+        ],
+      },
+      {
+        heading: "Facilities & good to know",
+        paragraphs: [
+          "In-room safes, fridges, internet and reading tables, with room service and ironing boards. The GRA branch page carries no room photos, so the listing photo is a stand-in until the owner supplies a real one.",
+        ],
+      },
+    ],
+  },
+  {
+    id: 1130,
+    slug: "caritas-inn-yaba",
+    name: "Caritas Inn, Yaba",
+    city: "Lagos",
+    area: "Yaba",
+    address: "336 Herbert Macaulay Way, Onike, Yaba, Lagos",
+    stars: 3,
+    starsConfirmed: false,
+    rating: 0,
+    reviewsCount: 0,
+    pricePerNight: 52000,
+    image: "/images/hotels/caritas-inn-yaba.jpg",
+    type: "Budget",
+    facilities: [
+      "Restaurant",
+      "Bar/Lounge",
+      "Free Wi-Fi",
+      "Concierge",
+      "Dry cleaning/Laundry",
+      "24-hour front desk",
+      "Desks",
+      "Electric kettles",
+      "Rainfall showers",
+    ],
+    description:
+      "A 52-room hotel on Herbert Macaulay Way in Onike, Yaba, part of the Five Clover Hotel Group. It serves the Yaba and Sabo area with a restaurant and bar, concierge and laundry, and rooms fitted with desks and kettles for longer stays.",
+    verificationStatus: "unclaimed",
+    hotelId: "HTL-WYOMH4",
+    website: "http://yaba.caritasinn.com/",
+    metaTitle: "Caritas Inn, Yaba, Lagos",
+    metaDescription:
+      "Fifty-two-room hotel in Yaba with a restaurant, bar and concierge, from ₦52,000 a night.",
+    priceNote: PRICE_NOTE,
+    guide: [
+      {
+        heading: "Where it is",
+        paragraphs: [
+          "On Herbert Macaulay Way in Onike, Yaba, one of the main roads through the Yaba and Sabo area, close to the University of Lagos and the Yaba tech cluster.",
+        ],
+      },
+      {
+        heading: "Rooms & living space",
+        paragraphs: [
+          "Fifty-two air-conditioned rooms, fitted with desks, electric kettles and rainfall showers. The hotel is set up for longer stays as well as short ones.",
+        ],
+      },
+      {
+        heading: "Eating & drinking",
+        paragraphs: [
+          "A restaurant and a bar/lounge serve guests on site. Yaba's eateries and the Sabo food spots are close by.",
+        ],
+      },
+      {
+        heading: "Facilities & good to know",
+        paragraphs: [
+          "Free Wi-Fi, a concierge, dry cleaning and laundry, and a 24-hour front desk. Check-in and check-out times are not confirmed for the Yaba branch — times published for a possible second Caritas branch in Igbobi have not been attributed here, so confirm them with the hotel.",
+        ],
+      },
+    ],
+  },
+  {
+    id: 1131,
+    slug: "vintano-hotel",
+    name: "Vintano Hotel",
+    city: "Lagos",
+    area: "Lekki Phase 1",
+    address: "5 Kayode Animashaun Street, Lekki Phase 1, Lagos 105102",
+    stars: 4,
+    starsConfirmed: false,
+    rating: 0,
+    reviewsCount: 0,
+    pricePerNight: 198000,
+    image: "/images/hotels/vintano-hotel.jpg",
+    type: "Luxury",
+    facilities: [
+      "Spa",
+      "Outdoor pool",
+      "Rooftop pool",
+      "Restaurant",
+      "Bar",
+      "Free Wi-Fi",
+      "Free breakfast",
+      "Free parking",
+      "Gym",
+      "Steam room",
+      "Banquet hall",
+      "Rooftop lounge",
+      "Private cinema",
+    ],
+    description:
+      "A modern luxury hotel on Kayode Animashaun Street in Lekki Phase 1, opened in 2023. It leans on leisure — a rooftop lounge and pool, a spa, a gym and a private cinema — alongside a restaurant and an executive lounge, with round-the-clock resident services. Star ratings disagree across sources (four or five stars), so none is shown.",
+    verificationStatus: "unclaimed",
+    hotelId: "HTL-RWGQJ2",
+    phone: "+234 813 508 3826",
+    email: "reservations@vintanohotel.com",
+    website: "https://vintanohotel.com/",
+    metaTitle: "Vintano Hotel, Lekki Phase 1, Lagos",
+    metaDescription:
+      "Modern luxury hotel in Lekki Phase 1 with a rooftop pool, spa, gym and private cinema, from ₦198,000 a night.",
+    priceNote: PRICE_NOTE,
+    guide: [
+      {
+        heading: "Where it is",
+        paragraphs: [
+          "On Kayode Animashaun Street in Lekki Phase 1 (postcode 105102), a residential street close to Admiralty Way and the Lekki waterfront.",
+        ],
+      },
+      {
+        heading: "Rooms & living space",
+        paragraphs: [
+          "Rooms in Vintano Classic, Twin, Mini Executive and Executive categories. The hotel opened in 2023 and is one of the newer luxury options in Lekki Phase 1.",
+        ],
+      },
+      {
+        heading: "Eating & drinking",
+        paragraphs: [
+          "A restaurant and a bar serve guests on site, with free breakfast included. The rooftop lounge and the double-storey loft lounge are the social centrepieces.",
+        ],
+      },
+      {
+        heading: "Facilities & good to know",
+        paragraphs: [
+          "A spa, outdoor and rooftop pools, a gym with Technogym equipment, a steam room, a banquet hall and a private cinema, with a 24/7 resident services team. Free Wi-Fi and free parking are included. Check-in and check-out times are not confirmed on the official site.",
+        ],
+      },
+    ],
+  },
+  {
+    id: 1132,
+    slug: "vintage-suites-surulere",
+    name: "Vintage Suites",
+    city: "Lagos",
+    area: "Surulere",
+    address: "15C Akinhanmi Street, off Funsho Williams Avenue, by FO Filling Station, Surulere, Lagos 101241",
+    stars: 0,
+    starsConfirmed: false,
+    rating: 0,
+    reviewsCount: 0,
+    pricePerNight: 25000,
+    image: "/images/hotels/vintage-suites-surulere.jpg",
+    type: "Budget",
+    facilities: ["24-hour front desk", "Security gate"],
+    description:
+      "A budget suites hotel on Akinhanmi Street in Surulere, off Funsho Williams Avenue. Small and simple, with a 24-hour front desk and a security gate, aimed at travellers who want a cheap base on the mainland.",
+    verificationStatus: "unclaimed",
+    hotelId: "HTL-BZ4103",
+    metaTitle: "Vintage Suites, Surulere, Lagos",
+    metaDescription:
+      "Budget suites hotel in Surulere with a 24-hour front desk, from ₦25,000 a night.",
+    priceNote: PRICE_NOTE,
+    guide: [
+      {
+        heading: "Where it is",
+        paragraphs: [
+          "On Akinhanmi Street off Funsho Williams Avenue in Surulere (postcode 101241), by the FO filling station, in a busy mainland neighbourhood.",
+        ],
+      },
+      {
+        heading: "Rooms & living space",
+        paragraphs: [
+          "Suites kept simple and affordable. The hotel is a cheap mainland base rather than a full-service stay.",
+        ],
+      },
+      {
+        heading: "Eating & drinking",
+        paragraphs: [
+          "No restaurant is confirmed for this property, so none is promised here. Surulere's local restaurants and street food are nearby.",
+        ],
+      },
+      {
+        heading: "Facilities & good to know",
+        paragraphs: [
+          "A 24-hour front desk and a security gate. No other facilities are confirmed for this property at present; the listing will be completed when its owner claims it.",
+        ],
+      },
+    ],
+  },
+  {
+    id: 1133,
+    slug: "bvk-hotel-suites-surulere",
+    name: "BVK Hotel & Suites",
+    city: "Lagos",
+    area: "Surulere",
+    address: "2 Okanlawon Ajayi Street, Surulere, Lagos",
+    stars: 3,
+    starsConfirmed: false,
+    rating: 0,
+    reviewsCount: 0,
+    pricePerNight: 23000,
+    image: "/images/hotels/bvk-hotel-suites-surulere.jpg",
+    type: "Budget",
+    facilities: [
+      "Restaurant",
+      "Bar/Lounge",
+      "Free Wi-Fi",
+      "Free self parking",
+      "24-hour front desk",
+      "Laundry",
+      "Room service",
+      "Minibars",
+      "Safes",
+      "Desks",
+      "Rainfall showers",
+    ],
+    description:
+      "A 29-room budget hotel in Surulere with a restaurant and bar, free Wi-Fi and parking, and rooms fitted with minibars, safes and rainfall showers. One of the cheapest verified options in this batch.",
+    verificationStatus: "unclaimed",
+    hotelId: "HTL-MLBIJ5",
+    phone: "+234 901 785 2117",
+    website: "https://www.bvkhotels.com.ng/",
+    metaTitle: "BVK Hotel & Suites, Surulere, Lagos",
+    metaDescription:
+      "Twenty-nine-room budget hotel in Surulere with a restaurant, bar and free Wi-Fi, from ₦23,000 a night.",
+    priceNote: PRICE_NOTE,
+    guide: [
+      {
+        heading: "Where it is",
+        paragraphs: [
+          "On Okanlawon Ajayi Street in Surulere, in a residential mainland neighbourhood with local shops, eateries and bus routes close by.",
+        ],
+      },
+      {
+        heading: "Rooms & living space",
+        paragraphs: [
+          "Twenty-nine air-conditioned rooms, fitted with minibars, safes, desks and rainfall showers. Room service runs on limited hours.",
+        ],
+      },
+      {
+        heading: "Eating & drinking",
+        paragraphs: [
+          "A restaurant and a bar/lounge serve guests on site, with room service available. Surulere's local restaurants are nearby for eating out.",
+        ],
+      },
+      {
+        heading: "Facilities & good to know",
+        paragraphs: [
+          "Free Wi-Fi and free self parking, a 24-hour front desk, laundry and room service. No check-in or check-out times are confirmed on an official site.",
+        ],
+      },
+    ],
+  },
+  {
+    id: 1134,
+    slug: "golden-tulip-lekki",
+    name: "Golden Tulip Lekki",
+    city: "Lagos",
+    area: "Lekki Phase 1",
+    address: "18 Obafemi Anibaba Street, off Admiralty Way, Lekki Phase 1, Lagos 105102",
+    stars: 3,
+    starsConfirmed: false,
+    rating: 0,
+    reviewsCount: 0,
+    pricePerNight: 170000,
+    image: "/images/hotels/golden-tulip-lekki.jpg",
+    type: "Boutique",
+    facilities: [
+      "Outdoor pool",
+      "Restaurant",
+      "Bar",
+      "24-hour front desk",
+      "Free parking",
+      "Dry cleaning",
+    ],
+    description:
+      "A 32-room hotel on Obafemi Anibaba Street, just off Admiralty Way in Lekki Phase 1, operated by Sunflower Hospitality. It offers a pool, restaurant and bar on a quiet residential street a short walk from the Lekki waterfront. It is a different property from Festival Hotel (formerly Golden Tulip Festac) and from Airport Golden Tulip Hotel. Sources disagree on the rate (from ₦170,000 to ₦260,000 across room categories), so confirm the current price.",
+    verificationStatus: "unclaimed",
+    hotelId: "HTL-RG5HUD",
+    phone: "+234 913 777 7778",
+    website: "https://www.sunflowerhospitality.com.ng/properties/golden-tulip-lekki",
+    metaTitle: "Golden Tulip Lekki, Lekki Phase 1, Lagos",
+    metaDescription:
+      "Thirty-two-room hotel in Lekki Phase 1 with a pool, restaurant and bar, from ₦170,000 a night.",
+    priceNote: PRICE_NOTE,
+    guide: [
+      {
+        heading: "Where it is",
+        paragraphs: [
+          "On Obafemi Anibaba Street, just off Admiralty Way in Lekki Phase 1 (postcode 105102), a quiet residential street a short walk from the Lekki waterfront.",
+        ],
+      },
+      {
+        heading: "Rooms & living space",
+        paragraphs: [
+          "Thirty-two rooms. The hotel is operated by Sunflower Hospitality, which runs several Golden Tulip properties — this Lekki one is listed on its own, at its own address.",
+        ],
+      },
+      {
+        heading: "Eating & drinking",
+        paragraphs: [
+          "A restaurant and a bar serve guests on site. Admiralty Way and the Lekki waterfront have further restaurants and cafes nearby.",
+        ],
+      },
+      {
+        heading: "Facilities & good to know",
+        paragraphs: [
+          "An outdoor pool, a 24-hour front desk, free parking and dry cleaning. Check-in and check-out times are not confirmed on the official site, so confirm them with the hotel before arriving.",
+        ],
+      },
+    ],
+  },
+  {
+    id: 1135,
+    slug: "airport-golden-tulip-hotel",
+    name: "Airport Golden Tulip Hotel",
+    city: "Lagos",
+    area: "Ajao Estate",
+    address: "40–42 Murtala Muhammed International Airport Road, Ajao Estate, Ikeja, Lagos 102214",
+    stars: 3,
+    starsConfirmed: false,
+    rating: 0,
+    reviewsCount: 0,
+    pricePerNight: 80000,
+    image: "/images/hotels/airport-golden-tulip-hotel.jpg",
+    type: "Boutique",
+    facilities: [
+      "Outdoor pool",
+      "Spa",
+      "Fitness centre",
+      "Restaurant",
+      "2 bars",
+      "Free buffet breakfast",
+      "Free Wi-Fi",
+      "Free parking",
+      "Room service",
+      "Airport shuttle",
+      "Rooftop hall",
+    ],
+    description:
+      "A 73-room hotel on the airport road in Ajao Estate, Ikeja, built for stopovers at Murtala Muhammed International Airport. It has a pool, spa and gym, two bars, a free buffet breakfast and a paid airport shuttle, plus a rooftop hall for events. A different property from Golden Tulip Lekki and from Festival Hotel (formerly Golden Tulip Festac).",
+    verificationStatus: "unclaimed",
+    hotelId: "HTL-4D6FNV",
+    phone: "+234 815 700 3333",
+    website: "https://www.airportgoldentuliphotel.com/",
+    metaTitle: "Airport Golden Tulip Hotel, Ajao Estate, Lagos",
+    metaDescription:
+      "Seventy-three-room stopover hotel by the airport with a pool, spa and free breakfast, from ₦80,000 a night.",
+    priceNote: PRICE_NOTE,
+    guide: [
+      {
+        heading: "Where it is",
+        paragraphs: [
+          "On Murtala Muhammed International Airport Road in Ajao Estate, Ikeja (postcode 102214), opposite the Ibis hotel, minutes from the international airport terminals.",
+        ],
+      },
+      {
+        heading: "Rooms & living space",
+        paragraphs: [
+          "Seventy-three rooms. The hotel is built for stopovers: the from-price is the weekend Deluxe rate, with higher midweek rates, so check the rate for your dates.",
+        ],
+      },
+      {
+        heading: "Eating & drinking",
+        paragraphs: [
+          "A restaurant and two bars serve guests on site, with a free buffet breakfast included. The airport area has further eating options a short drive away.",
+        ],
+      },
+      {
+        heading: "Facilities & good to know",
+        paragraphs: [
+          "An outdoor pool, spa and fitness centre, room service, free Wi-Fi and free parking, an airport shuttle (charged extra) and a rooftop hall for events. Check-in and check-out times are not confirmed on the official site.",
+        ],
+      },
+    ],
+  },
+  {
+    id: 1136,
+    slug: "pishon-havilah-resorts-badagry",
+    name: "Pishon Havilah Resorts",
+    city: "Lagos",
+    area: "Badagry",
+    address: "Sea Beach, No. 1 Tosum Beach Road, Tosuvi Agonkekanmen, Agonrin, Badagry, Lagos",
+    stars: 0,
+    starsConfirmed: false,
+    rating: 0,
+    reviewsCount: 0,
+    pricePerNight: 60000,
+    image: "/images/hotels/pishon-havilah-resorts-badagry.jpg",
+    type: "Luxury",
+    facilities: [
+      "Beach access",
+      "Swimming pool",
+      "Restaurant",
+      "Bar & lounge",
+      "Night club",
+      "Games",
+      "Horse rides",
+      "Beach huts",
+      "Spa & wellness",
+      "Fitness centre",
+      "Banquet hall",
+      "Airport shuttle",
+      "Free Wi-Fi",
+      "Air conditioning",
+      "Laundry",
+      "Business centre",
+      "Elevator",
+      "Free parking",
+      "24-hour reception",
+      "Daily housekeeping",
+    ],
+    description:
+      "A beach resort on Tosum Beach Road in Badagry, with direct beach access and a full leisure set — pool, spa, fitness centre, night club, horse rides and beach huts — alongside a restaurant, bar and banquet hall. One of two verified Badagry properties in this batch, with 20 rooms across Classic, Deluxe, Executive and Signature categories.",
+    verificationStatus: "unclaimed",
+    hotelId: "HTL-9I2BPJ",
+    website: "https://havilahbeach.com/",
+    checkIn: "3:00 PM",
+    checkOut: "11:00 AM",
+    metaTitle: "Pishon Havilah Resorts, Badagry, Lagos",
+    metaDescription:
+      "Beach resort in Badagry with a pool, spa, night club and direct beach access, from ₦60,000 a night.",
+    priceNote: PRICE_NOTE,
+    guide: [
+      {
+        heading: "Where it is",
+        paragraphs: [
+          "On Tosum Beach Road at Sea Beach, Agonrin, Badagry, on the Lagos coast west of the city — a beach destination rather than a city stay, reached by the Badagry expressway.",
+        ],
+      },
+      {
+        heading: "Rooms & living space",
+        paragraphs: [
+          "Twenty rooms: five Classic, nine Deluxe, four Executive and two Signature Suites. Rates run from ₦60,000 for a Classic room to ₦150,000 for a Signature Suite, all published on the official site.",
+        ],
+      },
+      {
+        heading: "Eating & drinking",
+        paragraphs: [
+          "A restaurant and a bar and lounge serve guests on site, with a night club for evenings. Beach huts give a place to eat and relax right on the sand.",
+        ],
+      },
+      {
+        heading: "Facilities & good to know",
+        paragraphs: [
+          "Direct beach access, a swimming pool, spa and wellness, a fitness centre, games, horse rides, a banquet hall, an airport shuttle and a business centre, with free Wi-Fi, free parking, daily housekeeping and a 24-hour reception. Check-in is from 3 PM and check-out is by 11 AM.",
+        ],
+      },
+    ],
+  },
+  {
+    id: 1137,
+    slug: "rosh-beach-resort-badagry",
+    name: "Rosh Beach Resort",
+    city: "Lagos",
+    area: "Badagry",
+    address: "Sakpo, Badagry-Seme Expressway, Badagry, Lagos",
+    stars: 3,
+    starsConfirmed: false,
+    rating: 0,
+    reviewsCount: 0,
+    pricePerNight: 50000,
+    image: "/images/hotels/rosh-beach-resort-badagry.jpg",
+    type: "Luxury",
+    facilities: [
+      "Private pools",
+      "Private hot tubs",
+      "Balconies",
+      "Free Wi-Fi",
+      "Beachfront access",
+      "Coco Bar",
+      "Board games",
+      "Nightlife",
+      "Secure private party spaces",
+      "Restaurant",
+      "Bar",
+      "24-hour front desk",
+      "Free valet parking",
+      "Luggage storage",
+      "Free breakfast",
+      "Game room",
+      "Boutique",
+      "Horse riding",
+      "Nightclub",
+    ],
+    description:
+      "A beachfront resort on the Badagry-Seme Expressway, near Suntan Beach, mixing hotel cabins, short-let cabanas and tents. It is built for parties and family getaways — private pools and hot tubs, a Coco Bar, a game room, horse riding and a nightclub — with free breakfast and a 24-hour front desk. Not to be confused with Suntan Beach itself, a public beach rather than a hotel.",
+    verificationStatus: "unclaimed",
+    hotelId: "HTL-OI5HJ7",
+    phone: "+234 814 429 1514",
+    email: "info@roshbeachresort.com",
+    website: "https://roshbeachresort.com/",
+    metaTitle: "Rosh Beach Resort, Badagry, Lagos",
+    metaDescription:
+      "Beachfront resort in Badagry with private pools, a Coco Bar and a nightclub, from ₦50,000 a night.",
+    priceNote: PRICE_NOTE,
+    guide: [
+      {
+        heading: "Where it is",
+        paragraphs: [
+          "At Sakpo on the Badagry-Seme Expressway in Badagry (postcode 103101), near Suntan Beach on the Lagos coast — a beach destination west of the city.",
+        ],
+      },
+      {
+        heading: "Rooms & living space",
+        paragraphs: [
+          "Fifty guestrooms, alongside eight exclusive beachfront cabins, seven short-let cabanas and five tents. Standard rooms are the from-price; Deluxe Suites, Beachfront Villas and Executive Cottages cost more.",
+        ],
+      },
+      {
+        heading: "Eating & drinking",
+        paragraphs: [
+          "A restaurant and a bar serve guests on site, with the Coco Bar as the beachfront drinking spot, and free breakfast included.",
+        ],
+      },
+      {
+        heading: "Facilities & good to know",
+        paragraphs: [
+          "Private pools and hot tubs, balconies, beachfront access, a game room, a boutique, horse riding, a nightclub and secure private party spaces, with free Wi-Fi, free valet parking, luggage storage and a 24-hour front desk. Check-in and check-out times conflict across sources, so they are not stated here — confirm them with the resort.",
+        ],
+      },
+    ],
+  },
+  {
+    id: 1138,
+    slug: "shoregate-hotels",
+    name: "Shoregate Hotels",
+    city: "Lagos",
+    area: "Ikeja GRA",
+    address: "29 Joel Ogunnaike Street, GRA Ikeja, Lagos 101233",
+    stars: 4,
+    starsConfirmed: false,
+    rating: 0,
+    reviewsCount: 0,
+    pricePerNight: 140000,
+    image: "/images/hotels/shoregate-hotels.jpg",
+    type: "Luxury",
+    facilities: [
+      "Outdoor pool",
+      "Gym",
+      "Rooftop patio",
+      "Restaurant",
+      "Bar",
+      "Free Wi-Fi",
+      "Free parking",
+      "24-hour front desk",
+      "24-hour room service",
+      "Laundry/Dry cleaning",
+      "Meeting rooms",
+      "Business centre",
+      "Concierge",
+      "Luggage storage",
+    ],
+    description:
+      "A modern 76-room hotel on Joel Ogunnaike Street in Ikeja GRA, a few minutes from the airport. It is a full-service independent hotel — pool, gym, rooftop patio, restaurant and bar, with 24-hour room service and a business centre — and a strong alternative to the big chains on the same street. An older rate of ₦60,000–₦80,000 circulates from 2025; the current booking-calendar rate is used here, so confirm the price.",
+    verificationStatus: "unclaimed",
+    hotelId: "HTL-3MAOT5",
+    metaTitle: "Shoregate Hotels, Ikeja GRA, Lagos",
+    metaDescription:
+      "Seventy-six-room full-service hotel in Ikeja GRA with a pool, gym and rooftop patio, from ₦140,000 a night.",
+    priceNote: PRICE_NOTE,
+    guide: [
+      {
+        heading: "Where it is",
+        paragraphs: [
+          "On Joel Ogunnaike Street in GRA Ikeja (postcode 101233), a quiet, leafy street a few minutes from the airport, on the same street as The Safron Hotel and Suru Express Plus GRA.",
+        ],
+      },
+      {
+        heading: "Rooms & living space",
+        paragraphs: [
+          "Seventy-six rooms across six floors, in Superior, Deluxe, Executive, Twin Bed, Executive Suite, Diplomatic and Penthouse Suite categories.",
+        ],
+      },
+      {
+        heading: "Eating & drinking",
+        paragraphs: [
+          "A restaurant and a bar serve guests on site, with 24-hour room service. Ikeja GRA has further restaurants and cafes a short drive away.",
+        ],
+      },
+      {
+        heading: "Facilities & good to know",
+        paragraphs: [
+          "An outdoor pool, gym and rooftop patio, meeting rooms, a business centre, a concierge, luggage storage and laundry and dry cleaning, with free Wi-Fi and free parking. No official hotel website could be found, and no check-in or check-out times are confirmed — confirm them with the hotel.",
+        ],
+      },
+    ],
+  },
+  {
+    id: 1139,
+    slug: "george-residence-banana-island",
+    name: "George Residence Banana Island",
+    city: "Lagos",
+    area: "Banana Island",
+    address: "Banana Island Road, Ikoyi, Lagos",
+    stars: 0,
+    starsConfirmed: false,
+    rating: 0,
+    reviewsCount: 0,
+    pricePerNight: 250000,
+    image: "/images/hotels/george-residence-banana-island.jpg",
+    type: "Apartment",
+    facilities: [
+      "Private kitchen",
+      "High-speed WiFi",
+      "Backup power",
+      "24-hour security",
+      "Housekeeping",
+      "Swimming pool",
+      "Gym access",
+    ],
+    description:
+      "A serviced-apartment block on Banana Island Road offering two- and three-bedroom apartments and penthouse suites of 155–350 square metres, sleeping four to six guests. Named units include Ormonde, Clover, Burdock, Kava, Filbert and Rosewood I and II. It shares an operator with the listed George Residence serviced apartments in Parkview, Ikoyi, but it is a separate building at a separate address, with its own unit set. Minimum stay is one night.",
+    verificationStatus: "unclaimed",
+    hotelId: "HTL-NXBZSZ",
+    phone: "+234 907 788 9944",
+    email: "info@georgeresidence.com",
+    website: "https://georgeresidence.com/banana-island/",
+    checkIn: "3:00 PM",
+    checkOut: "12:00 PM",
+    metaTitle: "George Residence Banana Island, Ikoyi, Lagos",
+    metaDescription:
+      "Serviced two- and three-bedroom apartments on Banana Island with a pool and gym, from ₦250,000 a night.",
+    priceNote: PRICE_NOTE,
+    guide: [
+      {
+        heading: "Where it is",
+        paragraphs: [
+          "On Banana Island Road in Ikoyi, in one of Lagos's most exclusive residential neighbourhoods. The exact address is shared when a booking is confirmed.",
+        ],
+      },
+      {
+        heading: "Apartments & living space",
+        paragraphs: [
+          "Two- and three-bedroom apartments and penthouse suites of 155–350 square metres, sleeping four to six guests, each with a private kitchen. Named units include Ormonde, Clover, Burdock, Kava, Filbert and Rosewood I and II. Minimum stay is one night.",
+        ],
+      },
+      {
+        heading: "Eating & drinking",
+        paragraphs: [
+          "Every apartment has a private kitchen for self-catering. Banana Island and Ikoyi have restaurants and cafes a short drive away.",
+        ],
+      },
+      {
+        heading: "Facilities & good to know",
+        paragraphs: [
+          "High-speed WiFi, backup power, 24-hour security and housekeeping, with swimming pool and gym access for guests. Check-in is from 3 PM and check-out is at noon. The property shares an operator with George Residence in Parkview, Ikoyi, but is a separate building — the group's Lekki apartments are a different location again.",
+        ],
+      },
+    ],
+  },
+  {
+    id: 1140,
+    slug: "maries-court-ikeja-gra",
+    name: "Marie's Court",
+    city: "Lagos",
+    area: "Ikeja GRA",
+    address: "15/17 Reverend Ogunbiyi Street, Ikeja GRA, Lagos",
+    stars: 0,
+    starsConfirmed: false,
+    rating: 0,
+    reviewsCount: 0,
+    pricePerNight: 30000,
+    image: "/images/hotels/maries-court-ikeja-gra.jpg",
+    type: "Apartment",
+    facilities: [
+      "24-hour power",
+      "High-speed internet",
+      "Smart TV with Netflix",
+      "Housekeeping",
+      "Swimming pool",
+      "Washing machine",
+      "Secured estate",
+    ],
+    description:
+      "A serviced-apartment block in a secured estate in Ikeja GRA, run by Bellisconie Concept, with standard and executive studios and one- and two-bedroom apartments, all fully serviced. The lowest studio rate is used as the from-price; larger units cost more.",
+    verificationStatus: "unclaimed",
+    hotelId: "HTL-9UTBW8",
+    metaTitle: "Marie's Court, Ikeja GRA, Lagos",
+    metaDescription:
+      "Serviced studios and apartments in a secured Ikeja GRA estate, from ₦30,000 a night.",
+    priceNote: PRICE_NOTE,
+    guide: [
+      {
+        heading: "Where it is",
+        paragraphs: [
+          "On Reverend Ogunbiyi Street in Ikeja GRA, inside a secured estate, a few minutes from the airport and the Ikeja business district.",
+        ],
+      },
+      {
+        heading: "Apartments & living space",
+        paragraphs: [
+          "Standard and executive studios and one- and two-bedroom apartments, all fully serviced. The standard studio is the from-price; the executive one-bedroom runs to ₦90,000 and the two-bedroom to ₦150,000 a night.",
+        ],
+      },
+      {
+        heading: "Eating & drinking",
+        paragraphs: [
+          "No restaurant is confirmed for this property, so none is promised here. Ikeja GRA has restaurants and cafes a short drive away.",
+        ],
+      },
+      {
+        heading: "Facilities & good to know",
+        paragraphs: [
+          "Twenty-four-hour power, high-speed internet, Smart TVs with Netflix, housekeeping, a swimming pool and a washing machine, inside a secured estate. No check-in or check-out times are confirmed, and no official website or contact details were found — the listing will be completed when its owner claims it.",
+        ],
+      },
+    ],
+  },
+  {
+    id: 1141,
+    slug: "bluerock-residences-victoria-island",
+    name: "Bluerock Residences",
+    city: "Lagos",
+    area: "Victoria Island",
+    address: "64 Kofo Abayomi Street, Victoria Island, Lagos",
+    stars: 0,
+    starsConfirmed: false,
+    rating: 0,
+    reviewsCount: 0,
+    pricePerNight: 480000,
+    image: "/images/hotels/bluerock-residences-victoria-island.jpg",
+    type: "Apartment",
+    facilities: [
+      "Swimming pool",
+      "Restaurant",
+      "Lounge",
+      "Bar",
+      "Gym",
+      "Hotel-style reception",
+      "En-suite bathrooms",
+      "Free internal parking",
+      "Laundry",
+      "Air conditioning",
+    ],
+    description:
+      "A serviced-apartment building on Kofo Abayomi Street with luxury suites and penthouses, a restaurant and lounge and bar on site, and a café (Cafe Blu) inside the complex. A separate Bluerock Residences building exists in Lekki Phase 1; only the Victoria Island building is listed here, and the Lekki one is held back because its rates are quoted in dollars only.",
+    verificationStatus: "unclaimed",
+    hotelId: "HTL-SKGK5D",
+    metaTitle: "Bluerock Residences, Victoria Island, Lagos",
+    metaDescription:
+      "Luxury serviced suites and penthouses on Victoria Island with a pool, restaurant and gym, from ₦480,000 a night.",
+    priceNote: PRICE_NOTE,
+    guide: [
+      {
+        heading: "Where it is",
+        paragraphs: [
+          "On Kofo Abayomi Street on Victoria Island, in the heart of the island's business and leisure district, close to restaurants, bars and the waterfront.",
+        ],
+      },
+      {
+        heading: "Apartments & living space",
+        paragraphs: [
+          "Luxury suites and penthouses, including a one-bedroom suite, a two-bedroom and a four-bedroom penthouse. The one-bedroom is the from-price; the two-bedroom runs to ₦830,000 and the penthouse to ₦1,800,000 a night.",
+        ],
+      },
+      {
+        heading: "Eating & drinking",
+        paragraphs: [
+          "A restaurant, lounge and bar are on site, with Cafe Blu inside the complex. Victoria Island's restaurants and cafes are all around.",
+        ],
+      },
+      {
+        heading: "Facilities & good to know",
+        paragraphs: [
+          "A swimming pool, gym, hotel-style reception, en-suite bathrooms, free internal parking, laundry and air conditioning. No check-in or check-out times are confirmed, and no official website was found — the listing will be completed when its owner claims it.",
+        ],
+      },
+    ],
+  },
+  {
+    id: 1142,
+    slug: "haven-lagos-yaba",
+    name: "Haven Lagos",
+    city: "Lagos",
+    area: "Yaba",
+    address: "21 Amusa Street, Abule Ijesha, Yaba, Lagos",
+    stars: 0,
+    starsConfirmed: false,
+    rating: 0,
+    reviewsCount: 0,
+    pricePerNight: 80000,
+    image: "/images/hotels/haven-lagos-yaba.jpg",
+    type: "Apartment",
+    facilities: [
+      "Restaurant",
+      "Cocktail bar and shisha lounge",
+      "Spa",
+      "Gym",
+      "Fast Wi-Fi",
+      "24/7 concierge",
+      "Airport pickup",
+      "Daily housekeeping",
+    ],
+    description:
+      "A boutique stay in Yaba with 12 rooms, every one with a kitchenette, so it reads as apartment-style living with hotel services — a restaurant, cocktail bar and shisha lounge, spa and gym on site. It is listed as an apartment because of the kitchenettes; it describes itself as a boutique hotel.",
+    verificationStatus: "unclaimed",
+    hotelId: "HTL-GCZYEW",
+    phone: "+234 812 886 8067",
+    email: "havenbylustro@gmail.com",
+    website: "https://www.havenlagos.com/",
+    checkIn: "2:00 PM",
+    checkOut: "12:00 PM",
+    metaTitle: "Haven Lagos, Yaba, Lagos",
+    metaDescription:
+      "Boutique apartment-style stay in Yaba with kitchenettes, a restaurant and a spa, from ₦80,000 a night.",
+    priceNote: PRICE_NOTE,
+    guide: [
+      {
+        heading: "Where it is",
+        paragraphs: [
+          "On Amusa Street in Abule Ijesha, Yaba, close to the University of Lagos and the Yaba tech cluster, in a lively mainland neighbourhood.",
+        ],
+      },
+      {
+        heading: "Apartments & living space",
+        paragraphs: [
+          "Twelve rooms, each with a kitchenette, across named rooms such as Serville, Sora Mira, Maison Nusa, Veloura, Ayra Cove and Eden Bali. Rates run from ₦80,000 a night to ₦150,000 for the Signature suites.",
+        ],
+      },
+      {
+        heading: "Eating & drinking",
+        paragraphs: [
+          "A restaurant and a cocktail bar and shisha lounge serve guests on site. Yaba's eateries are close by for eating out.",
+        ],
+      },
+      {
+        heading: "Facilities & good to know",
+        paragraphs: [
+          "A spa and gym, fast Wi-Fi, a 24/7 concierge, airport pickup and daily housekeeping. Check-in is from 2 PM and check-out is at noon.",
+        ],
+      },
+    ],
+  },
+  {
+    id: 1143,
+    slug: "safehouse-ciifa-ikoyi",
+    name: "The SafeHouse CIIFA",
+    city: "Lagos",
+    area: "Ikoyi",
+    address: "4B Onikoyi Lane, Parkview Estate, Ikoyi, Lagos",
+    stars: 0,
+    starsConfirmed: false,
+    rating: 0,
+    reviewsCount: 0,
+    pricePerNight: 45000,
+    image: "/images/hotels/safehouse-ciifa-ikoyi.jpg",
+    type: "Apartment",
+    facilities: [
+      "Air conditioning",
+      "WiFi",
+      "Clean linens",
+      "En-suite master rooms",
+      "Three recording studios",
+      "Meeting room",
+      "Lawn",
+    ],
+    description:
+      "A creative compound in Parkview Estate combining guest rooms with three recording studios, a meeting room and a lawn — a distinctive stay aimed at creatives and small teams rather than a conventional serviced-apartment block. Rooms sleep two to five guests.",
+    verificationStatus: "unclaimed",
+    hotelId: "HTL-56SYTV",
+    phone: "0701 734 1434",
+    email: "info@ciif.africa",
+    website: "https://ciif.africa/safehouse.html",
+    metaTitle: "The SafeHouse CIIFA, Ikoyi, Lagos",
+    metaDescription:
+      "Creative guesthouse in Parkview Estate with recording studios and a lawn, from ₦45,000 a night.",
+    priceNote: PRICE_NOTE,
+    guide: [
+      {
+        heading: "Where it is",
+        paragraphs: [
+          "On Onikoyi Lane in Parkview Estate, Ikoyi, one of Lagos's quietest residential neighbourhoods, a short drive from Victoria Island.",
+        ],
+      },
+      {
+        heading: "Apartments & living space",
+        paragraphs: [
+          "Guest rooms sleeping two to five, in Standard and Master categories, set in a creative compound with three recording studios, a meeting room and a lawn.",
+        ],
+      },
+      {
+        heading: "Eating & drinking",
+        paragraphs: [
+          "No restaurant is confirmed for this property, so none is promised here. Parkview and Ikoyi have restaurants and cafes a short drive away.",
+        ],
+      },
+      {
+        heading: "Facilities & good to know",
+        paragraphs: [
+          "Air conditioning, WiFi, clean linens and en-suite master rooms, plus the three recording studios, a meeting room and a lawn. Prices are confirmed when you book, and no check-in or check-out times are published.",
+        ],
+      },
+    ],
+  },
+  {
+    id: 1144,
+    slug: "bamgbose-apartments-surulere",
+    name: "Bamgbose Apartments",
+    city: "Lagos",
+    area: "Surulere",
+    address: "No. 6 Hassan Idowu Street, Surulere, Aguda, Lagos",
+    stars: 0,
+    starsConfirmed: false,
+    rating: 0,
+    reviewsCount: 0,
+    pricePerNight: 101200,
+    image: "/images/hotels/bamgbose-apartments-surulere.jpg",
+    type: "Apartment",
+    facilities: ["Air conditioning", "Balcony", "Free WiFi", "Parking"],
+    description:
+      "A small apartment block in Aguda, Surulere, with two-bedroom units and private balconies. Five rooms are listed for the property, aimed at travellers who want a quiet residential base on the mainland.",
+    verificationStatus: "unclaimed",
+    hotelId: "HTL-QEMHH8",
+    metaTitle: "Bamgbose Apartments, Surulere, Lagos",
+    metaDescription:
+      "Two-bedroom apartments in Aguda, Surulere, with balconies and free Wi-Fi, from ₦101,200 a night.",
+    priceNote: PRICE_NOTE,
+    guide: [
+      {
+        heading: "Where it is",
+        paragraphs: [
+          "On Hassan Idowu Street in Aguda, Surulere, in a residential mainland neighbourhood with local shops and bus routes nearby.",
+        ],
+      },
+      {
+        heading: "Apartments & living space",
+        paragraphs: [
+          "Two-bedroom units with private balconies, across five rooms. The stay is small and residential rather than hotel-style.",
+        ],
+      },
+      {
+        heading: "Eating & drinking",
+        paragraphs: [
+          "No restaurant is confirmed for this property, so none is promised here. Surulere's local restaurants and street food are nearby.",
+        ],
+      },
+      {
+        heading: "Facilities & good to know",
+        paragraphs: [
+          "Air conditioning, free WiFi and parking, with a private balcony on the units. No check-in or check-out times are confirmed, and no official website was found — the listing will be completed when its owner claims it.",
+        ],
+      },
+    ],
+  },
+  {
+    id: 1145,
+    slug: "eddies-court-chevron",
+    name: "Eddie's Court",
+    city: "Lagos",
+    area: "Chevron",
+    address: "6a Wale Hammed Street, Chevron Bera Estate, Lekki, Lagos",
+    stars: 0,
+    starsConfirmed: false,
+    rating: 0,
+    reviewsCount: 0,
+    pricePerNight: 75000,
+    image: "/images/hotels/eddies-court-chevron.jpg",
+    type: "Apartment",
+    facilities: [
+      "24-hour power",
+      "Air conditioning",
+      "High-speed WiFi",
+      "Smart TV",
+      "Netflix",
+      "DStv",
+      "Washing machine",
+      "Housekeeping",
+      "Self-check-in",
+      "Security gate",
+      "Perimeter fencing",
+      "Security personnel",
+      "Parking",
+      "Fitted kitchen",
+      "En-suite bedroom with bathtub",
+    ],
+    description:
+      "A stylish one-bedroom serviced apartment in Chevron's Bera Estate with an open-plan living area, a fitted kitchen and an en-suite bedroom with a bathtub, in a gated estate with self-check-in. Power is covered by generator, solar and inverter.",
+    verificationStatus: "unclaimed",
+    hotelId: "HTL-UZER2B",
+    metaTitle: "Eddie's Court, Chevron, Lekki, Lagos",
+    metaDescription:
+      "Stylish one-bedroom serviced apartment in Chevron's Bera Estate, from ₦75,000 a night.",
+    priceNote: PRICE_NOTE,
+    guide: [
+      {
+        heading: "Where it is",
+        paragraphs: [
+          "On Wale Hammed Street in Chevron's Bera Estate, Lekki, a gated estate off the Lekki-Epe Expressway.",
+        ],
+      },
+      {
+        heading: "Apartments & living space",
+        paragraphs: [
+          "One stylish one-bedroom serviced apartment with an open-plan living area, a fitted kitchen and an en-suite bedroom with a bathtub. Daily, weekly and monthly rates are published, with the nightly rate falling for longer stays.",
+        ],
+      },
+      {
+        heading: "Eating & drinking",
+        paragraphs: [
+          "The fitted kitchen is set up for self-catering. Chevron and the Lekki-Epe Expressway have restaurants and cafes nearby.",
+        ],
+      },
+      {
+        heading: "Facilities & good to know",
+        paragraphs: [
+          "Twenty-four-hour power (generator, solar and inverter), high-speed WiFi, a Smart TV with Netflix and DStv, a washing machine and housekeeping, with self-check-in, a security gate, perimeter fencing and security personnel, and parking. No official website was found — the listing will be completed when its owner claims it.",
+        ],
+      },
+    ],
+  },
+  {
+    id: 1146,
+    slug: "class-apartments-opebi-ikeja",
+    name: "Class Apartments",
+    city: "Lagos",
+    area: "Opebi, Ikeja",
+    address: "8 Omodara Street, off Ajanaku Street, off Salvation Road, Opebi, Ikeja, Lagos",
+    stars: 0,
+    starsConfirmed: false,
+    rating: 0,
+    reviewsCount: 0,
+    pricePerNight: 31625,
+    image: "/images/hotels/class-apartments-opebi-ikeja.jpg",
+    type: "Apartment",
+    facilities: [],
+    description:
+      "A premium residential apartment stay in Opebi, Ikeja, a short distance from the airport and Ikeja Train Station. No facilities are confirmed for this property at present, so none are promised here; the listing will be completed when its owner claims it.",
+    verificationStatus: "unclaimed",
+    hotelId: "HTL-YZ91E4",
+    metaTitle: "Class Apartments, Opebi, Ikeja",
+    metaDescription:
+      "Residential apartment stay in Opebi, Ikeja, near the airport, from ₦31,625 a night.",
+    priceNote: PRICE_NOTE,
+    guide: [
+      {
+        heading: "Where it is",
+        paragraphs: [
+          "On Omodara Street, off Ajanaku Street and Salvation Road in Opebi, Ikeja — about three kilometres from Ikeja Train Station and five from Murtala Muhammed International Airport.",
+        ],
+      },
+      {
+        heading: "Apartments & living space",
+        paragraphs: [
+          "A premium residential apartment stay, listed with one room type. It is aimed at travellers who want a quiet residential base near the airport.",
+        ],
+      },
+      {
+        heading: "Eating & drinking",
+        paragraphs: [
+          "No restaurant is confirmed for this property, so none is promised here. Opebi and Allen Avenue have restaurants and cafes a short drive away.",
+        ],
+      },
+      {
+        heading: "Facilities & good to know",
+        paragraphs: [
+          "No facilities are confirmed for this property at present. No check-in or check-out times are confirmed on an official site, and no official website was found — the listing will be completed when its owner claims it.",
+        ],
+      },
+    ],
+  },
+  {
+    id: 1147,
+    slug: "madiba-court-ikate-elegushi",
+    name: "Madiba Court",
+    city: "Lagos",
+    area: "Ikate Elegushi",
+    address: "68 Kusenla Road, Eti-Osa, Lagos",
+    stars: 0,
+    starsConfirmed: false,
+    rating: 0,
+    reviewsCount: 0,
+    pricePerNight: 63250,
+    image: "/images/hotels/madiba-court-ikate-elegushi.jpg",
+    type: "Apartment",
+    facilities: ["En-suite bathrooms"],
+    description:
+      "A short-let apartment block in Ikate Elegushi from the same local group as Lifestyle18, with three-bedroom flats and studio rooms, all en-suite. It is a different building at a different address from its sister property, so it is listed on its own.",
+    verificationStatus: "unclaimed",
+    hotelId: "HTL-J7TGHJ",
+    metaTitle: "Madiba Court, Ikate Elegushi, Lagos",
+    metaDescription:
+      "Short-let three-bedroom flats and studios in Ikate Elegushi, from ₦63,250 a night.",
+    priceNote: PRICE_NOTE,
+    guide: [
+      {
+        heading: "Where it is",
+        paragraphs: [
+          "On Kusenla Road in Ikate Elegushi, Eti-Osa, close to the Lekki waterfront and the Ikate-Elegushi leisure spots.",
+        ],
+      },
+      {
+        heading: "Apartments & living space",
+        paragraphs: [
+          "Three-bedroom flats and studio rooms, all en-suite, in two blocks. The stay is residential and self-contained rather than hotel-style.",
+        ],
+      },
+      {
+        heading: "Eating & drinking",
+        paragraphs: [
+          "No restaurant is confirmed for this property, so none is promised here. Ikate Elegushi and the Lekki waterfront have restaurants and cafes nearby.",
+        ],
+      },
+      {
+        heading: "Facilities & good to know",
+        paragraphs: [
+          "Rooms are fully en-suite. No other facilities are confirmed for this property at present, and no official website was found — the listing will be completed when its owner claims it. Its sister property Lifestyle18 is already listed, at a different address.",
+        ],
+      },
+    ],
+  },
+  {
+    id: 1148,
+    slug: "noahs-court-apartments-lekki-phase-1",
+    name: "Noah's Court Apartments",
+    city: "Lagos",
+    area: "Lekki Phase 1",
+    address: "5 Tesmot Close, Castle and Temple Drive, Lekki Phase 1, Lagos",
+    stars: 0,
+    starsConfirmed: false,
+    rating: 0,
+    reviewsCount: 0,
+    pricePerNight: 253000,
+    image: "/images/hotels/noahs-court-apartments-lekki-phase-1.jpg",
+    type: "Apartment",
+    facilities: ["Secure parking", "24-hour security", "Housekeeping services"],
+    description:
+      "A luxury serviced-apartment block in Lekki Phase 1, described as premier luxury accommodation with secure parking, round-the-clock security and housekeeping. Its verification is thinner than most of this batch — a booking platform plus a review directory — so its details should be re-checked when its owner claims it.",
+    verificationStatus: "unclaimed",
+    hotelId: "HTL-LR23EA",
+    metaTitle: "Noah's Court Apartments, Lekki Phase 1, Lagos",
+    metaDescription:
+      "Luxury serviced apartments in Lekki Phase 1 with secure parking and housekeeping, from ₦253,000 a night.",
+    priceNote: PRICE_NOTE,
+    guide: [
+      {
+        heading: "Where it is",
+        paragraphs: [
+          "On Tesmot Close, off Castle and Temple Drive in Lekki Phase 1, in a quiet residential street close to Admiralty Way.",
+        ],
+      },
+      {
+        heading: "Apartments & living space",
+        paragraphs: [
+          "Luxury serviced apartments, described as premier accommodation. The listing is thin on room detail — the specifics will be completed when its owner claims it.",
+        ],
+      },
+      {
+        heading: "Eating & drinking",
+        paragraphs: [
+          "No restaurant is confirmed for this property, so none is promised here. Lekki Phase 1's restaurants and cafes are nearby.",
+        ],
+      },
+      {
+        heading: "Facilities & good to know",
+        paragraphs: [
+          "Secure parking, 24-hour security and housekeeping services. No check-in or check-out times are confirmed, and no official website was found — the listing will be completed when its owner claims it.",
+        ],
+      },
+    ],
+  },
+
 ];
 
 /** One real hotel by slug, from the data file. */
