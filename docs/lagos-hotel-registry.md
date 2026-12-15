@@ -131,6 +131,34 @@
 | 99 | Avinell X Cantagali Apartment | Ikoyi | avinell-x-cantagali-apartment | listed |
 | 100 | Keffi Suite | Ikoyi (Falomo) | keffi-suite | listed |
 
+## Batch 6 — researched 9 Dec 2026, listed 15 Dec 2026 (14 hotels + 9 apartments = 23 listings)
+
+| # | Property | Area | Suggested slug | Status |
+|---|---|---|---|---|
+| 101 | Presken Hotels @Residence | Ikeja GRA | presken-hotels-residence | listed |
+| 102 | Presken Hotels @GRA | Ikeja GRA | presken-hotels-gra | listed |
+| 103 | Presken Hotel Ikoyi | Ikoyi | presken-hotel-ikoyi | listed |
+| 104 | Royalview Hotel and Suites | Ajao Estate | royalview-hotel-and-suites | listed |
+| 105 | Riviera Suites | Victoria Island | riviera-suites-victoria-island | listed |
+| 106 | Caravel Suites | Victoria Island | caravel-suites | listed |
+| 107 | Lufasi Lodges | Sangotedo | lufasi-lodges | listed |
+| 108 | Lobster Beach Resort | Eleko, Ibeju-Lekki | lobster-beach-resort | listed |
+| 109 | Villa Monument Hotel | Victoria Island | villa-monument-hotel | listed |
+| 110 | Jara Beach Resort | Eleko, Ibeju-Lekki | jara-beach-resort | listed |
+| 111 | Chesney Hotel | Victoria Island | chesney-hotel | listed |
+| 112 | Glee Hotel | Victoria Island | glee-hotel | listed |
+| 113 | Riviera Hotel & Resorts Lekki | Lekki Phase 1 | riviera-hotel-resorts-lekki | listed |
+| 114 | Presken Hotels @Signature | Ikeja GRA | presken-hotels-signature | listed |
+| 115 | Signature Apartments Lagos | Lekki Phase 1 | signature-apartments-lagos | listed |
+| 116 | Box Residence | Lekki Phase 1 | box-residence | listed |
+| 117 | Candida's Place | Lekki Phase 1 | candidas-place | listed |
+| 118 | GidiStays | Lekki Phase 1 | gidistays | listed |
+| 119 | Bridge Apartments | Lekki Phase 1 | bridge-apartments | listed |
+| 120 | One90 Apartment | Surulere | one90-apartment | listed |
+| 121 | MAISON 9 Apartments Surulere | Surulere | maison-9-apartments-surulere | listed |
+| 122 | Nest and Haven Apartments | Surulere | nest-and-haven-apartments | listed |
+| 123 | 1506 Luxury Apartments | Surulere | 1506-luxury-apartments | listed |
+
 ## Names to AVOID (collisions / confusion)
 
 - **Lagos Continental Hotel** — was held back in batch 1 because the invented demo "Lagos Continental Suites" was confusingly similar. The demo was retired with migration 003, so the real hotel is now listed (row 11). Remove this warning when the demo is gone from all live copies — it is.
@@ -183,6 +211,29 @@
 - **Emerald Harbour Apartments — no pool.** Nearby Lakowe villa listings with pools are different properties — never attach their pool to this listing.
 - **ibis Lagos Lekki vs ibis Lagos Ikeja vs ibis Lagos Airport** — three different properties (rows 7, 23, 90). Never merge.
 
+- **Best Western Plus Ambience Hotel Ikeja** — HELD BACK from batch 6: no quoted naira tariff published anywhere (KAYAK $142, Hotels.com £135 — foreign currency only). A com-bookdirect "Ambience Hotel and Suite" page quotes ₦110,000/night but gives no address and cannot be confirmed as the same property. Unblock by finding a quoted naira nightly rate. Official photo already verified (pool.jpeg) for a later batch.
+- **De Grandeur Tower Apartment** — HELD BACK from batch 6: only naira figure is a Feb 2024 Nairaland guide (₦60,000 1-bed) — stale; current rates USD-only (Google Travel typical $77–$103/night). Unblock by finding a current quoted naira rate. Do NOT merge with Trip.com's separate "De Grandeur Tower Apartments -Royal" (Plot 7) or the Ghecs "Topaz Royal" listing.
+- **Presken Hotel Ikoyi — blocker CLEARED in batch 6.** TravelTank guide quotes ₦70,000/night as a second source beside the LagosMove snapshot; listed as row 103 at ₦70,000 with the ₦70,000 vs ₦103,837 dispute flagged for re-check at claim time.
+- **Signature Apartments Lagos — blocker CLEARED in batch 6.** NPC now quotes ₦270,000/night (4-bed unit); listed as row 115. Do NOT confuse with Crown Luxury Properties' "The Signature Apartments, Surulere" (for-sale development) or "The Signature Apartments by Deluxe Residences, Oniru" (not a bookable operation).
+- **Riviera Suites vs Riviera Hotel & Resorts Lekki** — TWO distinct properties, both listed in batch 6 (rows 105 and 113): 20 Elsie Femi Pearse St, VI (rivierasuitesng.com) vs 18 Kenneth Agbakuru St, Lekki Phase 1 (rivieraresort.com.ng). Never merge.
+- **Presken Hotels @Signature = formerly "Presken Residence Annex"** — same building, 9 Rev. Ogunbiyi Street; listed once as row 114. WakaAbuja's stale ₦33,000 figure for the Annex is superseded by Bookia's current ₦72,000.
+- **Presken Hotels** — now 10 branches listed (Awolowo Way row 37; Alade, Airport Road, White House, Freedom Way rows 82–85; Residence, GRA, Ikoyi, Signature rows 101–103, 114). Remaining known branches: Kuramo, Waters, Majekodunmi (Reliance's Place — held back, no naira quote + "Reliance Royal Suites" identity muddle), Kone Place (candidate for batch 7), Fajodd-4 (foreign-currency prices only) — each is a separate property; never merge.
+- **Presken Hotels @White House — branch location question (from batch 5).** Batch 5 lists the Lekki Phase 1 branch (19 Michael Olawale-Cole Drive). The batch-3 registry note listed a "White House" among Presken's Ikeja branches — confirm at verification whether these are the same branch or two branches sharing the name; do NOT add a second White House row without that check.
+- **Chesney Hotel stars — CONFLICT.** Official site self-describes 4-star; Trip.com lists 3-star. starsConfirmed false — never show stars for this hotel.
+- **One90 Apartment address — DISPUTED.** Trip.com + lagosmove say 40 Itolo Street, Surulere; Google Hotels says 67 Tafawa Balewa Crescent. Row 120 uses 40 Itolo Street (2 sources vs 1); confirm at claim time.
+- **George Residence TLC** (Provident Street, Lekki Phase 1) — verified as a HOTEL (19 rooms, from ₦90,000/night, official site + Trip.com + Agoda), NOT an apartment. Candidate for a future hotel batch. Do not merge with listed George Residence (row 33, Parkview, Ikoyi).
+- **GidiStays' Ikoyi resort** — the operator's separate "Resort — Ikoyi" (Cooper Road, ₦1,500,000/night whole-resort buyout) is NOT part of row 118 and must never be merged into it.
+- **Box Residence address** — Meta.ai's "Plot 4B Oluwakayode Jacobs Crescent" belongs to The BO House, a different property. Row 116 uses Plot 26B Oladimeji Alo Street.
+- **Bridge Apartments, Lekki vs Abuja** — Hall7's "The Bridge Apartments" in Mbora/Idu, Abuja is a DIFFERENT property (for-sale development). Row 119 is Admiralty Way, Lekki Phase 1.
+- **Nest and Haven Apartments vs Haven Luxury Apartments** — different properties (Surulere row 122 vs Lekki Phase 1). Do not merge.
+- **MAISON 9 Apartments Surulere** — distinct from Maison Fahrenheit (row 17), Maison Apartments Lekki (held back — no naira price) and "Maison K Suites" (does not exist). Do not merge with any of them.
+- **Kilo Royal Hotel, Surulere** (16 Adeniyi Adefioye St; ₦28,000+) — verified spare for batch 7; no official website/socials, so no official photo — would need a stand-in.
+- **Presken Hotels @Kone Place** (Ikeja) — new branch spotted, candidate for batch 7.
+- **Lufasi Lodges and Jara Beach Resort rates are PER PERSON, all-inclusive, before 15% taxes/charges** — stated in their descriptions and meta descriptions; never present them as per-room rates.
+- **Villa Monument Hotel** — guest reviews flag unreliable water/bathroom faults; worth an in-person verification visit; not promised in the listing.
+- **"Ambience Hotel and Suite" (com-bookdirect, ₦110,000/night)** — address "Nigeria, Nigeria" only; cannot be confirmed as Best Western Plus Ambience Hotel Ikeja. Do not use its price for the BW property.
+- **Tiara's Apartment (Shortlethomes) — DUPLICATE, re-confirmed in batch 6.** Already live as `tiaras-apartment` (id 1078). A researcher draft had it listable again; struck off at the final check.
+
 ## Batch log
 
 - **Batch 1** — 4 Dec 2026 — 10 hotels (above). Research: `docs/lagos-batch-1-research.md`.
@@ -191,3 +242,4 @@
 - **Batch 3** — 6 Dec 2026 — 15 hotels + 8 apartments (23 listings, rows 36–58 above). Research: `docs/lagos-batch-3-research.md`. Two apartment candidates (Novara Apartments, House 4 Apartments) held back — single-source only, no independent second source found. Stand-in images generated for 5 properties with no usable official photo (Inagbe, MISAN, Monty Suites, Westwood, 234Lofts); The Double H's official photo is hosted in-repo because its site bot-blocks non-browser fetches. New `remotePatterns` hosts added for 12 image hosts.
 - **Batch 4** — 7 Dec 2026 — 10 hotels + 10 apartments (20 listings, rows 59–78 above). Research: `docs/lagos-batch-4-research.md`. Five apartment candidates held back, all on price verification (no verified naira nightly rate): Signature Apartments Lagos, Maison Apartments Lekki, Maison Be Residences, Lawview Residential Services Apartment, God's Touch Apartments Signature. The two batch-3 held-back apartments (Novara, House 4) cleared in this batch — Weemzy marketplace found as an independent second source for both. Ziroc Residence address conflict resolved (34 Jay Jay Oladimeji Street; the Olabisi Street address is a different shortlet). Stand-in images generated for 4 properties with no usable official photo (BON Conservation, Ziroc, Havenn Nest, Achikare); White Orchid's official photo is hosted in-repo because its site 406s plain fetches. BUILD FIX: the first push added 12 new `remotePatterns` hosts (51 total) and the Vercel build FAILED — Next.js caps the array at 50. The 12 batch-4 official photos were downloaded from the properties' own sites and hosted in-repo instead; the allowlist is back to 39 entries. FUTURE BATCHES: do not add new `remotePatterns` hosts — download the official photo and host it in-repo, or the build fails again at 50.
 - **Batch 5** — 8 Dec 2026 — 14 hotels + 8 apartments (22 listings, rows 79–100 above). Research: `docs/lagos-batch-5-research.md`. Three candidates held back: Presken Hotel Ikoyi (only naira figure is a lagosmove snapshot — same pattern batch 4 rejected for God's Touch), Caldera Suite (official site only, no second source), Kevron Suites and Apartments (DUPLICATE of batch-4 row 72 — caught at assembly, never list again). Stand-in images generated for 11 properties with no usable official photo; 11 official photos downloaded and hosted in-repo. No new `remotePatterns` hosts (cap 50, currently 39). Migrations 007 (batch 3) and 008 (batch 4). Listed 15 Dec 2026 (batches 5–12 pushed together on Joel's go-ahead).
+- **Batch 6** — 9 Dec 2026 — 14 hotels + 9 apartments (23 listings, rows 101–123 above). Research: `docs/lagos-batch-6-research.md`. Two candidates held back: Best Western Plus Ambience Hotel Ikeja (no quoted naira tariff — USD/GBP conversions only, same pattern batch 4 rejected for God's Touch) and De Grandeur Tower Apartment (only naira figure is a Feb 2024 guide — stale; current rates USD-only). Two earlier held-backs CLEARED in this batch: Presken Hotel Ikoyi (TravelTank guide now gives a second naira source, ₦70,000) and Signature Apartments Lagos (NPC now quotes ₦270,000/night). Stand-in images generated for 17 properties with no usable official photo; 6 official photos downloaded and hosted in-repo (Riviera Suites, Lufasi, Lobster, Villa Monument, Jara, GidiStays — Wix images downloaded, not hotlinked). No new `remotePatterns` hosts (cap 50, currently 39). Migrations 007 (batch 3), 008 (batch 4), 009 (batch 5) and 010 (batch 6) will ALL await manual Supabase SQL Editor runs once pushed — the DB still holds only 35 rows. Listed 15 Dec 2026 (batches 5–12 pushed together on Joel's go-ahead).
