@@ -219,6 +219,36 @@
 | 172 | LV-21 Apartments | Ajao Estate | lv-21-apartments-ajao-estate | listed |
 | 173 | Sunny Service Apartment | Abule Egba | sunny-service-apartment-abule-egba | listed |
 
+## Batch 9 — researched 12 Dec 2026, listed 15 Dec 2026 (15 hotels + 10 apartments = 25 listings)
+
+| # | Property | Area | Suggested slug | Status |
+|---|---|---|---|---|
+| 174 | The GuestHouse Ikoyi | Ikoyi | the-guesthouse-ikoyi | listed |
+| 175 | Esporta Suites Ikeja GRA | Ikeja GRA | esporta-suites-ikeja-gra | listed |
+| 176 | Watercress Hotels & Events | Ikeja (Allen) | watercress-hotels-ikeja | listed |
+| 177 | Pearl Wood Hotels Ikeja | Ikeja (Airport Road) | pearl-wood-hotels-ikeja | listed |
+| 178 | Temple Cottage Hotel | Victoria Island | temple-cottage-hotel-victoria-island | listed |
+| 179 | The Snug | Yaba (Sabo) | the-snug-yaba | listed |
+| 180 | Opera Classic Suite | Festac Town (Amuwo-Odofin) | opera-classic-suite-festac | listed |
+| 181 | Grand Churchill Luxury Hotel | Surulere | grand-churchill-luxury-hotel-surulere | listed |
+| 182 | The Cromwell Courtyard Hotel | Ikeja GRA | the-cromwell-courtyard-hotel-ikeja-gra | listed |
+| 183 | De Prince Hotel & Suites | Ikorodu (Adamo) | de-prince-hotel-and-suites-ikorodu | listed |
+| 184 | Karma Hotel | Apapa | karma-hotel-apapa | listed |
+| 185 | Five Clover Hotel, Monastery | Sangotedo, Ajah | five-clover-hotel-monastery-sangotedo | listed |
+| 186 | Diamond Hotel | Anthony Village / Maryland | diamond-hotel-anthony-maryland | listed |
+| 187 | City Nest Hotel | Ajah (Thomas Estate) | city-nest-hotel-ajah | listed |
+| 188 | Hillsbay Hotels | Ajah (Abraham Adesanya) | hillsbay-hotels-abraham-adesanya-ajah | listed |
+| 189 | Clayhall by SRS | Ikoyi | clayhall-by-srs-ikoyi | listed |
+| 190 | Metro Apartments | Victoria Island | metro-apartments-victoria-island | listed |
+| 191 | CityView Penthouse | Lekki Phase 1 | cityview-penthouse-lekki-phase-1 | listed |
+| 192 | Fulham Serviced Apartments | Ikoyi (Bourdillon) | fulham-serviced-apartments-ikoyi | listed |
+| 193 | Somerset Suites and Apartments | Ikoyi (Osborne Foreshore Estate) | somerset-suites-and-apartments-ikoyi | listed |
+| 194 | Mex Apartment | Ikoyi | mex-apartment-ikoyi | listed |
+| 195 | Blue Bell Suites | Lekki / Eti-Osa | blue-bell-suites-lekki | listed |
+| 196 | GreatLance Apartments | Surulere | greatlance-apartments-surulere | listed |
+| 197 | IcEmpire Signature | Ifako-Ijaiye / Abule Egba | icempire-signature-ifako-ijaiye | listed |
+| 198 | HASB Apartments | Mushin | hasb-apartments-mushin | listed |
+
 ## Names to AVOID (collisions / confusion)
 
 - **Lagos Continental Hotel** — was held back in batch 1 because the invented demo "Lagos Continental Suites" was confusingly similar. The demo was retired with migration 003, so the real hotel is now listed (row 11). Remove this warning when the demo is gone from all live copies — it is.
@@ -337,6 +367,27 @@
 - **Epe and Apapa** — still uncovered beyond one listed property each (Epe Resort and Spa; Rockview Apapa). Festac now has two listings (Festival Hotel live; Benny Hotel row 159).
 - **CrystalBeds template warning (re-confirmed batch 8):** identical amenities list and house rules on every CrystalBeds page — site-wide template, never copy into a listing. CrystalBeds pages also returned a firewall page when opened directly on 11 Dec 2026; prices came from indexed snippets, cited transparently in the research doc.
 
+- **Pearl Wood Hotels Ikeja** (row 177, Airport Road) ≠ **Pearlwort Hotel & Suites, Alausa** (not listed, USD-only pricing). Near-identical names, different properties — never merge.
+- **Esporta — three branches, never merge:** Esporta Suites Ikeja GRA (row 175; Google listing "Esporta Hote Ikeja GRA" is the same property), Esporta Suites Magodo (CMD Road, not listed), Esporta Yaba (not listed).
+- **Five Clover — three properties, never merge:** Five Clover Hotel Monastery Sangotedo (row 185), Five Clover Inn Abijo GRA (not listed), Five Clover Ilupeju (not listed).
+- **Diamond — three properties, never merge:** Diamond Hotel Anthony (row 186), Diamond Pool Hotel & Suites Bucknor (not listed), Diamond Hotel & Suites Alimosho (not listed).
+- **City Nest Hotel Ajah** (row 187) ≠ The Nest Hotel Ikeja GRA (not listed) ≠ Citilodge Lekki (already listed).
+- **De Prince Hotel & Suites Ikorodu** (row 183) ≠ De Prince Guest House Ikoyi (Norman Williams Street, not listed).
+- **Temple Cottage Hotel** (row 178) — templecottage.com is expired and listed for sale; never publish it. Hotel still trading per Dec 2026 booking calendars.
+- **Grand Churchill** (row 181) — spelled "Grand churchhill" in some directories; Trip.com mislabels its district as Ikeja (it is Surulere). One property.
+- **Watercress** (row 176) — official room list prices Deluxe above Royal Suite; verify tariff order at claim time.
+- **SRS Collection — three properties, never merge:** Clayhall by SRS Ikoyi (row 189, 5A Temple Road per official privacy policy; older Olu Holloway Road / "Banana Island" addresses appear wrong; 20-night minimum at ₦1,000,000/night), Seattle Residences and Spa VI (held back, no naira quote), Pier Harbour Residences and Spa VI (held back, stale naira quote).
+- **Metro Apartments VI** (row 190) — reported transitioning from short-term stays to long-term executive leasing; re-check nightly availability before promoting as bookable. Pool is review-reported only.
+- **Somerset name collision:** Somerset Suites and Apartments, Osborne Foreshore Estate Ikoyi (row 193) ≠ Somerset Suites, 47 Ayinde Giwa Street Surulere (not listed; somersetsuites.org belongs to the Surulere hotel — never borrow its contacts/photos/rates).
+- **IcEmpire — two locations, never merge:** 212 Olaniyi Street Ifako-Ijaiye (row 197) and 1a/B Icempire Close, Harmony Estate, Ogba (possible second location, not listed). Listed official site icempireshortlet.com returned HTTP 406 — do not publish until it loads.
+- **Blue Bell Suites** (row 195) — street address conflict (Kizz Daniel Street, Eti-Osa vs 4 Patience Olukayode Close); only the area is published until the operator confirms. Blue Bee Apartments is a different property.
+- **God's Touch group — updated:** GTA Hotel Amore + God's Touch Apartments Signature listed (batch 8); God's Touch Apartments RFK STILL held back (USD-only pricing); a possible fourth, "God's Touch Apartments Short-Let" on Adenugba Street, Oregun, surfaced — all distinct until the operator confirms.
+- **Beni Gold / LimeRidge holds continue:** Beni Gold VI and LimeRidge Ikoyi (Osborne) checked again 12 Dec — USD-only current pricing (LimeRidge naira stale Nov 2023). A third Beni Gold branch (Apapa) and a LimeRidge on Chevron Drive also exist — never merge any of them with the listed Ikoyi/GRA properties.
+- **BeeSprings Surulere** (= formerly Suru Express Surulere) STILL held back — official site, no room price found. Never list both names.
+- **The Colossus Lagos "Maryland" — FLAG, do not list:** Plistbooking now shows "The Colossus Lagos, Maryland, 4 Sheraton Link Road" with Dec 2026 rates, contradicting the batch-8 finding (official address Opebi; Maryland = mapping error). Needs Joel/hotel confirmation (second branch? relocation? bad listing?) before any second row.
+- **City End Luxury Hotel & Apartment, Ikorodu** — held back: no quoted naira nightly rate found. Unblock by phoning the directory number.
+- **Epe and Badagry** remain uncovered beyond already-listed properties — no property there met the two-source + current-naira standard.
+
 ## Batch log
 
 - **Batch 1** — 4 Dec 2026 — 10 hotels (above). Research: `docs/lagos-batch-1-research.md`.
@@ -348,3 +399,4 @@
 - **Batch 6** — 9 Dec 2026 — 14 hotels + 9 apartments (23 listings, rows 101–123 above). Research: `docs/lagos-batch-6-research.md`. Two candidates held back: Best Western Plus Ambience Hotel Ikeja (no quoted naira tariff — USD/GBP conversions only, same pattern batch 4 rejected for God's Touch) and De Grandeur Tower Apartment (only naira figure is a Feb 2024 guide — stale; current rates USD-only). Two earlier held-backs CLEARED in this batch: Presken Hotel Ikoyi (TravelTank guide now gives a second naira source, ₦70,000) and Signature Apartments Lagos (NPC now quotes ₦270,000/night). Stand-in images generated for 17 properties with no usable official photo; 6 official photos downloaded and hosted in-repo (Riviera Suites, Lufasi, Lobster, Villa Monument, Jara, GidiStays — Wix images downloaded, not hotlinked). No new `remotePatterns` hosts (cap 50, currently 39). Migrations 007 (batch 3), 008 (batch 4), 009 (batch 5) and 010 (batch 6) will ALL await manual Supabase SQL Editor runs once pushed — the DB still holds only 35 rows. Listed 15 Dec 2026 (batches 5–12 pushed together on Joel's go-ahead).
 - **Batch 7** — 10 Dec 2026 — 15 hotels + 10 apartments (25 listings, rows 124–148 above). Research: `docs/lagos-batch-7-research.md`. Full daily batch verified this round. One candidate struck at assembly: Lifestyle18 (Ikate Elegushi) — already live as `lifestyle18-lekki`, same address; caught at assembly, never list again. Stand-in images generated for 15 properties with no usable official photo; 10 official photos downloaded and hosted in-repo. No new `remotePatterns` hosts (cap 50, currently 39). Migrations 007 (batch 3), 008 (batch 4), 009 (batch 5), 010 (batch 6) and 011 (batch 7) will ALL await manual Supabase SQL Editor runs once pushed — the DB still holds only 35 rows. Listed 15 Dec 2026 (batches 5–12 pushed together on Joel's go-ahead).
 - **Batch 8** — 11 Dec 2026 — 15 hotels + 10 apartments (25 listings, rows 149–173 above). Research: `docs/lagos-batch-8-research.md`. Full daily batch verified this round; several earlier holds cleared (Best Western Plus Ambience — official naira tariff found; Serena, Suru Express Plus Ikorodu, Providha, La Vintage Apartelle). Best Western Plus Ambience is the only confirmed star rating in the batch (4-star). Stand-in images generated for 8 properties with no usable official photo; 17 official photos downloaded and hosted in-repo. No new `remotePatterns` hosts (cap 50, currently 39). Migrations 007 (batch 3), 008 (batch 4), 009 (batch 5), 010 (batch 6), 011 (batch 7) and 012 (batch 8) will ALL await manual Supabase SQL Editor runs once pushed — the DB still holds only 35 rows. Listed 15 Dec 2026 (batches 5–12 pushed together on Joel's go-ahead).
+- **Batch 9** — 12 Dec 2026 — 15 hotels + 10 apartments (25 listings, rows 174–198 above). Research: `docs/lagos-batch-9-research.md`. Full daily batch verified; 9 of 10 starting hotel candidates listed (City End Ikorodu held — no naira rate). No confirmed star rating in this batch. Stand-in images generated for 18 properties with no usable official photo; 7 official photos downloaded and hosted in-repo. No new `remotePatterns` hosts (cap 50, currently 39). Migrations 007 (batch 3), 008 (batch 4), 009 (batch 5), 010 (batch 6), 011 (batch 7), 012 (batch 8) and 013 (batch 9) will ALL await manual Supabase SQL Editor runs once pushed — the DB still holds only 35 rows. Listed 15 Dec 2026 (batches 5–12 pushed together on Joel's go-ahead).
