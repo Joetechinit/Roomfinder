@@ -104,6 +104,33 @@
 | 77 | Aishar Residence | Maryland, Ikeja | aishar-residence | listed |
 | 78 | Tiara's Shortlet Apartment | Lekki Phase 1 | tiaras-apartment | listed |
 
+## Batch 5 — researched 8 Dec 2026, listed 15 Dec 2026 (14 hotels + 8 apartments = 22 listings)
+
+| # | Property | Area | Suggested slug | Status |
+|---|---|---|---|---|
+| 79 | The Nordic Hotel Lagos | Victoria Island | the-nordic-hotel-lagos | listed |
+| 80 | GrandBee Suites | Ikeja GRA | grandbee-suites | listed |
+| 81 | Citilodge Hotel | Lekki Phase 1 | citilodge-hotel | listed |
+| 82 | Presken Hotels @Alade | Ikeja | presken-hotels-alade | listed |
+| 83 | Presken Hotels @International Airport Road | Ajao Estate | presken-hotels-international-airport-road | listed |
+| 84 | Presken Hotels @White House | Lekki Phase 1 | presken-hotels-white-house | listed |
+| 85 | Presken Hotels @Freedom Way | Lekki Phase 1 | presken-hotels-freedom-way | listed |
+| 86 | Villa Maria Hotel | Lekki Phase 1 | villa-maria-hotel | listed |
+| 87 | Westside Beach Resort & Hotel | Okun Ajah | westside-beach-resort-hotel | listed |
+| 88 | Lekki Waterside Hotel | Lekki Phase 1 | lekki-waterside-hotel | listed |
+| 89 | Blue Apple Hotel | Awoyaya | blue-apple-hotel | listed |
+| 90 | ibis Lagos Lekki | Lekki Phase 1 | ibis-lagos-lekki | listed |
+| 91 | Crystal Court Lekki | Lekki Phase 1 | crystal-court-lekki | listed |
+| 92 | Carlson Hotel | Ikoyi | carlson-hotel | listed |
+| 93 | Main Avenue Residence | Ajao Estate | main-avenue-residence | listed |
+| 94 | Emerald Harbour Apartments | Lekki (Lakowe) | emerald-harbour-apartments | listed |
+| 95 | 7th Rest Apartments | Egbeda | 7th-rest-apartments | listed |
+| 96 | Haute ApartHotel | Ikeja | haute-aparthotel | listed |
+| 97 | The Breeze Apartment | Ikeja | the-breeze-apartment | listed |
+| 98 | Ikeja Airport View Apartments | Ikeja | ikeja-airport-view-apartments | listed |
+| 99 | Avinell X Cantagali Apartment | Ikoyi | avinell-x-cantagali-apartment | listed |
+| 100 | Keffi Suite | Ikoyi (Falomo) | keffi-suite | listed |
+
 ## Names to AVOID (collisions / confusion)
 
 - **Lagos Continental Hotel** — was held back in batch 1 because the invented demo "Lagos Continental Suites" was confusingly similar. The demo was retired with migration 003, so the real hotel is now listed (row 11). Remove this warning when the demo is gone from all live copies — it is.
@@ -136,6 +163,26 @@
 - **Lekki Shortlet Apartments** — reserve only: official site + verified image, but no street address published anywhere and no independent second source. Do not list until both exist.
 - **Lagos Airport Hotel vs ibis Lagos Airport vs Legend Hotel Lagos Airport** — three different properties near the airport (rows 23 and 49 are the first two). Never merge.
 
+- **Kevron Suites and Apartments — DUPLICATE.** Already listed as batch-4 row 72 (`kevron-suites-and-apartments`). A batch-5 researcher re-verified it as a candidate by mistake; caught at assembly. Never add a second row.
+- **Presken Hotel Ikoyi** — HELD BACK from batch 5: the only naira figure is a lagosmove booking-search snapshot (₦103,836.72, 7–8 Dec 2026) — the same third-party-display pattern batch 4 rejected for God's Touch Apartments Signature. Unblock by finding a quoted naira nightly rate.
+- **Caldera Suite** — HELD BACK from batch 5: official site only (calderasuite.com, from ₦85,000); no independent second source found — claimed Airbnb/Booking.com/Vrbo/TravelNest listings do not exist under the Caldera brand. Unblock by finding one independent listing or guide.
+- **Presken Hotels @White House — branch location question.** Batch 5 lists the Lekki Phase 1 branch (19 Michael Olawale-Cole Drive). The batch-3 registry note listed a "White House" among Presken's Ikeja branches — confirm at verification whether these are the same branch or two branches sharing the name; do NOT add a second White House row without that check. Do not merge White House with Presken @Freedom Way (the lagosmove guide warns Presken runs two Phase 1 addresses).
+- **Presken Hotels @Residence (Ikeja GRA)** — later-batch candidate (Rev. Ogunbiyi Street, Ikeja GRA; Bookia from ₦90,000). Presken @ G.R.A. Ikeja (6 Remi Fani Kayode Avenue) and Presken @ Reliance's Place (15–21 Majekodunmi Street) also remain later-batch candidates (prices unverified).
+- **Presken Hotels** — now 6 branches listed (Awolowo Way row 37; Alade, Airport Road, White House, Freedom Way rows 82–85; plus Ikoyi held back). Remaining known branches: Kuramo, Waters, Majekodunmi (Reliance's Place), G.R.A., Residence — each is a separate property; never merge.
+- **Pelican Hotel Lekki — rename chain.** Guest reviews say formerly Bellissimo → Pelican → now Novatel; Trip.com lists Pelican and Novatel separately, Agoda still lists Pelican. Held back (identity muddle + no naira price).
+- **Blu Atlantic Hotel is the real property behind "Lekki Atlantic Hotel".** No hotel of the exact name "Lekki Atlantic Hotel" was found. Blu Atlantic (7 The Rock Drive, Lekki Phase 1) is held back — USD-only prices.
+- **Proof Hotel & Lounge (8 Rafiat Ayinke Tinubu Close, Oniru)** — possible duplicate/operator overlap with listed Proof Residence (row 34). NOT listed — flag for Joel to confirm before any listing.
+- **George Residence TLC** (Provident Street, Lekki Phase 1; George Residence's own 19-room hotel) — held back: needs a second independent source and a clear distinction note vs listed George Residence (row 33, Parkview, Ikoyi).
+- **Carlson Hotel is independent** and unrelated to the Radisson/Carlson Rezidor brand.
+- **Bristol Palace Lagos vs Bristol Palace Kano** — the famous Bristol Palace is in Kano, not Lagos. The Lagos listing is thin data with no price — held back.
+- **"Maison K Suites" does not exist** (re-confirmed in batch 5). The real property is Maison Apartments Lekki, still held back on price.
+- **"Lekki Atlantic Hotel" does not exist** — see Blu Atlantic above.
+- **Sweet Spirit Hotel & Suites** — not a Lagos hotel (Asaba and Port Harcourt). **Villa Medici** — no Lagos match. **Marina Residences** — the Lagos found is Lagos, Portugal.
+- **Msquare Apartment Ikoyi (4 Ruxton Road)** — held back: the official Msquare site lists six branches and NO Ikoyi/Ruxton Road branch; identity not confirmed.
+- **Keffi Suite — "Oak & Ivory" is a unit name inside Keffi Suite**, not a separate property. Do not list it separately.
+- **Emerald Harbour Apartments — no pool.** Nearby Lakowe villa listings with pools are different properties — never attach their pool to this listing.
+- **ibis Lagos Lekki vs ibis Lagos Ikeja vs ibis Lagos Airport** — three different properties (rows 7, 23, 90). Never merge.
+
 ## Batch log
 
 - **Batch 1** — 4 Dec 2026 — 10 hotels (above). Research: `docs/lagos-batch-1-research.md`.
@@ -143,3 +190,4 @@
 - **Image fix** — 5 Dec 2026 — verified official photos added for 7 listings that had none: De Phantom Chevron (night exterior with signage, Wayback capture of the hotel's own site; migration 006), Welcome Centre Hotels (Wayback capture of its own site), The Blowfish Hotel (own official site), Leawood Hotel (Ace Lounge photo from its official Instagram @leawoodhotels, hosted in-repo at /images/hotels/leawood-hotel.jpg), ibis Lagos Airport (Accor's own CDN, hotel 6708 hero), Beni Apartments + Pearl Court Residence (Wayback captures of their own sites). Still without a verified official photo: De Phantom Ikate and Amber Residence Ikoyi — per Joel's instruction (5 Dec 2026) both now have generated stand-in images hosted in-repo (Ikate: /images/hotels/de-phantom-ikate.jpg, migration 006; Amber: /images/hotels/amber-residence-ikoyi.jpg, migration 005), each unique to its hotel; replace with real photos from the hotels at claim time. Also fixed: `next.config.mjs` remotePatterns was missing 20 image hosts (incl. all batch-2 hosts), so those photos returned 400 from the image optimizer and never displayed; all now allowlisted.
 - **Batch 3** — 6 Dec 2026 — 15 hotels + 8 apartments (23 listings, rows 36–58 above). Research: `docs/lagos-batch-3-research.md`. Two apartment candidates (Novara Apartments, House 4 Apartments) held back — single-source only, no independent second source found. Stand-in images generated for 5 properties with no usable official photo (Inagbe, MISAN, Monty Suites, Westwood, 234Lofts); The Double H's official photo is hosted in-repo because its site bot-blocks non-browser fetches. New `remotePatterns` hosts added for 12 image hosts.
 - **Batch 4** — 7 Dec 2026 — 10 hotels + 10 apartments (20 listings, rows 59–78 above). Research: `docs/lagos-batch-4-research.md`. Five apartment candidates held back, all on price verification (no verified naira nightly rate): Signature Apartments Lagos, Maison Apartments Lekki, Maison Be Residences, Lawview Residential Services Apartment, God's Touch Apartments Signature. The two batch-3 held-back apartments (Novara, House 4) cleared in this batch — Weemzy marketplace found as an independent second source for both. Ziroc Residence address conflict resolved (34 Jay Jay Oladimeji Street; the Olabisi Street address is a different shortlet). Stand-in images generated for 4 properties with no usable official photo (BON Conservation, Ziroc, Havenn Nest, Achikare); White Orchid's official photo is hosted in-repo because its site 406s plain fetches. BUILD FIX: the first push added 12 new `remotePatterns` hosts (51 total) and the Vercel build FAILED — Next.js caps the array at 50. The 12 batch-4 official photos were downloaded from the properties' own sites and hosted in-repo instead; the allowlist is back to 39 entries. FUTURE BATCHES: do not add new `remotePatterns` hosts — download the official photo and host it in-repo, or the build fails again at 50.
+- **Batch 5** — 8 Dec 2026 — 14 hotels + 8 apartments (22 listings, rows 79–100 above). Research: `docs/lagos-batch-5-research.md`. Three candidates held back: Presken Hotel Ikoyi (only naira figure is a lagosmove snapshot — same pattern batch 4 rejected for God's Touch), Caldera Suite (official site only, no second source), Kevron Suites and Apartments (DUPLICATE of batch-4 row 72 — caught at assembly, never list again). Stand-in images generated for 11 properties with no usable official photo; 11 official photos downloaded and hosted in-repo. No new `remotePatterns` hosts (cap 50, currently 39). Migrations 007 (batch 3) and 008 (batch 4). Listed 15 Dec 2026 (batches 5–12 pushed together on Joel's go-ahead).
