@@ -249,6 +249,36 @@
 | 197 | IcEmpire Signature | Ifako-Ijaiye / Abule Egba | icempire-signature-ifako-ijaiye | listed |
 | 198 | HASB Apartments | Mushin | hasb-apartments-mushin | listed |
 
+## Batch 10 — researched 13 Dec 2026, listed 15 Dec 2026 (15 hotels + 10 apartments = 25 listings)
+
+| # | Property | Area | Suggested slug | Status |
+|---|---|---|---|---|
+| 199 | The Cordis Hotel Ikeja | Alausa, Ikeja | the-cordis-hotel-ikeja | listed |
+| 200 | RingRuby Hotel, United Estate | Sangotedo, Ajah | ringruby-hotel-united-estate-sangotedo | listed |
+| 201 | RingRuby Hotel, Oduduwa Way | Ikeja GRA | ringruby-hotel-oduduwa-way-ikeja-gra | listed |
+| 202 | Somerset Suites | Surulere | somerset-suites-surulere | listed |
+| 203 | Five Clover Inn, Abijo GRA | Abijo, Lekki–Epe Expressway | five-clover-inn-abijo-gra | listed |
+| 204 | Ivy Hotel Epe | Poka/Noforija, Epe | ivy-hotel-epe | listed |
+| 205 | Timeless Beach Resort & Hotel | Okun-Ajah, Ajah | timeless-beach-resort-okun-ajah | listed |
+| 206 | Ellyxville Hotel | Lekki Phase 1 | ellyxville-hotel-lekki-phase-1 | listed |
+| 207 | Ambience Hotel and Resort | Magodo Phase II GRA | ambience-hotel-and-resort-magodo | listed |
+| 208 | Hadmof Hotel and Suites | Ikeja (Alausa side) | hadmof-hotel-and-suites-ikeja | listed |
+| 209 | Villa Maxili Hotel & Apartments | Egbeda, Alimosho | villa-maxili-hotel-egbeda | listed |
+| 210 | Formula 2 Hotel & Suites | Ajao Estate, Oshodi-Isolo | formula-2-hotel-ajao-estate | listed |
+| 211 | Place2be Hotel | Iyana-Ipaja, Alimosho | place2be-hotel-iyana-ipaja | listed |
+| 212 | Royal Terrace Hotel and Towers | Oke-Afa, Isolo | royal-terrace-hotel-and-towers-isolo | listed |
+| 213 | Cynergy Suites | Apapa Quays | cynergy-suites-apapa | listed |
+| 214 | The Metropolis Lekki | Lekki Phase 1 | the-metropolis-lekki | listed |
+| 215 | IcEmpire Signature, Ogba | Ogba, Ikeja | icempire-signature-ogba | listed |
+| 216 | PCG Homes | Oniru, Victoria Island | pcg-homes-oniru | listed |
+| 217 | Bluewater Sapphire Tower | Oniru, Victoria Island | bluewater-sapphire-tower-oniru | listed |
+| 218 | Erere Homes | Ajah (Royal Gardens Estate) | erere-homes-ajah | listed |
+| 219 | BOF Residences | Akoka, Yaba | bof-residences-akoka-yaba | listed |
+| 220 | Tobby Royal Suites | Opebi, Ikeja | tobby-royal-suites-opebi-ikeja | listed |
+| 221 | Milestone Boutique Apartments | Omole Phase 1, Ikeja | milestone-boutique-apartments-omole-ikeja | listed |
+| 222 | The Milton Apartments | Oregun, Ikeja | the-milton-apartments-oregun-ikeja | listed |
+| 223 | Adunola Villa Serviced Apartment | Surulere (Bode Thomas/Akerele axis) | adunola-villa-surulere | listed |
+
 ## Names to AVOID (collisions / confusion)
 
 - **Lagos Continental Hotel** — was held back in batch 1 because the invented demo "Lagos Continental Suites" was confusingly similar. The demo was retired with migration 003, so the real hotel is now listed (row 11). Remove this warning when the demo is gone from all live copies — it is.
@@ -388,6 +418,31 @@
 - **City End Luxury Hotel & Apartment, Ikorodu** — held back: no quoted naira nightly rate found. Unblock by phoning the directory number.
 - **Epe and Badagry** remain uncovered beyond already-listed properties — no property there met the two-source + current-naira standard.
 
+- **RingRuby — at least four properties, never merge:** United Estate Sangotedo (row 200), Oduduwa Way Ikeja GRA (row 201), Value County Estate Sangotedo (6 Mary Ilusemiti, Ogidan, not listed), Eso Close / Oladipo Bateye Ikeja (not listed). Plistbooking "RingRuby Sangotedo" listings do not state the branch and match neither official tariff — never use as a branch price source. Five Clover group also operates RingRuby and The Cordis brands.
+- **Five Clover — three properties, never merge (updated):** Five Clover Hotel Monastery Sangotedo (listed batch 9), Five Clover Inn Abijo GRA (row 203), Five Clover Ilupeju (held, no prices; address conflict 36 vs 23 Town Planning Way).
+- **Somerset — two properties, never merge (updated):** Somerset Suites Surulere (row 202; somersetsuites.org is ITS site) ≠ Somerset Suites and Apartments, Osborne Foreshore Estate Ikoyi (listed batch 9).
+- **Ambience — two properties, never merge:** Ambience Hotel and Resort Magodo (row 207) ≠ Best Western Plus Ambience Hotel Ikeja (already listed).
+- **Ivy — three properties, never merge:** Ivy Hotel Epe (row 204) ≠ Ivy Hotel Ikeja (Aromire/Allen) ≠ Ivy Hotel Emerald Ikeja GRA. Ivy Epe phone verification conflicted — do not publish until re-checked on the official site.
+- **Timeless Beach Resort Okun-Ajah** (row 205) ≠ Paradise Beach Resort Okun-Ajah (held, CrystalBeds-only rate) — same road area, different resorts.
+- **Hadmof Hotel and Suites Ikeja** (row 208) ≠ Hadmof Inn Yaba/Ijegun.
+- **Place2be Hotel Iyana-Ipaja** (row 211) ≠ 2Be Hotels Suites & Events, Agbado (Ifako-Ijaiye, no pool).
+- **Cynergy Suites Apapa** (row 213) ≠ Cynergy Suites Royale, Ajah. Directory phones conflict — publish none.
+- **The Metropolis Lekki** (row 214) ≠ Metro Apartments Victoria Island (listed batch 9). ₦260,000 is an agent-quoted 3-bed rate + ₦100,000 caution fee; verify true from-price/unit mix.
+- **IcEmpire — two locations, both now listed, never merge:** 212 Olaniyi Street Ifako-Ijaiye (batch 9) and 1a/B Icempire Close, Harmony Estate, Ogba (row 215). icempireshortlet.com now loads (HTTP 200; batch-9 406 note superseded for Ogba) — contacts still not borrowed across branches. DeluxebyOVA/other hosts market units in the same Harmony Estate complex — duplicate-complex risk, do not add a second Harmony Estate brand without operator confirmation.
+- **Bluewater Sapphire Tower Oniru** (row 217; official domain saphiretowers.com, one "p") ≠ Sapphire Residences by Crystal (Ikeja GRA/Magodo, held USD-only). Floor price may be bait/stale (3-night min on that listing); at least one unit listing said "shortlet not allowed" — verify building rules before promoting as bookable.
+- **PCG Homes Oniru** (row 216) is a branded operator across units, not one identified building — verify single-property status; pool NOT confirmed.
+- **Erere Homes** (row 218) — official rate re-verify (site last updated ~Jan 2026); 4/5-bed price text garbled, unpublished; ignore junk template phone +41223456788.
+- **BOF Residences** (row 219) — weekend/festive rates, ₦15,000 cleaning, ₦50,000 caution, minimum stays must show with the price. Solar backup does NOT guarantee uninterrupted power.
+- **Tobby Royal Suites** (row 220) — official tiers from ₦40,000 vs agent two-bedrooms ₦140,000–₦220,000; mixed hotel/apartment classification, presented as serviced suites/apartments.
+- **Milestone** (row 221) name variant "Apartments" vs "Aparthotels"; no house number published. **The Milton** (row 222) ₦45,000 vs ₦85,000 one-bed conflict. **Adunola Villa** (row 223) street-address conflict (Ajose Adeogun, Bode Thomas vs 17 Sabiu Ajose, Akerele) — area only published; promo rate, 2-night minimum.
+- **Adeloo Suites Lekki Phase 1** (held) — adeloosuites.com hijacked by an unrelated gambling site, never publish. Vivee Aura domain remains expired.
+- **Carliza Apapa** held on staleness (suite-only rate, listing ~1,153 days old). **Esporta Magodo** held (calendar unverifiable + address conflict); Esporta Yaba USD-only. **Diamond Bucknor/Alimosho, The Nest Ikeja GRA, De Prince Guest House Ikoyi** still held.
+- **The Colossus Lagos "Maryland" — FLAG carried forward, do not list** (see batch 9).
+- **City End Ikorodu, Beni Gold VI, LimeRidge Osborne, BeeSprings Surulere (= formerly Suru Express), Pearlwort Alausa (≠ Pearl Wood Ikeja), The Lilygate** — all re-verified 13 Dec, still USD-only/no naira tariff, held.
+- **God's Touch RFK, Escalade Homes, De Grandeur Tower, Seattle + Pier Harbour (SRS), Linkview, Apartment 60, Paradise Magodo** — apartment holds re-verified 13 Dec, still held.
+- **Badagry** remains uncovered beyond already-listed properties — Rollykings is the closest candidate (batch 11 reserve); Diaspora Suites (no address) and More Care (no second source) held.
+- **Batch 11 hotel reserves:** Offshoreroomz Agege ₦25,000, Dipri Suites Festac ₦28,875, Rollykings Badagry ₦19,800 (rollykingshotel.com dead, never publish), Sun On Opebi ₦22,000 (≠ Sun Heavens chain), Maple Lekki Phase 1 ₦90,000 (≠ Maple Lagos restaurant, ≠ Mapleview Ajah), Angel Hotel VI ₦120,000 suite-only, Aso Rock Ikotun ₦17,000, Excellence Ogba ₦81,000 Royal Suite only (not a from-price).
+
 ## Batch log
 
 - **Batch 1** — 4 Dec 2026 — 10 hotels (above). Research: `docs/lagos-batch-1-research.md`.
@@ -400,3 +455,4 @@
 - **Batch 7** — 10 Dec 2026 — 15 hotels + 10 apartments (25 listings, rows 124–148 above). Research: `docs/lagos-batch-7-research.md`. Full daily batch verified this round. One candidate struck at assembly: Lifestyle18 (Ikate Elegushi) — already live as `lifestyle18-lekki`, same address; caught at assembly, never list again. Stand-in images generated for 15 properties with no usable official photo; 10 official photos downloaded and hosted in-repo. No new `remotePatterns` hosts (cap 50, currently 39). Migrations 007 (batch 3), 008 (batch 4), 009 (batch 5), 010 (batch 6) and 011 (batch 7) will ALL await manual Supabase SQL Editor runs once pushed — the DB still holds only 35 rows. Listed 15 Dec 2026 (batches 5–12 pushed together on Joel's go-ahead).
 - **Batch 8** — 11 Dec 2026 — 15 hotels + 10 apartments (25 listings, rows 149–173 above). Research: `docs/lagos-batch-8-research.md`. Full daily batch verified this round; several earlier holds cleared (Best Western Plus Ambience — official naira tariff found; Serena, Suru Express Plus Ikorodu, Providha, La Vintage Apartelle). Best Western Plus Ambience is the only confirmed star rating in the batch (4-star). Stand-in images generated for 8 properties with no usable official photo; 17 official photos downloaded and hosted in-repo. No new `remotePatterns` hosts (cap 50, currently 39). Migrations 007 (batch 3), 008 (batch 4), 009 (batch 5), 010 (batch 6), 011 (batch 7) and 012 (batch 8) will ALL await manual Supabase SQL Editor runs once pushed — the DB still holds only 35 rows. Listed 15 Dec 2026 (batches 5–12 pushed together on Joel's go-ahead).
 - **Batch 9** — 12 Dec 2026 — 15 hotels + 10 apartments (25 listings, rows 174–198 above). Research: `docs/lagos-batch-9-research.md`. Full daily batch verified; 9 of 10 starting hotel candidates listed (City End Ikorodu held — no naira rate). No confirmed star rating in this batch. Stand-in images generated for 18 properties with no usable official photo; 7 official photos downloaded and hosted in-repo. No new `remotePatterns` hosts (cap 50, currently 39). Migrations 007 (batch 3), 008 (batch 4), 009 (batch 5), 010 (batch 6), 011 (batch 7), 012 (batch 8) and 013 (batch 9) will ALL await manual Supabase SQL Editor runs once pushed — the DB still holds only 35 rows. Listed 15 Dec 2026 (batches 5–12 pushed together on Joel's go-ahead).
+- **Batch 10** — 13 Dec 2026 — 15 hotels + 10 apartments (25 listings, rows 199–223 above). Research: `docs/lagos-batch-10-research.md`. Full daily batch verified; RingRuby branch confusion resolved (United Estate + Oduduwa Way listed as separate rows), Five Clover Inn Abijo and Somerset Surulere cleared, Epe covered (Ivy Hotel), Metropolis and IcEmpire Ogba holds lifted. No confirmed star rating in this batch. Stand-in images generated for 13 properties with no usable official photo; 12 official photos downloaded and hosted in-repo. No new `remotePatterns` hosts (cap 50, currently 39). Migrations 007 (batch 3) through 014 (batch 10) will ALL await manual Supabase SQL Editor runs once pushed — the DB still holds only 35 rows. Listed 15 Dec 2026 (batches 5–12 pushed together on Joel's go-ahead).
