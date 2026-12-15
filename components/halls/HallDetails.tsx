@@ -134,10 +134,17 @@ export function HallDetails({ hall }: { hall: Hall }) {
                 <UsersRound className="h-4 w-4 text-royal-600" aria-hidden />
                 Up to {hall.capacity.toLocaleString()} guests
               </span>
-              <span className="flex items-center gap-1.5 font-bold text-navy-900">
-                <Star className="h-4 w-4 fill-gold-400 text-gold-400" aria-hidden />
-                {hall.rating.toFixed(1)} · {hall.reviewsCount} reviews
-              </span>
+              {hall.rating > 0 && (
+                <span className="flex items-center gap-1.5 font-bold text-navy-900">
+                  <Star className="h-4 w-4 fill-gold-400 text-gold-400" aria-hidden />
+                  {hall.rating.toFixed(1)} · {hall.reviewsCount} reviews
+                </span>
+              )}
+              {hall.verificationStatus !== "verified" && (
+                <span className="rounded-full bg-gold-500 px-3 py-1 text-xs font-extrabold uppercase tracking-wide text-navy-950">
+                  Directory listing — not yet bookable
+                </span>
+              )}
             </p>
 
             <section className="mt-8" aria-labelledby="about-heading">
@@ -163,22 +170,68 @@ export function HallDetails({ hall }: { hall: Hall }) {
                 ))}
               </ul>
             </section>
+
+            {hall.guide && hall.guide.length > 0 && (
+              <section className="mt-8 space-y-6" aria-label="Hall guide">
+                {hall.guide.map((g) => (
+                  <div key={g.heading}>
+                    <h2 className="text-xl font-bold text-navy-900">{g.heading}</h2>
+                    {g.paragraphs.map((para, i) => (
+                      <p key={i} className="mt-2 leading-relaxed text-slate-600">{para}</p>
+                    ))}
+                  </div>
+                ))}
+              </section>
+            )}
+            {(hall.address || hall.phone || hall.website) && (
+              <section className="mt-8" aria-labelledby="contact-heading">
+                <h2 id="contact-heading" className="text-xl font-bold text-navy-900">Venue contact</h2>
+                <ul className="mt-2 space-y-1 text-slate-600">
+                  {hall.address && <li>{hall.address}</li>}
+                  {hall.phone && <li>{hall.phone}</li>}
+                  {hall.website && (
+                    <li>
+                      <a href={hall.website} target="_blank" rel="noreferrer" className="font-semibold text-royal-600 hover:text-royal-700">
+                        Official website
+                      </a>
+                    </li>
+                  )}
+                </ul>
+              </section>
+            )}
           </div>
 
-          {/* Enquiry card */}
+          {/* Enquiry / directory card */}
           <aside className="h-fit rounded-2xl border border-mist-200 bg-white p-6 shadow-lg lg:sticky lg:top-24">
             <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">
               Hire from
             </p>
-            <p className="mt-1 text-3xl font-extrabold text-navy-900">
-              {formatNaira(hall.pricePerDay)}
-              <span className="text-base font-medium text-slate-500"> / day</span>
-            </p>
+            {hall.pricePerDay > 0 ? (
+              <p className="mt-1 text-3xl font-extrabold text-navy-900">
+                {formatNaira(hall.pricePerDay)}
+                <span className="text-base font-medium text-slate-500"> / day</span>
+              </p>
+            ) : (
+              <p className="mt-1 text-3xl font-extrabold text-navy-900">Price on request</p>
+            )}
+            {hall.priceNote && <p className="mt-1 text-xs text-slate-500">{hall.priceNote}</p>}
             <p className="mt-1 text-sm text-slate-500">
               Up to {hall.capacity.toLocaleString()} guests
             </p>
 
-            {reference ? (
+            {hall.verificationStatus !== "verified" ? (
+              <div className="mt-6 rounded-2xl bg-mist-50 p-5 text-center">
+                <h2 className="text-lg font-bold text-navy-900">Not yet bookable on RoomFinder</h2>
+                <p className="mt-1 text-sm text-slate-600">
+                  This hall is a directory listing. It becomes bookable once the
+                  owner claims it and the RoomFinder team verifies it in person.
+                  {hall.phone ? " To enquire today, contact the venue directly." : ""}
+                </p>
+                <Link href="/auth/list-property" className="mt-4 inline-block rounded-full bg-royal-600 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-royal-700">
+                  Own this hall? Claim it
+                </Link>
+              </div>
+            ) : reference ? (
               <div className="mt-6 rounded-2xl bg-emerald-50 p-5 text-center">
                 <CheckCircle2 className="mx-auto h-10 w-10 text-emerald-600" aria-hidden />
                 <h2 className="mt-3 text-lg font-bold text-navy-900">
@@ -290,8 +343,8 @@ export function HallDetails({ hall }: { hall: Hall }) {
         </div>
 
         <p className="mt-10 rounded-xl bg-mist-50 px-4 py-3 text-center text-xs leading-relaxed text-slate-500">
-          Demonstration data — this hall is an invented example for the RoomFinder
-          frontend demo, not a real venue. Prices are illustrative naira amounts.
+          Directory listing — details are from the venue's official pages and are
+          confirmed in person before the hall becomes bookable. Prices are indicative.
         </p>
       </div>
     </main>

@@ -8,7 +8,7 @@ export const instant = false;
 export const metadata: Metadata = {
   title: "Event Halls in Lagos — RoomFinder",
   description:
-    "Find event halls in Lagos for weddings, conferences and parties. Search by name, area or budget — from 150 to 800 guests.",
+    "Find real event halls in Lagos for weddings, conferences and parties. Search by name, area or budget.",
 };
 
 export default async function EventHallsPage() {
@@ -21,8 +21,8 @@ export default async function EventHallsPage() {
             Event halls in Lagos
           </h1>
           <p className="mt-1 text-sm text-white/70">
-            Weddings, conferences and parties — find a hall that fits your
-            guests and your budget.
+            Weddings, conferences and parties — real Lagos halls, added
+            daily. Directory listings become bookable once claimed and verified.
           </p>
         </div>
       </div>

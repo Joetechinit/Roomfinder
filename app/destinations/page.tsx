@@ -1,26 +1,25 @@
 import type { Metadata } from "next";
 import { MapPin } from "lucide-react";
-import { destinations } from "@/data/destinations";
+import { countByDestination, destinations } from "@/data/destinations";
 import { DestinationCard } from "@/components/destinations/DestinationCard";
-import { getProperties } from "@/lib/data";
+import { getDirectoryProperties } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Destinations in Lagos — RoomFinder",
   description:
-    "Explore the best Lagos areas to stay in — Lekki, Victoria Island, Ikoyi, Ikeja, Ajah, Surulere, Yaba and Ikorodu.",
+    "Explore the best Lagos areas to stay in — Lekki, Victoria Island, Ikoyi, Ikeja, Ajah, Surulere, Yaba, Festac, Badagry and more.",
 };
 
 /** Live data on every request — see lib/data.ts (connection()). */
 export const instant = false;
 
 export default async function DestinationsPage() {
-  // The counts on the cards are verified hotels only — an area with
-  // no verified stay shows 0, and its page shows the empty state.
-  const verified = await getProperties();
-  const verifiedCount = (slug: string) => {
-    const area = slug.replace(/-/g, " ");
-    return verified.filter((h) => h.area.toLowerCase().includes(area)).length;
-  };
+  // Counts are the listed directory properties in each location —
+  // every listed property is applied to exactly one location via
+  // destinationSlugForArea(). Verified/bookable stays are a subset
+  // of these, never the count itself.
+  const listed = await getDirectoryProperties();
+  const counts = countByDestination(listed);
 
   return (
     <main className="min-h-screen bg-white">
@@ -45,7 +44,7 @@ export default async function DestinationsPage() {
           {destinations.map((d) => (
             <DestinationCard
               key={d.slug}
-              destination={{ ...d, propertiesCount: verifiedCount(d.slug) }}
+              destination={{ ...d, propertiesCount: counts.get(d.slug) ?? 0 }}
             />
           ))}
         </div>

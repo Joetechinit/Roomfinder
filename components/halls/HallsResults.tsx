@@ -50,7 +50,7 @@ export function HallsResults({ halls }: { halls: Hall[] }) {
           </button>
         </form>
         <p className="mt-3 text-xs text-slate-400">
-          Try “Lekki”, “Ikoyi Royal” or “₦1m” — one search does it all.
+          Try “Victoria Island”, “Landmark” or “₦1m” — one search does it all.
         </p>
       </div>
 
@@ -68,7 +68,7 @@ export function HallsResults({ halls }: { halls: Hall[] }) {
           <h2 className="mt-4 text-xl font-bold text-navy-900">No halls match your search</h2>
           <p className="mt-2 max-w-md text-sm text-slate-500">
             Try a different name, another area, or a higher price — e.g.
-            “Lekki”, “Ikoyi Royal” or “₦1m”.
+            “Victoria Island”, “Landmark” or “₦1m”.
           </p>
           <button
             type="button"
@@ -87,8 +87,8 @@ export function HallsResults({ halls }: { halls: Hall[] }) {
       )}
 
       <p className="mt-10 rounded-xl bg-mist-50 px-4 py-3 text-center text-xs leading-relaxed text-slate-500">
-        Demonstration data — the halls shown are invented examples for the RoomFinder
-        frontend demo, not real venues. Prices are illustrative naira amounts per day.
+        Directory listings — halls become bookable once the owner claims them and
+        RoomFinder verifies them in person. Prices are indicative; confirm with the venue.
       </p>
     </div>
   );

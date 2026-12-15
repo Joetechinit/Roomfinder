@@ -127,20 +127,33 @@ export interface PayoutDetails {
   accountName: string;
 }
 
-/** An event hall for hire in Lagos (demonstration data). */
+/** An event hall. Real halls are directory listings (unclaimed,
+ *  not yet bookable) until the owner claims and RoomFinder verifies
+ *  them — same model as hotels. pricePerDay 0 = price on request
+ *  (no verified rate published); rating 0 = no RoomFinder reviews. */
 export interface Hall {
   id: number;
   slug: string;
   name: string;
   city: string;
   area: string;
-  capacity: number; // max guests
-  rating: number; // guest rating out of 10
+  capacity: number; // max guests, verified setup noted in guide
+  rating: number; // guest rating out of 10; 0 = none yet
   reviewsCount: number;
-  pricePerDay: number; // NGN
+  pricePerDay: number; // NGN; 0 = price on request
   image: string;
   facilities: string[];
   description: string;
+  verificationStatus?: VerificationStatus;
+  address?: string;
+  phone?: string;
+  email?: string;
+  website?: string;
+  metaTitle?: string;
+  metaDescription?: string;
+  priceNote?: string;
+  guide?: ArticleSection[];
+  imageMissing?: boolean;
 }
 
 export interface DestinationNeighbourhood {
@@ -154,7 +167,7 @@ export interface Destination {
   name: string;
   tagline: string;
   image: string;
-  /** Demonstration property count — not real inventory. */
+  /** Listed directory properties in this location (derived live). */
   propertiesCount: number;
   /** Short introduction shown on the destination landing page. */
   intro: string;

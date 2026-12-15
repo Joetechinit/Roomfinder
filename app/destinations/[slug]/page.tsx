@@ -4,10 +4,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CalendarDays, Car, MapPin, Plane, Star } from "lucide-react";
 import {
+  countByDestination,
+  destinationSlugForArea,
   destinations,
   getDestinationBySlug,
 } from "@/data/destinations";
-import { getProperties } from "@/lib/data";
+import { getDirectoryProperties } from "@/lib/data";
 import { HotelCard } from "@/components/homepage/HotelCard";
 import { DestinationCard } from "@/components/destinations/DestinationCard";
 
@@ -46,23 +48,25 @@ export default async function DestinationPage({
     notFound();
   }
 
-  // Featured stays are verified hotels in this area only — never
-  // padded with stays from other areas, and never unverified.
-  const verified = await getProperties();
-  const area = destination.slug.replace(/-/g, " ");
-  const featuredHotels = verified
-    .filter((h) => h.area.toLowerCase().includes(area))
-    .sort((a, b) => b.rating - a.rating)
-    .slice(0, 4);
+  // Listed directory properties applied to this location — never
+  // padded with stays from other areas. Verified stays sort first;
+  // unclaimed listings show as directory listings, not yet bookable.
+  const listed = await getDirectoryProperties();
+  const counts = countByDestination(listed);
+  const inArea = listed.filter(
+    (h) => destinationSlugForArea(h.area) === destination.slug
+  );
+  const featuredHotels = [...inArea]
+    .sort((a, b) => {
+      const av = a.verificationStatus === "verified" ? 0 : 1;
+      const bv = b.verificationStatus === "verified" ? 0 : 1;
+      return av - bv || a.name.localeCompare(b.name);
+    })
+    .slice(0, 8);
   const related = destinations
     .filter((d) => d.slug !== destination.slug)
     .slice(0, 4)
-    .map((d) => ({
-      ...d,
-      propertiesCount: verified.filter((h) =>
-        h.area.toLowerCase().includes(d.slug.replace(/-/g, " ")),
-      ).length,
-    }));
+    .map((d) => ({ ...d, propertiesCount: counts.get(d.slug) ?? 0 }));
 
   const travelInfo = [
     {
@@ -107,9 +111,9 @@ export default async function DestinationPage({
           </h1>
           <p className="mt-2 max-w-2xl text-lg text-white/85">{destination.tagline}</p>
           <p className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1.5 text-sm font-semibold text-white backdrop-blur">
-            {featuredHotels.length > 0
-              ? `${featuredHotels.length} verified ${featuredHotels.length === 1 ? "stay" : "stays"}`
-              : "No verified stays yet"}
+            {inArea.length > 0
+              ? `${inArea.length} listed ${inArea.length === 1 ? "property" : "properties"}`
+              : "No listed properties yet"}
           </p>
         </div>
       </div>
@@ -157,8 +161,8 @@ export default async function DestinationPage({
               </h2>
               <p className="mt-1 text-slate-600">
                 {featuredHotels.length > 0
-                  ? "Verified hotels in this area — visited in person and confirmed with the owner."
-                  : "No verified stays here yet — every hotel is visited in person and confirmed with the owner before it is listed."}
+                  ? "Hotels and apartments listed in this area. Verified stays are bookable; directory listings become bookable once the owner claims them and RoomFinder verifies them in person."
+                  : "No properties listed here yet — check back soon, or list your hotel if you own one here."}
               </p>
             </div>
             <Link
@@ -172,7 +176,7 @@ export default async function DestinationPage({
           {featuredHotels.length === 0 ? (
             <div className="mt-7 flex flex-col items-center rounded-3xl border border-dashed border-mist-300 bg-white px-6 py-14 text-center">
               <p className="max-w-md text-sm leading-relaxed text-slate-500">
-                No verified stays in {destination.name} yet. Check back soon,
+                No listed properties in {destination.name} yet. Check back soon,
                 or list your hotel if you own one here.
               </p>
               <Link

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { halls } from "@/data/halls";
+import { realHalls } from "@/data/real-halls";
 import { getHallBySlug } from "@/lib/data";
 
 /** Live data on every request — see lib/data.ts (connection()). */
@@ -8,7 +8,7 @@ export const instant = false;
 import { HallDetails } from "@/components/halls/HallDetails";
 
 export async function generateStaticParams() {
-  return halls.map((hall) => ({ slug: hall.slug }));
+  return realHalls.map((hall) => ({ slug: hall.slug }));
 }
 
 export async function generateMetadata({
@@ -22,8 +22,10 @@ export async function generateMetadata({
     return { title: "Event hall not found — RoomFinder" };
   }
   return {
-    title: `${hall.name} — ${hall.area}, Lagos | RoomFinder`,
-    description: `${hall.name}: an event hall in ${hall.area}, Lagos for up to ${hall.capacity} guests. From ₦${hall.pricePerDay.toLocaleString()} per day (demonstration data).`,
+    title: hall.metaTitle ?? `${hall.name} — ${hall.area}, ${hall.city} | RoomFinder`,
+    description:
+      hall.metaDescription ??
+      `${hall.name}: an event hall in ${hall.area}, ${hall.city} for up to ${hall.capacity} guests.`,
   };
 }
 

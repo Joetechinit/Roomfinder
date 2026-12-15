@@ -1,7 +1,8 @@
 import { cache } from "react";
 import { connection } from "next/server";
 import { getServerSupabase, isSupabaseConfigured } from "@/lib/supabase";
-import { halls as demoHalls, getHallBySlug as demoHallBySlug } from "@/data/halls";
+import { halls as demoHalls } from "@/data/halls";
+import { getRealHallBySlug, realHalls } from "@/data/real-halls";
 import { getRoomsForHotel as demoRoomsForHotel } from "@/data/rooms";
 import { getRealHotelBySlug, realHotels } from "@/data/real-hotels";
 import { mapDbBookingToDemo, type DbBookingRow } from "@/lib/bookings";
@@ -736,45 +737,88 @@ export async function getRoomsForProperty(property: Hotel): Promise<Room[]> {
 
 /* ---------- Halls ---------- */
 
-/** All active event halls, best rated first. Demo data on any failure. */
+/** The 8 invented demo halls — kept in data/halls.ts and seeded in
+ *  the database for the frontend demo, but never guest-facing now
+ *  that real directory halls exist. */
+const DEMO_HALL_SLUGS = new Set(demoHalls.map((h) => h.slug));
+
+function mergeHall(fileHall: Hall, dbHall: Hall): Hall {
+  return {
+    ...dbHall,
+    verificationStatus: fileHall.verificationStatus,
+    address: fileHall.address,
+    phone: fileHall.phone,
+    email: fileHall.email,
+    website: fileHall.website,
+    metaTitle: fileHall.metaTitle,
+    metaDescription: fileHall.metaDescription,
+    priceNote: fileHall.priceNote,
+    guide: fileHall.guide,
+    imageMissing: fileHall.imageMissing,
+    image: dbHall.image || fileHall.image,
+    pricePerDay: dbHall.pricePerDay || fileHall.pricePerDay,
+  };
+}
+
+/**
+ * Real event halls — the directory (data/real-halls.ts) merged with
+ * database rows by slug, demo halls excluded. The data file
+ * guarantees halls render before migrations are run, same model as
+ * the hotel directory. Sorted by name.
+ */
 export const getHalls = cache(async (): Promise<Hall[]> => {
   await connection();
+  const bySlug = new Map<string, Hall>();
+  for (const hall of realHalls) bySlug.set(hall.slug, hall);
   try {
-    if (!isSupabaseConfigured()) return demoHalls;
-    const supabase = getServerSupabase();
-    const { data, error } = await supabase
-      .from("halls")
-      .select(
-        "slug,name,city,area,capacity,rating,reviews_count,price_per_day,image,facilities,description"
-      )
-      .eq("is_active", true)
-      .order("rating", { ascending: false });
-    if (error || !data || data.length === 0) return demoHalls;
-    return (data as unknown as HallRow[]).map(mapHall);
-  } catch {
-    return demoHalls;
-  }
-});
-
-export const getHallBySlug = cache(
-  async (slug: string): Promise<Hall | undefined> => {
-    await connection();
-    try {
-      if (!isSupabaseConfigured()) return demoHallBySlug(slug);
+    if (isSupabaseConfigured()) {
       const supabase = getServerSupabase();
       const { data, error } = await supabase
         .from("halls")
         .select(
           "slug,name,city,area,capacity,rating,reviews_count,price_per_day,image,facilities,description"
         )
-        .eq("slug", slug)
-        .eq("is_active", true)
-        .maybeSingle();
-      if (error || !data) return demoHallBySlug(slug);
-      return mapHall(data as unknown as HallRow);
-    } catch {
-      return demoHallBySlug(slug);
+        .eq("is_active", true);
+      if (!error && data) {
+        for (const row of data as unknown as HallRow[]) {
+          if (DEMO_HALL_SLUGS.has(row.slug)) continue;
+          const dbHall = mapHall(row);
+          const fileHall = bySlug.get(row.slug);
+          bySlug.set(row.slug, fileHall ? mergeHall(fileHall, dbHall) : dbHall);
+        }
+      }
     }
+  } catch {
+    // The data file still renders.
+  }
+  return [...bySlug.values()].sort((a, b) => a.name.localeCompare(b.name));
+});
+
+export const getHallBySlug = cache(
+  async (slug: string): Promise<Hall | undefined> => {
+    await connection();
+    if (DEMO_HALL_SLUGS.has(slug)) return undefined;
+    const fileHall = getRealHallBySlug(slug);
+    try {
+      if (isSupabaseConfigured()) {
+        const supabase = getServerSupabase();
+        const { data, error } = await supabase
+          .from("halls")
+          .select(
+            "slug,name,city,area,capacity,rating,reviews_count,price_per_day,image,facilities,description"
+          )
+          .eq("slug", slug)
+          .eq("is_active", true)
+          .maybeSingle();
+        if (!error && data) {
+          const dbHall = mapHall(data as unknown as HallRow);
+          return fileHall ? mergeHall(fileHall, dbHall) : dbHall;
+        }
+      }
+    } catch {
+      // Fall through to the data file.
+    }
+    return fileHall;
   }
 );
 

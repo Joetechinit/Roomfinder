@@ -5,10 +5,13 @@ const img = (id: string, w = 1200) =>
   `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=80`;
 
 /**
- * DEMONSTRATION DATA — property counts are the demo inventory on
- * this site, not real Lagos figures. Destination write-ups are
- * general travel guidance from the RoomFinder team. RoomFinder
- * launches in Lagos first: every destination below is a Lagos area.
+ * Destination write-ups are general travel guidance from the
+ * RoomFinder team. Property counts are NOT stored here — pages
+ * derive them live from the listed directory properties
+ * (getDirectoryProperties) via destinationSlugForArea() below, so
+ * every listed property counts under exactly one location.
+ * RoomFinder launches in Lagos first: every destination below is
+ * a Lagos area.
  */
 export const destinations: Destination[] = [
   {
@@ -163,6 +166,120 @@ export const destinations: Destination[] = [
     gettingThere: "From the airport it is 60–90 minutes by road. The Ikorodu Road is the main route — allow time for traffic.",
     gettingAround: "Ride-hailing works, and local buses and keke cover the town cheaply. The waterfront is best explored on foot.",
   },
+  {
+    id: 9,
+    slug: "festac",
+    name: "Festac & Amuwo-Odofin",
+    tagline: "Planned streets, family hotels and easy mainland access",
+    image: "/images/hotels/benny-hotel-festac.jpg",
+    propertiesCount: 0,
+    intro:
+      "Festac Town is one of Lagos's planned neighbourhoods — wide avenues, numbered closes and a calm, residential feel. Its hotels suit family visits and mainland business, with the Lagos–Badagry Expressway and the Mile 2 interchange close by.",
+    neighbourhoods: [
+      { name: "Festac Town", note: "The planned estate — avenues, closes and family hotels." },
+      { name: "Amuwo-Odofin", note: "The wider district around Festac, towards the waterfront." },
+      { name: "Mile 2", note: "The big interchange — transport links across Lagos." },
+      { name: "Satellite Town", note: "Residential streets between Festac and the expressway." },
+    ],
+    bestTime: "Festac works all year. The dry months (November–March) are the most comfortable for getting around.",
+    gettingThere: "From the airport it is 45–75 minutes by road via Oshodi and Mile 2, depending on traffic.",
+    gettingAround: "Ride-hailing covers Festac well, and buses run from Mile 2 to most of Lagos.",
+  },
+  {
+    id: 10,
+    slug: "apapa",
+    name: "Apapa",
+    tagline: "The port district — business stays by the water",
+    image: "/images/hotels/karma-hotel-apapa.jpg",
+    propertiesCount: 0,
+    intro:
+      "Apapa is Lagos's port district — shipping offices, warehouses and the quays, with business hotels and serviced apartments for people working around the ports. Apapa GRA keeps a quieter, residential side away from the truck routes.",
+    neighbourhoods: [
+      { name: "Apapa GRA", note: "The quiet residential quarter, away from the port traffic." },
+      { name: "Apapa Quays", note: "By the waterfront and the shipping offices." },
+      { name: "Creek Road", note: "Hotels and offices along the main Apapa corridor." },
+      { name: "Liverpool", note: "The old port-side streets near the terminals." },
+    ],
+    bestTime: "Apapa is a business stay all year round; the dry season is easiest for moving around the port roads.",
+    gettingThere: "From the airport it is 45–90 minutes by road. Allow extra time — port traffic can be slow.",
+    gettingAround: "Ride-hailing and company cars are the norm. Plan around truck traffic on the main roads.",
+  },
+  {
+    id: 11,
+    slug: "badagry",
+    name: "Badagry",
+    tagline: "History, beaches and a slower Lagos",
+    image: "/images/hotels/sycomore-hotels-badagry.jpg",
+    propertiesCount: 0,
+    intro:
+      "Badagry is historic Lagos — an old coastal town of slave-route heritage sites, coconut beaches and lagoon resorts. It suits weekend escapes and history trips, at a pace far slower than the city centre.",
+    neighbourhoods: [
+      { name: "Badagry Town", note: "The historic centre — heritage sites and old streets." },
+      { name: "Ajara-Topa", note: "Residential streets on the edge of town." },
+      { name: "Whispering Palms", note: "The lagoon resort side of Badagry." },
+      { name: "Coconut Beach", note: "Sandy shoreline west of the town." },
+    ],
+    bestTime: "November to March is dry and sunny — best for the beaches and heritage walks.",
+    gettingThere: "From central Lagos it is about 90 minutes to two hours by road along the Lagos–Badagry Expressway.",
+    gettingAround: "Ride-hailing works in town; for the beaches and resorts, arrange a car with your hotel.",
+  },
+  {
+    id: 12,
+    slug: "epe-ibeju-lekki",
+    name: "Epe & Ibeju-Lekki",
+    tagline: "Resorts, lagoons and the new Lagos frontier",
+    image: "/images/hotels/procare-suites-and-resort-epe.jpg",
+    propertiesCount: 0,
+    intro:
+      "Epe and Ibeju-Lekki are Lagos's growing eastern frontier — lagoon resorts, the Lekki Free Trade Zone, new estates around Abijo and Awoyaya, and quiet beaches near Eleko. Stays here suit resort weekends and people working along the Lekki–Epe corridor.",
+    neighbourhoods: [
+      { name: "Epe Town", note: "The old lagoon town — resorts and local markets." },
+      { name: "Abijo & Awoyaya", note: "New estates and apartments along the expressway." },
+      { name: "Eleko", note: "Beachside calm near the free trade zone." },
+      { name: "Ibeju-Lekki", note: "The wider district — industry, estates and shoreline." },
+    ],
+    bestTime: "November to March is dry — best for the lagoon and beaches. December weekends fill the resorts.",
+    gettingThere: "From Lekki Phase 1 it is 45–90 minutes along the Lekki–Epe Expressway, depending on how far east you go.",
+    gettingAround: "Ride-hailing covers the corridor; distances are long, so plan trips rather than walking.",
+  },
+  {
+    id: 13,
+    slug: "oshodi-isolo",
+    name: "Oshodi-Isolo & Airport Road",
+    tagline: "Airport hotels and mainland crossroads",
+    image: "/images/hotels/airport-golden-tulip-hotel.jpg",
+    propertiesCount: 0,
+    intro:
+      "Oshodi-Isolo is mainland Lagos at its most connected — Ajao Estate's airport hotels, the Oshodi interchange and Isolo's industrial estates. It is the practical base for early flights, airport layovers and mainland business.",
+    neighbourhoods: [
+      { name: "Ajao Estate", note: "Airport hotels and apartments, minutes from the terminals." },
+      { name: "Oshodi", note: "The great interchange — buses and trains across Lagos." },
+      { name: "Isolo", note: "Industrial estates with business hotels nearby." },
+      { name: "Oke-Afa", note: "Residential streets on the Isolo side." },
+    ],
+    bestTime: "A year-round business base. Dry-season roads make airport runs easier.",
+    gettingThere: "Ajao Estate is 10–20 minutes from Murtala Muhammed International Airport (LOS).",
+    gettingAround: "Ride-hailing, buses from Oshodi and hotel airport shuttles cover the area well.",
+  },
+  {
+    id: 14,
+    slug: "alimosho-agege",
+    name: "Alimosho & Agege",
+    tagline: "Everyday Lagos — value stays on the mainland",
+    image: "/images/hotels/7th-rest-apartments.jpg",
+    propertiesCount: 0,
+    intro:
+      "Alimosho and Agege are everyday Lagos — Egbeda, Ipaja, Ikotun, Abule Egba and Agege itself, with honest hotels and apartments at mainland prices. A good base for family visits and anyone whose Lagos is the mainland.",
+    neighbourhoods: [
+      { name: "Egbeda", note: "Busy and central, with hotels along the main roads." },
+      { name: "Ipaja & Iyana-Ipaja", note: "A major mainland crossroads with value stays." },
+      { name: "Ikotun", note: "Markets, motor parks and budget-friendly hotels." },
+      { name: "Agege & Abule Egba", note: "Old mainland quarters with local hotels and apartments." },
+    ],
+    bestTime: "Year-round. December is festive and busy; the dry months are easiest for getting around.",
+    gettingThere: "From the airport it is 30–60 minutes by road, depending on traffic and which part you choose.",
+    gettingAround: "Buses, keke and ride-hailing cover the mainland cheaply. Allow time for traffic.",
+  },
 ];
 
 /**
@@ -182,4 +299,113 @@ export function getDestinationHotels(slug: string, count = 4): Hotel[] {
 
 export function getDestinationBySlug(slug: string): Destination | undefined {
   return destinations.find((d) => d.slug === slug);
+}
+
+/**
+ * Map a listed property's `area` to exactly one destination slug.
+ * Rules run in order — specific corridors first (Ajah before Lekki,
+ * Epe/Ibeju-Lekki before Ajah), so no property is double-counted and
+ * every Lagos area in the directory lands somewhere. Returns
+ * undefined only for an area no rule knows — new batches must add a
+ * rule (or a destination) when that happens, never leave a listed
+ * property uncounted.
+ */
+export function destinationSlugForArea(area: string): string | undefined {
+  const a = area.toLowerCase();
+  const has = (...keys: string[]) => keys.some((k) => a.includes(k));
+  if (has("badagry", "ajara")) return "badagry";
+  if (has("festac", "amuwo")) return "festac";
+  if (has("apapa")) return "apapa";
+  if (has("ikorodu", "odogunyan")) return "ikorodu";
+  if (
+    has("epe", "ibeju", "eleko", "awoyaya", "abijo", "poka", "noforija")
+  )
+    return "epe-ibeju-lekki";
+  if (
+    has(
+      "ajah",
+      "sangotedo",
+      "abraham adesanya",
+      "okun",
+      "thomas estate",
+      "royal gardens",
+      "palm city"
+    )
+  )
+    return "ajah";
+  if (has("banana island", "ikoyi", "parkview", "osborne", "bourdillon"))
+    return "ikoyi";
+  if (has("victoria island", "oniru", "eko atlantic")) return "victoria-island";
+  if (
+    has(
+      "lekki",
+      "ikate",
+      "chevron",
+      "agungi",
+      "ilasan",
+      "osapa",
+      "jakande",
+      "eti-osa"
+    )
+  )
+    return "lekki";
+  if (has("surulere", "iponri", "ijesha", "bode thomas", "mushin"))
+    return "surulere";
+  if (has("yaba", "sabo", "akoka", "alagomeji", "jibowu", "igbobi"))
+    return "yaba";
+  if (
+    has(
+      "ajao",
+      "oshodi",
+      "isolo",
+      "oke-afa"
+    ) &&
+    !a.includes("ikeja")
+  )
+    return "oshodi-isolo";
+  if (
+    has(
+      "egbeda",
+      "ipaja",
+      "ikotun",
+      "agege",
+      "abule egba",
+      "ifako",
+      "alimosho"
+    )
+  )
+    return "alimosho-agege";
+  if (
+    has(
+      "ikeja",
+      "opebi",
+      "allen",
+      "maryland",
+      "alausa",
+      "adeniyi",
+      "agidingbi",
+      "oregun",
+      "ogba",
+      "omole",
+      "ojodu",
+      "magodo",
+      "ogudu",
+      "ojota",
+      "anthony"
+    )
+  )
+    return "ikeja";
+  return undefined;
+}
+
+/** Count listed properties per destination slug (directory model). */
+export function countByDestination(
+  properties: { area: string }[]
+): Map<string, number> {
+  const counts = new Map<string, number>();
+  for (const p of properties) {
+    const slug = destinationSlugForArea(p.area);
+    if (slug) counts.set(slug, (counts.get(slug) ?? 0) + 1);
+  }
+  return counts;
 }
