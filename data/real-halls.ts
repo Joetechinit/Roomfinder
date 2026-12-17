@@ -286,7 +286,274 @@ export const realHalls: Hall[] = [
         ]
       }
     ]
-  }
+  },
+{
+  "id": 106,
+  "slug": "balmoral-convention-centre",
+  "name": "Balmoral Convention Centre",
+  "city": "Lagos",
+  "area": "Victoria Island",
+  "capacity": 4000,
+  "rating": 0,
+  "reviewsCount": 0,
+  "pricePerDay": 0,
+  "image": "/images/halls/balmoral-convention-centre.jpg",
+  "facilities": [
+    "Secured parking",
+    "Security",
+    "Changing rooms",
+    "Sound, lighting and screens via technical partners",
+    "Hotel rooms on site"
+  ],
+  "description": "A very large convention centre on the Federal Palace Hotel premises on Ahmadu Bello Way, Victoria Island, expandable for conferences, exhibitions, banquets and concerts.",
+  "verificationStatus": "unclaimed",
+  "address": "6-8 Ahmadu Bello Way, Victoria Island, Lagos",
+  "phone": "+234 700 700 6000",
+  "website": "https://balmoral.com.ng/why-us/balmoral-convention-centre-vi/",
+  "metaTitle": "Balmoral Convention Centre, Victoria Island | RoomFinder",
+  "metaDescription": "Balmoral Convention Centre at Federal Palace, Victoria Island, Lagos: up to 4,000 theatre-style or 2,500 banquet depending on floor plan.",
+  "priceNote": "Price on request — confirm current rates with the venue.",
+  "guide": [
+    {
+      "heading": "Where it is",
+      "paragraphs": [
+        "The centre sits on the Federal Palace Hotel premises at 6-8 Ahmadu Bello Way, Victoria Island, in the heart of the Island's hotel and office district."
+      ]
+    },
+    {
+      "heading": "The hall & capacity",
+      "paragraphs": [
+        "The venue's own page gives floor-plan-dependent capacities: theatre 3,500 to 4,000, hollow square 2,000 to 2,800, and banquet or cocktail 1,500 to 2,500, across about 2,100 square metres expandable to 5,000."
+      ]
+    },
+    {
+      "heading": "Events it suits",
+      "paragraphs": [
+        "Large conferences, exhibitions, award nights, banquets and concerts are its regular work, with hotel rooms on the same premises for out-of-town guests."
+      ]
+    },
+    {
+      "heading": "Facilities & good to know",
+      "paragraphs": [
+        "Secured parking, security, changing rooms and technical partners for sound, lighting and screens are listed by the venue. This is a directory listing: confirm rates and availability with the venue."
+      ]
+    }
+  ]
+},
+{
+  "id": 107,
+  "slug": "harbour-point",
+  "name": "Harbour Point",
+  "city": "Lagos",
+  "area": "Victoria Island",
+  "capacity": 1200,
+  "rating": 0,
+  "reviewsCount": 0,
+  "pricePerDay": 0,
+  "image": "/images/halls/harbour-point.jpg",
+  "facilities": [
+    "Fully air-conditioned",
+    "Changing rooms",
+    "Four caterer serveries",
+    "Multimedia facilities",
+    "Enclosed parking for 500+ cars",
+    "Three standby generators"
+  ],
+  "description": "A waterfront events venue on Wilmot Point Road, Victoria Island, run by Eventful Nigeria, with a main hall for banquets and conferences plus board and seminar rooms.",
+  "verificationStatus": "unclaimed",
+  "address": "4 Wilmot Point Road, off Ahmadu Bello Way, Victoria Island, Lagos",
+  "website": "https://eventfulnigeria.com/harbour-point/",
+  "metaTitle": "Harbour Point, Victoria Island — Event Hall | RoomFinder",
+  "metaDescription": "Harbour Point, Wilmot Point Road, Victoria Island, Lagos: main hall for 1,000 banquet or 1,200 theatre-style, with parking for 500+ cars.",
+  "priceNote": "Price on request — confirm current rates with the venue.",
+  "imageMissing": true,
+  "guide": [
+    {
+      "heading": "Where it is",
+      "paragraphs": [
+        "Harbour Point is on Wilmot Point Road off Ahmadu Bello Way, Victoria Island, close to the Island's hotels and the Lekki corridor."
+      ]
+    },
+    {
+      "heading": "The hall & capacity",
+      "paragraphs": [
+        "Operator Eventful Nigeria lists the main hall at 1,000 guests banquet-style or 1,200 theatre-style, alongside smaller board and seminar rooms."
+      ]
+    },
+    {
+      "heading": "Events it suits",
+      "paragraphs": [
+        "Weddings, corporate conferences, exhibitions and private celebrations suit the main hall, with the smaller rooms for meetings and breakouts."
+      ]
+    },
+    {
+      "heading": "Facilities & good to know",
+      "paragraphs": [
+        "The operator lists full air-conditioning, changing rooms, four caterer serveries, multimedia facilities, enclosed parking for over 500 cars, three standby generators and security. This is a directory listing: confirm rates and availability with the venue."
+      ]
+    }
+  ]
+},
+{
+  "id": 108,
+  "slug": "the-lekki-coliseum",
+  "name": "The Lekki Coliseum",
+  "city": "Lagos",
+  "area": "Lekki Phase 1",
+  "capacity": 1800,
+  "rating": 0,
+  "reviewsCount": 0,
+  "pricePerDay": 0,
+  "image": "/images/halls/the-lekki-coliseum.jpg",
+  "facilities": [
+    "Imperial Hall with mezzanine",
+    "Skyview rooftop",
+    "Conference rooms",
+    "Parking for 500 cars",
+    "44-room hotel on site",
+    "Cinema and pool"
+  ],
+  "description": "A Lekki Phase 1 events complex off Admiralty Way with the Imperial Hall, a rooftop space and conference rooms, plus a hotel, cinema and pool on site.",
+  "verificationStatus": "unclaimed",
+  "address": "Plot 14 Providence Street, off Admiralty Way, Lekki Phase 1, Lagos",
+  "phone": "+234 701 278 4393",
+  "email": "sales@thelekkicoliseum.com",
+  "website": "https://thelekkicoliseum.com/",
+  "metaTitle": "The Lekki Coliseum, Lekki Phase 1 — Event Hall | RoomFinder",
+  "metaDescription": "The Lekki Coliseum, Lekki Phase 1, Lagos: Imperial Hall for 1,200 banquet or 1,800 theatre-style, rooftop for 250, parking for 500 cars.",
+  "priceNote": "Price on request — confirm current rates with the venue.",
+  "guide": [
+    {
+      "heading": "Where it is",
+      "paragraphs": [
+        "The Lekki Coliseum is on Providence Street off Admiralty Way in Lekki Phase 1, handy for Lekki and Ikoyi guests."
+      ]
+    },
+    {
+      "heading": "The hall & capacity",
+      "paragraphs": [
+        "Its own site lists the Imperial Hall at 1,200 banquet or 1,800 theatre-style plus a 200-guest mezzanine, the Skyview rooftop at 250 banquet, and conference rooms for 50 to 150."
+      ]
+    },
+    {
+      "heading": "Events it suits",
+      "paragraphs": [
+        "Weddings, conferences, concerts and corporate celebrations fit the Imperial Hall, with the rooftop for smaller receptions and the conference rooms for meetings."
+      ]
+    },
+    {
+      "heading": "Facilities & good to know",
+      "paragraphs": [
+        "Parking for 500 cars, a 44-room hotel, cinema and pool are on site. This is a directory listing: confirm hall rates and availability with the venue — room rates on its site are for the hotel, not the hall."
+      ]
+    }
+  ]
+},
+{
+  "id": 109,
+  "slug": "sheba-centre",
+  "name": "Sheba Centre",
+  "city": "Lagos",
+  "area": "Maryland, Ikeja",
+  "capacity": 1000,
+  "rating": 0,
+  "reviewsCount": 0,
+  "pricePerDay": 0,
+  "image": "/images/halls/sheba-centre.jpg",
+  "facilities": [
+    "Marquee hall",
+    "Conference and training room",
+    "Parking",
+    "CCTV and security",
+    "Green photo area",
+    "Children's play garden"
+  ],
+  "description": "A Maryland, Ikeja events centre on Mobolaji Bank Anthony Way with a 1,000-seater marquee and a smaller conference and training room.",
+  "verificationStatus": "unclaimed",
+  "address": "20 Mobolaji Bank Anthony Way, Maryland, Ikeja, Lagos",
+  "metaTitle": "Sheba Centre, Maryland Ikeja — Event Hall | RoomFinder",
+  "metaDescription": "Sheba Centre, Maryland, Ikeja, Lagos: 1,000-seater marquee (800 banquet) plus a 100-seater conference room, parking and a green photo area.",
+  "priceNote": "Price on request — confirm current rates with the venue.",
+  "imageMissing": true,
+  "guide": [
+    {
+      "heading": "Where it is",
+      "paragraphs": [
+        "Sheba Centre is at 20 Mobolaji Bank Anthony Way in Maryland, Ikeja — mainland Lagos, on the airport-to-Ikeja corridor."
+      ]
+    },
+    {
+      "heading": "The hall & capacity",
+      "paragraphs": [
+        "The centre describes a 1,000-seater marquee — reported at 800 banquet-style — plus a 100-seater conference and training room."
+      ]
+    },
+    {
+      "heading": "Events it suits",
+      "paragraphs": [
+        "Weddings, church programmes, conferences and training sessions are its regular bookings."
+      ]
+    },
+    {
+      "heading": "Facilities & good to know",
+      "paragraphs": [
+        "Parking, CCTV, security, a green photo area and a children's play garden are listed by the centre. This is a directory listing: confirm rates and availability with the venue."
+      ]
+    }
+  ]
+},
+{
+  "id": 110,
+  "slug": "the-monarch-event-centre",
+  "name": "The Monarch Event Centre",
+  "city": "Lagos",
+  "area": "Ikate Elegushi, Lekki",
+  "capacity": 1500,
+  "rating": 0,
+  "reviewsCount": 0,
+  "pricePerDay": 0,
+  "image": "/images/halls/the-monarch-event-centre.jpg",
+  "facilities": [
+    "Six halls",
+    "Throne Room main hall",
+    "Rooftop space",
+    "Cathedral ceremony area",
+    "Smaller private rooms"
+  ],
+  "description": "A multi-hall events centre at Ikate Elegushi on the Lekki-Epe Expressway, with a large Throne Room, rooftop and smaller rooms for weddings and corporate events.",
+  "verificationStatus": "unclaimed",
+  "address": "Ikate Elegushi, Lekki-Epe Expressway, Lekki, Lagos",
+  "metaTitle": "The Monarch Event Centre, Lekki — Event Hall | RoomFinder",
+  "metaDescription": "The Monarch Event Centre, Ikate Elegushi, Lekki, Lagos: six halls including the Throne Room for a reported 1,500+ guests and a rooftop space.",
+  "priceNote": "Price on request — confirm current rates with the venue.",
+  "imageMissing": true,
+  "guide": [
+    {
+      "heading": "Where it is",
+      "paragraphs": [
+        "The Monarch Event Centre is at Ikate Elegushi on the Lekki-Epe Expressway, serving Lekki, Ajah and Sangotedo guests."
+      ]
+    },
+    {
+      "heading": "The hall & capacity",
+      "paragraphs": [
+        "Reports put the Throne Room at over 1,500 guests, with the Throne Mini at 350 to 400, a Deluxe room around 200 banquet, a rooftop at 120 to 150 banquet and a Noble Room for 50 to 70 — confirm the setup for your event with the venue, as it does not publish capacities on a live site."
+      ]
+    },
+    {
+      "heading": "Events it suits",
+      "paragraphs": [
+        "Weddings and corporate celebrations across several hall sizes are its regular work, including a cathedral-style ceremony area."
+      ]
+    },
+    {
+      "heading": "Facilities & good to know",
+      "paragraphs": [
+        "Six spaces let smaller events take one room while large ones use the Throne Room. This is a directory listing: confirm capacity, rates and availability with the venue."
+      ]
+    }
+  ]
+}
 ];
 
 export function getRealHallBySlug(slug: string): Hall | undefined {
