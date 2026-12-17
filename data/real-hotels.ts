@@ -16451,6 +16451,1283 @@ export const realHotels: Hotel[] = [
       },
     ],
   },
+  {
+    id: 1299,
+    slug: "oakspring-hotel-luxury-suites-gbagada",
+    name: "Oakspring Hotel & Luxury Suites",
+    city: "Lagos",
+    area: "Gbagada Phase 2",
+    address: "5 Sunday Ogunyade Street, Gbagada Phase 2, Lagos",
+    stars: 0,
+    starsConfirmed: false,
+    rating: 0,
+    reviewsCount: 0,
+    pricePerNight: 55385,
+    image: "/images/hotels/oakspring-hotel-luxury-suites-gbagada.jpg",
+    type: "Boutique",
+    facilities: ["Restaurant", "Bar/lounge", "Fitness facilities", "Wi-Fi", "Meeting space", "Air conditioning"],
+    description:
+      "A mid-size Gbagada hotel off the Phase 2 streets, handy for mainland business around Anthony, Maryland and the Third Mainland Bridge approach, with on-site dining and a bar for evenings in. No pool is listed.",
+    verificationStatus: "unclaimed",
+    hotelId: "HTL-FVZDSY",
+    metaTitle: "Oakspring Hotel & Luxury Suites, Gbagada Phase 2, Lagos",
+    metaDescription:
+      "Oakspring Hotel & Luxury Suites in Gbagada Phase 2, Lagos \u2014 restaurant, bar/lounge, fitness facilities, from \u20a655,385 a night. Unclaimed RoomFinder directory listing.",
+    priceNote: PRICE_NOTE,
+    guide: [
+      {
+        heading: "Where it is",
+        paragraphs: [
+          "5 Sunday Ogunyade Street, Gbagada Phase 2, Lagos. The Gbagada Phase 2 area is the reference point for directions, ride-hailing pins and nearby errands \u2014 confirm the exact gate or reception point with the property before you set out.",
+        ],
+      },
+      {
+        heading: "Rooms & living space",
+        paragraphs: [
+          "A mid-size Gbagada hotel off the Phase 2 streets, handy for mainland business around Anthony, Maryland and the Third Mainland Bridge approach, with on-site dining and a bar for evenings in. No pool is listed. Indicative from-price \u20a655,385 a night \u2014 re-check the current rate and what it includes before booking.",
+        ],
+      },
+      {
+        heading: "Eating & drinking",
+        paragraphs: [
+          "On-site food and drink are part of the offer \u2014 confirm current menus, breakfast terms and opening hours with the property before arrival.",
+        ],
+      },
+      {
+        heading: "Facilities & good to know",
+        paragraphs: [
+          "Restaurant, Bar/lounge, Fitness facilities, Wi-Fi, Meeting space, Air conditioning are listed for this property. This is an unclaimed RoomFinder directory listing \u2014 not yet bookable here until the owner claims it and RoomFinder verifies it in person.",
+        ],
+      },
+    ],
+  },
+  {
+    id: 1300,
+    slug: "golden-wolly-hotel-egbeda",
+    name: "Golden Wolly Hotel and Sport Bar",
+    city: "Lagos",
+    area: "Egbeda",
+    address: "Orelope Street, Egbeda, Lagos",
+    stars: 0,
+    starsConfirmed: false,
+    rating: 0,
+    reviewsCount: 0,
+    pricePerNight: 15400,
+    image: "/images/hotels/golden-wolly-hotel-egbeda.jpg",
+    type: "Budget",
+    facilities: ["Restaurant", "Sport bar", "Parking", "Room service", "24-hour front desk"],
+    description:
+      "A small budget hotel with a sports bar on Orelope Street in Egbeda, serving the Akowonjo\u2013Idimu corridor with simple rooms at mainland prices. A pool claim from one listing looked templated and is not listed.",
+    verificationStatus: "unclaimed",
+    hotelId: "HTL-LCUCEX",
+    metaTitle: "Golden Wolly Hotel and Sport Bar, Egbeda, Lagos",
+    metaDescription:
+      "Golden Wolly Hotel and Sport Bar in Egbeda, Lagos \u2014 restaurant, sport bar, parking, from \u20a615,400 a night. Unclaimed RoomFinder directory listing.",
+    priceNote: PRICE_NOTE,
+    guide: [
+      {
+        heading: "Where it is",
+        paragraphs: [
+          "Orelope Street, Egbeda, Lagos. The Egbeda area is the reference point for directions, ride-hailing pins and nearby errands \u2014 confirm the exact gate or reception point with the property before you set out.",
+        ],
+      },
+      {
+        heading: "Rooms & living space",
+        paragraphs: [
+          "A small budget hotel with a sports bar on Orelope Street in Egbeda, serving the Akowonjo\u2013Idimu corridor with simple rooms at mainland prices. A pool claim from one listing looked templated and is not listed. Indicative from-price \u20a615,400 a night \u2014 re-check the current rate and what it includes before booking.",
+        ],
+      },
+      {
+        heading: "Eating & drinking",
+        paragraphs: [
+          "On-site food and drink are part of the offer \u2014 confirm current menus, breakfast terms and opening hours with the property before arrival.",
+        ],
+      },
+      {
+        heading: "Facilities & good to know",
+        paragraphs: [
+          "Restaurant, Sport bar, Parking, Room service, 24-hour front desk are listed for this property. This is an unclaimed RoomFinder directory listing \u2014 not yet bookable here until the owner claims it and RoomFinder verifies it in person.",
+        ],
+      },
+    ],
+  },
+  {
+    id: 1301,
+    slug: "white-royal-lodge-idimu",
+    name: "White Royal Lodge, Bar & Suites",
+    city: "Lagos",
+    area: "Idimu",
+    address: "Igando Road, Idimu, Lagos",
+    stars: 0,
+    starsConfirmed: false,
+    rating: 0,
+    reviewsCount: 0,
+    pricePerNight: 44000,
+    image: "/images/hotels/white-royal-lodge-idimu.jpg",
+    type: "Budget",
+    facilities: ["Bar/lounge", "Restaurant", "Parking", "Room service", "Laundry", "24-hour front desk"],
+    description:
+      "A lodge-style hotel on Igando Road in Idimu with suite-format rooms and a lounge bar, a practical overnight base for the Egbeda\u2013Igando\u2013Ikotun side of Alimosho. No pool is listed.",
+    verificationStatus: "unclaimed",
+    hotelId: "HTL-5Y68R6",
+    metaTitle: "White Royal Lodge, Bar & Suites, Idimu, Lagos",
+    metaDescription:
+      "White Royal Lodge, Bar & Suites in Idimu, Lagos \u2014 bar/lounge, restaurant, parking, from \u20a644,000 a night. Unclaimed RoomFinder directory listing.",
+    priceNote: PRICE_NOTE,
+    guide: [
+      {
+        heading: "Where it is",
+        paragraphs: [
+          "Igando Road, Idimu, Lagos. The Idimu area is the reference point for directions, ride-hailing pins and nearby errands \u2014 confirm the exact gate or reception point with the property before you set out.",
+        ],
+      },
+      {
+        heading: "Rooms & living space",
+        paragraphs: [
+          "A lodge-style hotel on Igando Road in Idimu with suite-format rooms and a lounge bar, a practical overnight base for the Egbeda\u2013Igando\u2013Ikotun side of Alimosho. No pool is listed. Indicative from-price \u20a644,000 a night \u2014 re-check the current rate and what it includes before booking.",
+        ],
+      },
+      {
+        heading: "Eating & drinking",
+        paragraphs: [
+          "On-site food and drink are part of the offer \u2014 confirm current menus, breakfast terms and opening hours with the property before arrival.",
+        ],
+      },
+      {
+        heading: "Facilities & good to know",
+        paragraphs: [
+          "Bar/lounge, Restaurant, Parking, Room service, Laundry, 24-hour front desk are listed for this property. This is an unclaimed RoomFinder directory listing \u2014 not yet bookable here until the owner claims it and RoomFinder verifies it in person.",
+        ],
+      },
+    ],
+  },
+  {
+    id: 1302,
+    slug: "38-hotels-and-suites-surulere",
+    name: "38 Hotels & Suites",
+    city: "Lagos",
+    area: "Surulere (Masha)",
+    address: "18 Calabar Street, off Adisa Bashua Street, off Adelabu Street, Masha, Surulere, Lagos",
+    stars: 0,
+    starsConfirmed: false,
+    rating: 0,
+    reviewsCount: 0,
+    pricePerNight: 67000,
+    image: "/images/hotels/38-hotels-and-suites-surulere.jpg",
+    type: "Boutique",
+    facilities: ["Restaurant", "Bars", "Air conditioning", "Flat-screen TV", "Parking", "Wi-Fi"],
+    description:
+      "A relaxed Surulere hotel tucked off Adelabu Street in Masha, with a restaurant and two bars that make it as much a local hangout as a place to sleep. No pool.",
+    verificationStatus: "unclaimed",
+    hotelId: "HTL-PHZ2AQ",
+    website: "https://38hotels.net/",
+    metaTitle: "38 Hotels & Suites, Surulere (Masha), Lagos",
+    metaDescription:
+      "38 Hotels & Suites in Surulere (Masha), Lagos \u2014 restaurant, bars, air conditioning, from \u20a667,000 a night. Unclaimed RoomFinder directory listing.",
+    priceNote: PRICE_NOTE,
+    guide: [
+      {
+        heading: "Where it is",
+        paragraphs: [
+          "18 Calabar Street, off Adisa Bashua Street, off Adelabu Street, Masha, Surulere, Lagos. The Surulere (Masha) area is the reference point for directions, ride-hailing pins and nearby errands \u2014 confirm the exact gate or reception point with the property before you set out.",
+        ],
+      },
+      {
+        heading: "Rooms & living space",
+        paragraphs: [
+          "A relaxed Surulere hotel tucked off Adelabu Street in Masha, with a restaurant and two bars that make it as much a local hangout as a place to sleep. No pool. Indicative from-price \u20a667,000 a night \u2014 re-check the current rate and what it includes before booking.",
+        ],
+      },
+      {
+        heading: "Eating & drinking",
+        paragraphs: [
+          "On-site food and drink are part of the offer \u2014 confirm current menus, breakfast terms and opening hours with the property before arrival.",
+        ],
+      },
+      {
+        heading: "Facilities & good to know",
+        paragraphs: [
+          "Restaurant, Bars, Air conditioning, Flat-screen TV, Parking, Wi-Fi are listed for this property. This is an unclaimed RoomFinder directory listing \u2014 not yet bookable here until the owner claims it and RoomFinder verifies it in person.",
+        ],
+      },
+    ],
+  },
+  {
+    id: 1303,
+    slug: "nakoyinks-global-hotel-surulere",
+    name: "Nakoyinks Global Hotel & Suites",
+    city: "Lagos",
+    area: "Surulere (Akerele/Shitta)",
+    address: "3 Akinyemi Way, off Fujah Street, off Randle Avenue, Shitta, Surulere, Lagos",
+    stars: 0,
+    starsConfirmed: false,
+    rating: 0,
+    reviewsCount: 0,
+    pricePerNight: 50000,
+    image: "/images/hotels/nakoyinks-global-hotel-surulere.jpg",
+    type: "Boutique",
+    facilities: ["24-hour power", "Wi-Fi", "24-hour security", "Air conditioning"],
+    description:
+      "A newer Surulere hotel off Randle Avenue near Shitta, pitching round-the-clock power and Wi-Fi for mainland stays close to Bode Thomas and the stadium axis. No pool or restaurant is listed.",
+    verificationStatus: "unclaimed",
+    hotelId: "HTL-PMLWG9",
+    metaTitle: "Nakoyinks Global Hotel & Suites, Surulere (Akerele/Shitta), Lagos",
+    metaDescription:
+      "Nakoyinks Global Hotel & Suites in Surulere (Akerele/Shitta), Lagos \u2014 24-hour power, wi-fi, 24-hour security, from \u20a650,000 a night. Unclaimed RoomFinder directory listing.",
+    priceNote: PRICE_NOTE,
+    guide: [
+      {
+        heading: "Where it is",
+        paragraphs: [
+          "3 Akinyemi Way, off Fujah Street, off Randle Avenue, Shitta, Surulere, Lagos. The Surulere (Akerele/Shitta) area is the reference point for directions, ride-hailing pins and nearby errands \u2014 confirm the exact gate or reception point with the property before you set out.",
+        ],
+      },
+      {
+        heading: "Rooms & living space",
+        paragraphs: [
+          "A newer Surulere hotel off Randle Avenue near Shitta, pitching round-the-clock power and Wi-Fi for mainland stays close to Bode Thomas and the stadium axis. No pool or restaurant is listed. Indicative from-price \u20a650,000 a night \u2014 re-check the current rate and what it includes before booking.",
+        ],
+      },
+      {
+        heading: "Eating & drinking",
+        paragraphs: [
+          "Confirm current food and drink arrangements with the property before arrival.",
+        ],
+      },
+      {
+        heading: "Facilities & good to know",
+        paragraphs: [
+          "24-hour power, Wi-Fi, 24-hour security, Air conditioning are listed for this property. This is an unclaimed RoomFinder directory listing \u2014 not yet bookable here until the owner claims it and RoomFinder verifies it in person.",
+        ],
+      },
+    ],
+  },
+  {
+    id: 1304,
+    slug: "apno-hotel-and-suites-awoyaya",
+    name: "Apno Hotel & Suites",
+    city: "Lagos",
+    area: "Awoyaya, Ibeju-Lekki",
+    address: "Prince Biose Francis Close, Abule Parapo, via Km 35 Lekki\u2013Epe Expressway, Awoyaya, Ibeju-Lekki, Lagos",
+    stars: 0,
+    starsConfirmed: false,
+    rating: 0,
+    reviewsCount: 0,
+    pricePerNight: 70000,
+    image: "/images/hotels/apno-hotel-and-suites-awoyaya.jpg",
+    type: "Boutique",
+    facilities: ["Restaurant", "Bar", "Breakfast", "Parking", "Gym", "Wi-Fi", "Air conditioning"],
+    description:
+      "A hotel just off the Lekki\u2013Epe Expressway at Awoyaya, well placed for Lakowe, the free-trade-zone corridor and events along the Ibeju-Lekki axis, with breakfast bundled into its room rates. A pool report is unconfirmed and not listed.",
+    verificationStatus: "unclaimed",
+    hotelId: "HTL-PCG2P8",
+    metaTitle: "Apno Hotel & Suites, Awoyaya, Ibeju-Lekki, Lagos",
+    metaDescription:
+      "Apno Hotel & Suites in Awoyaya, Ibeju-Lekki, Lagos \u2014 restaurant, bar, breakfast, from \u20a670,000 a night. Unclaimed RoomFinder directory listing.",
+    priceNote: PRICE_NOTE,
+    guide: [
+      {
+        heading: "Where it is",
+        paragraphs: [
+          "Prince Biose Francis Close, Abule Parapo, via Km 35 Lekki\u2013Epe Expressway, Awoyaya, Ibeju-Lekki, Lagos. The Awoyaya, Ibeju-Lekki area is the reference point for directions, ride-hailing pins and nearby errands \u2014 confirm the exact gate or reception point with the property before you set out.",
+        ],
+      },
+      {
+        heading: "Rooms & living space",
+        paragraphs: [
+          "A hotel just off the Lekki\u2013Epe Expressway at Awoyaya, well placed for Lakowe, the free-trade-zone corridor and events along the Ibeju-Lekki axis, with breakfast bundled into its room rates. A pool report is unconfirmed and not listed. Indicative from-price \u20a670,000 a night \u2014 re-check the current rate and what it includes before booking.",
+        ],
+      },
+      {
+        heading: "Eating & drinking",
+        paragraphs: [
+          "On-site food and drink are part of the offer \u2014 confirm current menus, breakfast terms and opening hours with the property before arrival.",
+        ],
+      },
+      {
+        heading: "Facilities & good to know",
+        paragraphs: [
+          "Restaurant, Bar, Breakfast, Parking, Gym, Wi-Fi, Air conditioning are listed for this property. This is an unclaimed RoomFinder directory listing \u2014 not yet bookable here until the owner claims it and RoomFinder verifies it in person.",
+        ],
+      },
+    ],
+  },
+  {
+    id: 1305,
+    slug: "oakland-suites-allen-ikeja",
+    name: "Oakland Suites",
+    city: "Lagos",
+    area: "Allen, Ikeja",
+    address: "31 Ogundana Street, off Allen Avenue, Ikeja, Lagos",
+    stars: 0,
+    starsConfirmed: false,
+    rating: 0,
+    reviewsCount: 0,
+    pricePerNight: 19800,
+    image: "/images/hotels/oakland-suites-allen-ikeja.jpg",
+    type: "Budget",
+    facilities: ["Restaurant", "Bar/lounge", "Wi-Fi", "Air conditioning", "DStv", "Breakfast", "Parking", "24-hour front desk"],
+    description:
+      "A small, older Allen Avenue hotel on Ogundana Street offering basic rooms with breakfast at budget rates, a short walk from Allen's restaurants and offices. No pool.",
+    verificationStatus: "unclaimed",
+    hotelId: "HTL-8FTZA5",
+    metaTitle: "Oakland Suites, Allen, Ikeja, Lagos",
+    metaDescription:
+      "Oakland Suites in Allen, Ikeja, Lagos \u2014 restaurant, bar/lounge, wi-fi, from \u20a619,800 a night. Unclaimed RoomFinder directory listing.",
+    priceNote: PRICE_NOTE,
+    guide: [
+      {
+        heading: "Where it is",
+        paragraphs: [
+          "31 Ogundana Street, off Allen Avenue, Ikeja, Lagos. The Allen, Ikeja area is the reference point for directions, ride-hailing pins and nearby errands \u2014 confirm the exact gate or reception point with the property before you set out.",
+        ],
+      },
+      {
+        heading: "Rooms & living space",
+        paragraphs: [
+          "A small, older Allen Avenue hotel on Ogundana Street offering basic rooms with breakfast at budget rates, a short walk from Allen's restaurants and offices. No pool. Indicative from-price \u20a619,800 a night \u2014 re-check the current rate and what it includes before booking.",
+        ],
+      },
+      {
+        heading: "Eating & drinking",
+        paragraphs: [
+          "On-site food and drink are part of the offer \u2014 confirm current menus, breakfast terms and opening hours with the property before arrival.",
+        ],
+      },
+      {
+        heading: "Facilities & good to know",
+        paragraphs: [
+          "Restaurant, Bar/lounge, Wi-Fi, Air conditioning, DStv, Breakfast, Parking, 24-hour front desk are listed for this property. This is an unclaimed RoomFinder directory listing \u2014 not yet bookable here until the owner claims it and RoomFinder verifies it in person.",
+        ],
+      },
+    ],
+  },
+  {
+    id: 1306,
+    slug: "oasis-hotel-and-suites-ajao-estate",
+    name: "Oasis Hotel and Suites",
+    city: "Lagos",
+    area: "Ajao Estate",
+    address: "19 Banana Close, Ajao Estate, Lagos",
+    stars: 0,
+    starsConfirmed: false,
+    rating: 0,
+    reviewsCount: 0,
+    pricePerNight: 45000,
+    image: "/images/hotels/oasis-hotel-and-suites-ajao-estate.jpg",
+    type: "Boutique",
+    facilities: ["Restaurant", "Bar", "Air conditioning", "TV", "Wi-Fi"],
+    description:
+      "A tidy Ajao Estate hotel on Banana Close, minutes from the airport road and Oshodi\u2013Isolo business districts, with a clear five-tier room ladder from standard to executive. No pool is listed.",
+    verificationStatus: "unclaimed",
+    hotelId: "HTL-F9VY6D",
+    phone: "+234 814 825 4163",
+    email: "reservation@oasishotelandsuite.com",
+    website: "https://oasishotelandsuite.com/",
+    metaTitle: "Oasis Hotel and Suites, Ajao Estate, Lagos",
+    metaDescription:
+      "Oasis Hotel and Suites in Ajao Estate, Lagos \u2014 restaurant, bar, air conditioning, from \u20a645,000 a night. Unclaimed RoomFinder directory listing.",
+    priceNote: PRICE_NOTE,
+    guide: [
+      {
+        heading: "Where it is",
+        paragraphs: [
+          "19 Banana Close, Ajao Estate, Lagos. The Ajao Estate area is the reference point for directions, ride-hailing pins and nearby errands \u2014 confirm the exact gate or reception point with the property before you set out.",
+        ],
+      },
+      {
+        heading: "Rooms & living space",
+        paragraphs: [
+          "A tidy Ajao Estate hotel on Banana Close, minutes from the airport road and Oshodi\u2013Isolo business districts, with a clear five-tier room ladder from standard to executive. No pool is listed. Indicative from-price \u20a645,000 a night \u2014 re-check the current rate and what it includes before booking.",
+        ],
+      },
+      {
+        heading: "Eating & drinking",
+        paragraphs: [
+          "On-site food and drink are part of the offer \u2014 confirm current menus, breakfast terms and opening hours with the property before arrival.",
+        ],
+      },
+      {
+        heading: "Facilities & good to know",
+        paragraphs: [
+          "Restaurant, Bar, Air conditioning, TV, Wi-Fi are listed for this property. This is an unclaimed RoomFinder directory listing \u2014 not yet bookable here until the owner claims it and RoomFinder verifies it in person.",
+        ],
+      },
+    ],
+  },
+  {
+    id: 1307,
+    slug: "garden-top-hotel-festac",
+    name: "Garden Top Hotel Festac",
+    city: "Lagos",
+    area: "Festac Town",
+    address: "Plot 2014 Festac Access Road, Amuwo Odofin Estate, Lagos",
+    stars: 0,
+    starsConfirmed: false,
+    rating: 0,
+    reviewsCount: 0,
+    pricePerNight: 48000,
+    image: "/images/hotels/garden-top-hotel-festac.jpg",
+    type: "Luxury",
+    facilities: ["Swimming pool", "Restaurant", "Pool bar", "Sky lounge", "Room service", "Wi-Fi", "Parking", "Event spaces"],
+    description:
+      "A large, professionally managed Festac hotel on the access road into Amuwo Odofin, with a pool deck, sky lounge and event space alongside its rooms \u2014 a practical base for Festac, Satellite Town and the Lagos\u2013Badagry corridor.",
+    verificationStatus: "unclaimed",
+    hotelId: "HTL-1Z51C4",
+    phone: "+234 913 274 0444",
+    email: "info-ng@gardentophotel.com",
+    website: "https://ng.gardentophotel.com/",
+    metaTitle: "Garden Top Hotel Festac, Festac Town, Lagos",
+    metaDescription:
+      "Garden Top Hotel Festac in Festac Town, Lagos \u2014 swimming pool, restaurant, pool bar, from \u20a648,000 a night. Unclaimed RoomFinder directory listing.",
+    priceNote: PRICE_NOTE,
+    guide: [
+      {
+        heading: "Where it is",
+        paragraphs: [
+          "Plot 2014 Festac Access Road, Amuwo Odofin Estate, Lagos. The Festac Town area is the reference point for directions, ride-hailing pins and nearby errands \u2014 confirm the exact gate or reception point with the property before you set out.",
+        ],
+      },
+      {
+        heading: "Rooms & living space",
+        paragraphs: [
+          "A large, professionally managed Festac hotel on the access road into Amuwo Odofin, with a pool deck, sky lounge and event space alongside its rooms \u2014 a practical base for Festac, Satellite Town and the Lagos\u2013Badagry corridor. Indicative from-price \u20a648,000 a night \u2014 re-check the current rate and what it includes before booking.",
+        ],
+      },
+      {
+        heading: "Eating & drinking",
+        paragraphs: [
+          "On-site food and drink are part of the offer \u2014 confirm current menus, breakfast terms and opening hours with the property before arrival.",
+        ],
+      },
+      {
+        heading: "Facilities & good to know",
+        paragraphs: [
+          "Swimming pool, Restaurant, Pool bar, Sky lounge, Room service, Wi-Fi, Parking, Event spaces are listed for this property. This is an unclaimed RoomFinder directory listing \u2014 not yet bookable here until the owner claims it and RoomFinder verifies it in person.",
+        ],
+      },
+    ],
+  },
+  {
+    id: 1308,
+    slug: "paris-suites-hotel-festac",
+    name: "Paris Suites Hotel",
+    city: "Lagos",
+    area: "Festac Town",
+    address: "Plot 1007, B Close, 421 Road, 6th Avenue, Festac Town, Lagos",
+    stars: 0,
+    starsConfirmed: false,
+    rating: 0,
+    reviewsCount: 0,
+    pricePerNight: 25000,
+    image: "/images/hotels/paris-suites-hotel-festac.jpg",
+    type: "Budget",
+    facilities: ["Swimming pool", "Restaurant", "Bar", "Wi-Fi", "Breakfast", "Parking", "Air conditioning", "24-hour front desk"],
+    description:
+      "A mid-priced suites hotel tucked into a close off 421 Road in the Festac Extension, with a pool and restaurant on site and categories running up to a two-bedroom apartment-style unit.",
+    verificationStatus: "unclaimed",
+    hotelId: "HTL-MZX7Q9",
+    metaTitle: "Paris Suites Hotel, Festac Town, Lagos",
+    metaDescription:
+      "Paris Suites Hotel in Festac Town, Lagos \u2014 swimming pool, restaurant, bar, from \u20a625,000 a night. Unclaimed RoomFinder directory listing.",
+    priceNote: PRICE_NOTE,
+    guide: [
+      {
+        heading: "Where it is",
+        paragraphs: [
+          "Plot 1007, B Close, 421 Road, 6th Avenue, Festac Town, Lagos. The Festac Town area is the reference point for directions, ride-hailing pins and nearby errands \u2014 confirm the exact gate or reception point with the property before you set out.",
+        ],
+      },
+      {
+        heading: "Rooms & living space",
+        paragraphs: [
+          "A mid-priced suites hotel tucked into a close off 421 Road in the Festac Extension, with a pool and restaurant on site and categories running up to a two-bedroom apartment-style unit. Indicative from-price \u20a625,000 a night \u2014 re-check the current rate and what it includes before booking.",
+        ],
+      },
+      {
+        heading: "Eating & drinking",
+        paragraphs: [
+          "On-site food and drink are part of the offer \u2014 confirm current menus, breakfast terms and opening hours with the property before arrival.",
+        ],
+      },
+      {
+        heading: "Facilities & good to know",
+        paragraphs: [
+          "Swimming pool, Restaurant, Bar, Wi-Fi, Breakfast, Parking, Air conditioning, 24-hour front desk are listed for this property. This is an unclaimed RoomFinder directory listing \u2014 not yet bookable here until the owner claims it and RoomFinder verifies it in person.",
+        ],
+      },
+    ],
+  },
+  {
+    id: 1309,
+    slug: "sparklyn-hotels-and-suites-lekki",
+    name: "Sparklyn Hotels & Suites",
+    city: "Lagos",
+    area: "Lekki Phase 1",
+    address: "Block 111, Plot 6 Oladimeji Alo Street, off Freedom Way, Lekki Phase 1, Lagos",
+    stars: 0,
+    starsConfirmed: false,
+    rating: 0,
+    reviewsCount: 0,
+    pricePerNight: 80000,
+    image: "/images/hotels/sparklyn-hotels-and-suites-lekki.jpg",
+    type: "Boutique",
+    facilities: ["Restaurant", "Gym", "Outdoor bar/lounge", "Meeting facilities", "Shuttle service", "Wi-Fi", "Parking"],
+    description:
+      "A small boutique hotel off Freedom Way, the Lagos arm of a two-property Nigerian group, with dining, a gym and an outdoor bar on site \u2014 well suited to Lekki Phase 1 business stays. No pool is listed.",
+    verificationStatus: "unclaimed",
+    hotelId: "HTL-Q4X5N9",
+    phone: "+234 706 174 5277",
+    email: "reservations@sparklynhotelslagos.com",
+    website: "https://sparklynhotels.com/",
+    metaTitle: "Sparklyn Hotels & Suites, Lekki Phase 1, Lagos",
+    metaDescription:
+      "Sparklyn Hotels & Suites in Lekki Phase 1, Lagos \u2014 restaurant, gym, outdoor bar/lounge, from \u20a680,000 a night. Unclaimed RoomFinder directory listing.",
+    priceNote: PRICE_NOTE,
+    guide: [
+      {
+        heading: "Where it is",
+        paragraphs: [
+          "Block 111, Plot 6 Oladimeji Alo Street, off Freedom Way, Lekki Phase 1, Lagos. The Lekki Phase 1 area is the reference point for directions, ride-hailing pins and nearby errands \u2014 confirm the exact gate or reception point with the property before you set out.",
+        ],
+      },
+      {
+        heading: "Rooms & living space",
+        paragraphs: [
+          "A small boutique hotel off Freedom Way, the Lagos arm of a two-property Nigerian group, with dining, a gym and an outdoor bar on site \u2014 well suited to Lekki Phase 1 business stays. No pool is listed. Indicative from-price \u20a680,000 a night \u2014 re-check the current rate and what it includes before booking.",
+        ],
+      },
+      {
+        heading: "Eating & drinking",
+        paragraphs: [
+          "On-site food and drink are part of the offer \u2014 confirm current menus, breakfast terms and opening hours with the property before arrival.",
+        ],
+      },
+      {
+        heading: "Facilities & good to know",
+        paragraphs: [
+          "Restaurant, Gym, Outdoor bar/lounge, Meeting facilities, Shuttle service, Wi-Fi, Parking are listed for this property. This is an unclaimed RoomFinder directory listing \u2014 not yet bookable here until the owner claims it and RoomFinder verifies it in person.",
+        ],
+      },
+    ],
+  },
+  {
+    id: 1310,
+    slug: "homegate-resort-lekki",
+    name: "Homegate Resort",
+    city: "Lagos",
+    area: "Lekki Phase 1",
+    address: "Plot 6 Babafemi Osoba Crescent, off Admiralty Road, Lekki Phase 1, Lagos",
+    stars: 0,
+    starsConfirmed: false,
+    rating: 0,
+    reviewsCount: 0,
+    pricePerNight: 73750,
+    image: "/images/hotels/homegate-resort-lekki.jpg",
+    type: "Boutique",
+    facilities: ["Swimming pool", "Restaurant", "Gym", "Spa", "Laundry", "Parking", "Garden", "24-hour reception", "Wi-Fi"],
+    description:
+      "A long-running Lekki Phase 1 resort hotel on a quiet crescent off Admiralty Road, with studio-style rooms, a pool and spa facilities, hosting corporate trainings and events alongside overnight guests.",
+    verificationStatus: "unclaimed",
+    hotelId: "HTL-DL4REG",
+    website: "https://homegate-ng.com/",
+    metaTitle: "Homegate Resort, Lekki Phase 1, Lagos",
+    metaDescription:
+      "Homegate Resort in Lekki Phase 1, Lagos \u2014 swimming pool, restaurant, gym, from \u20a673,750 a night. Unclaimed RoomFinder directory listing.",
+    priceNote: PRICE_NOTE,
+    guide: [
+      {
+        heading: "Where it is",
+        paragraphs: [
+          "Plot 6 Babafemi Osoba Crescent, off Admiralty Road, Lekki Phase 1, Lagos. The Lekki Phase 1 area is the reference point for directions, ride-hailing pins and nearby errands \u2014 confirm the exact gate or reception point with the property before you set out.",
+        ],
+      },
+      {
+        heading: "Rooms & living space",
+        paragraphs: [
+          "A long-running Lekki Phase 1 resort hotel on a quiet crescent off Admiralty Road, with studio-style rooms, a pool and spa facilities, hosting corporate trainings and events alongside overnight guests. Indicative from-price \u20a673,750 a night \u2014 re-check the current rate and what it includes before booking.",
+        ],
+      },
+      {
+        heading: "Eating & drinking",
+        paragraphs: [
+          "On-site food and drink are part of the offer \u2014 confirm current menus, breakfast terms and opening hours with the property before arrival.",
+        ],
+      },
+      {
+        heading: "Facilities & good to know",
+        paragraphs: [
+          "Swimming pool, Restaurant, Gym, Spa, Laundry, Parking, Garden, 24-hour reception, Wi-Fi are listed for this property. This is an unclaimed RoomFinder directory listing \u2014 not yet bookable here until the owner claims it and RoomFinder verifies it in person.",
+        ],
+      },
+    ],
+  },
+  {
+    id: 1311,
+    slug: "the-montrose-hotel-lekki",
+    name: "The Montrose Hotel Lekki",
+    city: "Lagos",
+    area: "Lekki Phase 1",
+    address: "Plot 5, Aliu Animashaun Avenue, off Provident Street, Lekki Phase 1, Lagos",
+    stars: 0,
+    starsConfirmed: false,
+    rating: 0,
+    reviewsCount: 0,
+    pricePerNight: 70000,
+    image: "/images/hotels/the-montrose-hotel-lekki.jpg",
+    type: "Boutique",
+    facilities: ["Restaurant", "Bar/lounge", "Meeting rooms", "24-hour room service", "Wi-Fi", "Gift shop"],
+    description:
+      "A boutique hotel on Aliu Animashaun Avenue in Lekki Phase 1, oriented to business guests with meeting rooms and round-the-clock room service. A pool report is single-source and not listed.",
+    verificationStatus: "unclaimed",
+    hotelId: "HTL-92MEBA",
+    metaTitle: "The Montrose Hotel Lekki, Lekki Phase 1, Lagos",
+    metaDescription:
+      "The Montrose Hotel Lekki in Lekki Phase 1, Lagos \u2014 restaurant, bar/lounge, meeting rooms, from \u20a670,000 a night. Unclaimed RoomFinder directory listing.",
+    priceNote: PRICE_NOTE,
+    guide: [
+      {
+        heading: "Where it is",
+        paragraphs: [
+          "Plot 5, Aliu Animashaun Avenue, off Provident Street, Lekki Phase 1, Lagos. The Lekki Phase 1 area is the reference point for directions, ride-hailing pins and nearby errands \u2014 confirm the exact gate or reception point with the property before you set out.",
+        ],
+      },
+      {
+        heading: "Rooms & living space",
+        paragraphs: [
+          "A boutique hotel on Aliu Animashaun Avenue in Lekki Phase 1, oriented to business guests with meeting rooms and round-the-clock room service. A pool report is single-source and not listed. Indicative from-price \u20a670,000 a night \u2014 re-check the current rate and what it includes before booking.",
+        ],
+      },
+      {
+        heading: "Eating & drinking",
+        paragraphs: [
+          "On-site food and drink are part of the offer \u2014 confirm current menus, breakfast terms and opening hours with the property before arrival.",
+        ],
+      },
+      {
+        heading: "Facilities & good to know",
+        paragraphs: [
+          "Restaurant, Bar/lounge, Meeting rooms, 24-hour room service, Wi-Fi, Gift shop are listed for this property. This is an unclaimed RoomFinder directory listing \u2014 not yet bookable here until the owner claims it and RoomFinder verifies it in person.",
+        ],
+      },
+    ],
+  },
+  {
+    id: 1312,
+    slug: "ai-royal-hotel-and-suites-aga-ikorodu",
+    name: "Ai-Royal Hotel & Suites",
+    city: "Lagos",
+    area: "Ikorodu (Aga)",
+    address: "36 Shamsideen Jaiyesimi Street, Aga, Ikorodu, Lagos",
+    stars: 0,
+    starsConfirmed: false,
+    rating: 0,
+    reviewsCount: 0,
+    pricePerNight: 50000,
+    image: "/images/hotels/ai-royal-hotel-and-suites-aga-ikorodu.jpg",
+    type: "Budget",
+    facilities: ["Swimming pool", "Gym", "Bar/lounge", "Breakfast", "Parking", "Room service", "Banquet hall", "Wi-Fi"],
+    description:
+      "A colourful mid-range hotel in the Aga area of Ikorodu with a pool, gym and event hall \u2014 the Aga branch of a two-branch Ikorodu operator.",
+    verificationStatus: "unclaimed",
+    hotelId: "HTL-LBC9ZY",
+    website: "https://airoyalhotel.com/",
+    metaTitle: "Ai-Royal Hotel & Suites, Ikorodu (Aga), Lagos",
+    metaDescription:
+      "Ai-Royal Hotel & Suites in Ikorodu (Aga), Lagos \u2014 swimming pool, gym, bar/lounge, from \u20a650,000 a night. Unclaimed RoomFinder directory listing.",
+    priceNote: PRICE_NOTE,
+    guide: [
+      {
+        heading: "Where it is",
+        paragraphs: [
+          "36 Shamsideen Jaiyesimi Street, Aga, Ikorodu, Lagos. The Ikorodu (Aga) area is the reference point for directions, ride-hailing pins and nearby errands \u2014 confirm the exact gate or reception point with the property before you set out.",
+        ],
+      },
+      {
+        heading: "Rooms & living space",
+        paragraphs: [
+          "A colourful mid-range hotel in the Aga area of Ikorodu with a pool, gym and event hall \u2014 the Aga branch of a two-branch Ikorodu operator. Indicative from-price \u20a650,000 a night \u2014 re-check the current rate and what it includes before booking.",
+        ],
+      },
+      {
+        heading: "Eating & drinking",
+        paragraphs: [
+          "On-site food and drink are part of the offer \u2014 confirm current menus, breakfast terms and opening hours with the property before arrival.",
+        ],
+      },
+      {
+        heading: "Facilities & good to know",
+        paragraphs: [
+          "Swimming pool, Gym, Bar/lounge, Breakfast, Parking, Room service, Banquet hall, Wi-Fi are listed for this property. This is an unclaimed RoomFinder directory listing \u2014 not yet bookable here until the owner claims it and RoomFinder verifies it in person.",
+        ],
+      },
+    ],
+  },
+  {
+    id: 1313,
+    slug: "podium-empire-ikota-lekki",
+    name: "Podium Empire Guesthouse & Lounge",
+    city: "Lagos",
+    area: "Ikota, Lekki",
+    address: "19, Road 11, Ikota Villa Estate, Lekki, Lagos",
+    stars: 0,
+    starsConfirmed: false,
+    rating: 0,
+    reviewsCount: 0,
+    pricePerNight: 30000,
+    image: "/images/hotels/podium-empire-ikota-lekki.jpg",
+    type: "Boutique",
+    facilities: ["Restaurant", "Bar/lounge", "Live entertainment", "Wi-Fi", "Airport shuttle", "Room service", "Concierge", "24-hour security", "Backup power"],
+    description:
+      "A 12-room Afrocentric guesthouse and lounge inside Ikota Villa Estate, with named rooms, several places to eat and drink, and live entertainment on site. Light sleepers should ask for a room away from the lounge. No pool.",
+    verificationStatus: "unclaimed",
+    hotelId: "HTL-RZL8LU",
+    phone: "+234 805 809 9777",
+    email: "contact@podiumempire.com",
+    website: "https://www.podiumempire.com/",
+    metaTitle: "Podium Empire Guesthouse & Lounge, Ikota, Lekki, Lagos",
+    metaDescription:
+      "Podium Empire Guesthouse & Lounge in Ikota, Lekki, Lagos \u2014 restaurant, bar/lounge, live entertainment, from \u20a630,000 a night. Unclaimed RoomFinder directory listing.",
+    priceNote: PRICE_NOTE,
+    guide: [
+      {
+        heading: "Where it is",
+        paragraphs: [
+          "19, Road 11, Ikota Villa Estate, Lekki, Lagos. The Ikota, Lekki area is the reference point for directions, ride-hailing pins and nearby errands \u2014 confirm the exact gate or reception point with the property before you set out.",
+        ],
+      },
+      {
+        heading: "Rooms & living space",
+        paragraphs: [
+          "A 12-room Afrocentric guesthouse and lounge inside Ikota Villa Estate, with named rooms, several places to eat and drink, and live entertainment on site. Light sleepers should ask for a room away from the lounge. No pool. Indicative from-price \u20a630,000 a night \u2014 re-check the current rate and what it includes before booking.",
+        ],
+      },
+      {
+        heading: "Eating & drinking",
+        paragraphs: [
+          "On-site food and drink are part of the offer \u2014 confirm current menus, breakfast terms and opening hours with the property before arrival.",
+        ],
+      },
+      {
+        heading: "Facilities & good to know",
+        paragraphs: [
+          "Restaurant, Bar/lounge, Live entertainment, Wi-Fi, Airport shuttle, Room service, Concierge, 24-hour security, Backup power are listed for this property. This is an unclaimed RoomFinder directory listing \u2014 not yet bookable here until the owner claims it and RoomFinder verifies it in person.",
+        ],
+      },
+    ],
+  },
+  {
+    id: 1314,
+    slug: "emcel-apartments-ikate",
+    name: "Emcel Apartments",
+    city: "Lagos",
+    area: "Ikate, Lekki",
+    address: "1 Akinyemi Omoyeni Street, Ikate Elegushi, Lekki, Lagos",
+    stars: 0,
+    starsConfirmed: false,
+    rating: 0,
+    reviewsCount: 0,
+    pricePerNight: 130000,
+    image: "/images/hotels/emcel-apartments-ikate.jpg",
+    type: "Apartment",
+    facilities: ["Swimming pool", "Gym", "Snooker", "Wi-Fi", "Netflix/Smart TV", "24-hour power", "24-hour security", "Parking", "Housekeeping", "Fitted kitchen", "Washing machine"],
+    description:
+      "A serviced apartment block near Chisco in Ikate offering one- and two-bedroom units with pool, gym and snooker facilities \u2014 a practical base for Lekki Phase 1 and VI trips, with housekeeping and round-the-clock power and security. Host-let units; rates vary by lister.",
+    verificationStatus: "unclaimed",
+    hotelId: "HTL-RTH514",
+    metaTitle: "Emcel Apartments, Ikate, Lekki, Lagos",
+    metaDescription:
+      "Emcel Apartments in Ikate, Lekki, Lagos \u2014 swimming pool, gym, snooker, from \u20a6130,000 a night. Unclaimed RoomFinder directory listing.",
+    priceNote: PRICE_NOTE,
+    guide: [
+      {
+        heading: "Where it is",
+        paragraphs: [
+          "1 Akinyemi Omoyeni Street, Ikate Elegushi, Lekki, Lagos. The Ikate, Lekki area is the reference point for directions, ride-hailing pins and nearby errands \u2014 confirm the exact gate or reception point with the property before you set out.",
+        ],
+      },
+      {
+        heading: "Apartments & living space",
+        paragraphs: [
+          "A serviced apartment block near Chisco in Ikate offering one- and two-bedroom units with pool, gym and snooker facilities \u2014 a practical base for Lekki Phase 1 and VI trips, with housekeeping and round-the-clock power and security. Host-let units; rates vary by lister. Indicative from-price \u20a6130,000 a night \u2014 re-check the current rate and what it includes before booking.",
+        ],
+      },
+      {
+        heading: "Eating & drinking",
+        paragraphs: [
+          "Self-catering is the norm here, with a fitted kitchen for longer stays; confirm any housekeeping or meal arrangements with the host before arrival.",
+        ],
+      },
+      {
+        heading: "Facilities & good to know",
+        paragraphs: [
+          "Swimming pool, Gym, Snooker, Wi-Fi, Netflix/Smart TV, 24-hour power, 24-hour security, Parking, Housekeeping, Fitted kitchen, Washing machine are listed for this property. This is an unclaimed RoomFinder directory listing \u2014 not yet bookable here until the owner claims it and RoomFinder verifies it in person.",
+        ],
+      },
+    ],
+  },
+  {
+    id: 1315,
+    slug: "cappuccino-apartment-siaca-royalle-ikate",
+    name: "Cappuccino Apartment by Siaca Royalle",
+    city: "Lagos",
+    area: "Ikate, Lekki",
+    address: "Palm Spring Road, Ikate, Lekki, Lagos",
+    stars: 0,
+    starsConfirmed: false,
+    rating: 0,
+    reviewsCount: 0,
+    pricePerNight: 160000,
+    image: "/images/hotels/cappuccino-apartment-siaca-royalle-ikate.jpg",
+    type: "Apartment",
+    facilities: ["Secured estate", "24-hour power", "Wi-Fi", "Netflix/DStv", "Smart TV", "Soccer table", "En-suite rooms", "Housekeeping", "Fitted kitchen", "Washing machine", "Parking"],
+    description:
+      "A three-bedroom serviced apartment on Palm Spring Road in Ikate, run by Siaca Royalle, with en-suite rooms, a soccer table and housekeeping \u2014 suited to small groups wanting a gated-estate base between Lekki Phase 1 and Elegushi. No pool.",
+    verificationStatus: "unclaimed",
+    hotelId: "HTL-ZSTSL3",
+    phone: "+234 702 500 4779",
+    email: "Shortlet@siacaroyalle.com",
+    website: "https://siacaroyalle.com/",
+    metaTitle: "Cappuccino Apartment by Siaca Royalle, Ikate, Lekki, Lagos",
+    metaDescription:
+      "Cappuccino Apartment by Siaca Royalle in Ikate, Lekki, Lagos \u2014 secured estate, 24-hour power, wi-fi, from \u20a6160,000 a night. Unclaimed RoomFinder directory listing.",
+    priceNote: PRICE_NOTE,
+    guide: [
+      {
+        heading: "Where it is",
+        paragraphs: [
+          "Palm Spring Road, Ikate, Lekki, Lagos. The Ikate, Lekki area is the reference point for directions, ride-hailing pins and nearby errands \u2014 confirm the exact gate or reception point with the property before you set out.",
+        ],
+      },
+      {
+        heading: "Apartments & living space",
+        paragraphs: [
+          "A three-bedroom serviced apartment on Palm Spring Road in Ikate, run by Siaca Royalle, with en-suite rooms, a soccer table and housekeeping \u2014 suited to small groups wanting a gated-estate base between Lekki Phase 1 and Elegushi. No pool. Indicative from-price \u20a6160,000 a night \u2014 re-check the current rate and what it includes before booking.",
+        ],
+      },
+      {
+        heading: "Eating & drinking",
+        paragraphs: [
+          "Self-catering is the norm here, with a fitted kitchen for longer stays; confirm any housekeeping or meal arrangements with the host before arrival.",
+        ],
+      },
+      {
+        heading: "Facilities & good to know",
+        paragraphs: [
+          "Secured estate, 24-hour power, Wi-Fi, Netflix/DStv, Smart TV, Soccer table, En-suite rooms, Housekeeping, Fitted kitchen, Washing machine, Parking are listed for this property. This is an unclaimed RoomFinder directory listing \u2014 not yet bookable here until the owner claims it and RoomFinder verifies it in person.",
+        ],
+      },
+    ],
+  },
+  {
+    id: 1316,
+    slug: "hendrison-stays-victoria-island",
+    name: "Hendrison Stays",
+    city: "Lagos",
+    area: "Victoria Island",
+    address: "Tiamiyu Savage Street, Victoria Island, Lagos",
+    stars: 0,
+    starsConfirmed: false,
+    rating: 0,
+    reviewsCount: 0,
+    pricePerNight: 275000,
+    image: "/images/hotels/hendrison-stays-victoria-island.jpg",
+    type: "Apartment",
+    facilities: ["Air conditioning", "Wi-Fi", "Fitted kitchen", "Washer/dryer", "TV", "Elevator", "Parking", "Gym", "Doorman"],
+    description:
+      "A fifth-floor two-bedroom apartment on Tiamiyu Savage Street in Victoria Island with city and distant ocean views, run by Hendrison Stays \u2014 a quiet, professionally managed base for business trips and small groups in the VI corporate district. No pool for this unit.",
+    verificationStatus: "unclaimed",
+    hotelId: "HTL-PTGE6S",
+    website: "https://hendrisonstays.com/",
+    metaTitle: "Hendrison Stays, Victoria Island, Lagos",
+    metaDescription:
+      "Hendrison Stays in Victoria Island, Lagos \u2014 air conditioning, wi-fi, fitted kitchen, from \u20a6275,000 a night. Unclaimed RoomFinder directory listing.",
+    priceNote: PRICE_NOTE,
+    guide: [
+      {
+        heading: "Where it is",
+        paragraphs: [
+          "Tiamiyu Savage Street, Victoria Island, Lagos. The Victoria Island area is the reference point for directions, ride-hailing pins and nearby errands \u2014 confirm the exact gate or reception point with the property before you set out.",
+        ],
+      },
+      {
+        heading: "Apartments & living space",
+        paragraphs: [
+          "A fifth-floor two-bedroom apartment on Tiamiyu Savage Street in Victoria Island with city and distant ocean views, run by Hendrison Stays \u2014 a quiet, professionally managed base for business trips and small groups in the VI corporate district. No pool for this unit. Indicative from-price \u20a6275,000 a night \u2014 re-check the current rate and what it includes before booking.",
+        ],
+      },
+      {
+        heading: "Eating & drinking",
+        paragraphs: [
+          "Self-catering is the norm here, with a fitted kitchen for longer stays; confirm any housekeeping or meal arrangements with the host before arrival.",
+        ],
+      },
+      {
+        heading: "Facilities & good to know",
+        paragraphs: [
+          "Air conditioning, Wi-Fi, Fitted kitchen, Washer/dryer, TV, Elevator, Parking, Gym, Doorman are listed for this property. This is an unclaimed RoomFinder directory listing \u2014 not yet bookable here until the owner claims it and RoomFinder verifies it in person.",
+        ],
+      },
+    ],
+  },
+  {
+    id: 1317,
+    slug: "sae-apartments-victoria-island",
+    name: "SAE Apartments",
+    city: "Lagos",
+    area: "Victoria Island",
+    address: "Victoria Island, Lagos",
+    stars: 0,
+    starsConfirmed: false,
+    rating: 0,
+    reviewsCount: 0,
+    pricePerNight: 220000,
+    image: "/images/hotels/sae-apartments-victoria-island.jpg",
+    type: "Apartment",
+    facilities: ["Secured estate", "24-hour power", "Fibre internet", "Netflix", "Housekeeping", "Parking", "Fitted kitchen", "Washing machine", "Workstations", "En-suite rooms"],
+    description:
+      "A two-bedroom serviced apartment in Victoria Island operated by SAE Apartments, with fibre internet, workstations and housekeeping, aimed at corporate and extended stays in the VI business district. No pool is listed.",
+    verificationStatus: "unclaimed",
+    hotelId: "HTL-LHSEHF",
+    phone: "+234 811 292 9361",
+    email: "saeapartment@gmail.com",
+    website: "https://www.saeapartments.com/",
+    metaTitle: "SAE Apartments, Victoria Island, Lagos",
+    metaDescription:
+      "SAE Apartments in Victoria Island, Lagos \u2014 secured estate, 24-hour power, fibre internet, from \u20a6220,000 a night. Unclaimed RoomFinder directory listing.",
+    priceNote: PRICE_NOTE,
+    guide: [
+      {
+        heading: "Where it is",
+        paragraphs: [
+          "Victoria Island, Lagos. The Victoria Island area is the reference point for directions, ride-hailing pins and nearby errands \u2014 confirm the exact gate or reception point with the property before you set out.",
+        ],
+      },
+      {
+        heading: "Apartments & living space",
+        paragraphs: [
+          "A two-bedroom serviced apartment in Victoria Island operated by SAE Apartments, with fibre internet, workstations and housekeeping, aimed at corporate and extended stays in the VI business district. No pool is listed. Indicative from-price \u20a6220,000 a night \u2014 re-check the current rate and what it includes before booking.",
+        ],
+      },
+      {
+        heading: "Eating & drinking",
+        paragraphs: [
+          "Self-catering is the norm here, with a fitted kitchen for longer stays; confirm any housekeeping or meal arrangements with the host before arrival.",
+        ],
+      },
+      {
+        heading: "Facilities & good to know",
+        paragraphs: [
+          "Secured estate, 24-hour power, Fibre internet, Netflix, Housekeeping, Parking, Fitted kitchen, Washing machine, Workstations, En-suite rooms are listed for this property. This is an unclaimed RoomFinder directory listing \u2014 not yet bookable here until the owner claims it and RoomFinder verifies it in person.",
+        ],
+      },
+    ],
+  },
+  {
+    id: 1318,
+    slug: "erith-apartments-and-suites-opebi-ikeja",
+    name: "Erith Apartments and Suites",
+    city: "Lagos",
+    area: "Opebi, Ikeja",
+    address: "5 Aderoju Adewuyi Street, off Salvation Road, Opebi, Ikeja, Lagos",
+    stars: 0,
+    starsConfirmed: false,
+    rating: 0,
+    reviewsCount: 0,
+    pricePerNight: 100000,
+    image: "/images/hotels/erith-apartments-and-suites-opebi-ikeja.jpg",
+    type: "Apartment",
+    facilities: ["Air conditioning", "TV", "Refrigerator", "Sitting area", "Restaurant", "Bar", "Gym", "Wi-Fi", "Fitted kitchen", "Parking"],
+    description:
+      "A long-running aparthotel on the Awuse Estate side of Opebi, close to Allen Avenue, offering studio and room-and-parlour units for guests who want apartment space with hotel services such as a restaurant, bar and gym. No pool is listed.",
+    verificationStatus: "unclaimed",
+    hotelId: "HTL-0Q9F83",
+    metaTitle: "Erith Apartments and Suites, Opebi, Ikeja, Lagos",
+    metaDescription:
+      "Erith Apartments and Suites in Opebi, Ikeja, Lagos \u2014 air conditioning, tv, refrigerator, from \u20a6100,000 a night. Unclaimed RoomFinder directory listing.",
+    priceNote: PRICE_NOTE,
+    guide: [
+      {
+        heading: "Where it is",
+        paragraphs: [
+          "5 Aderoju Adewuyi Street, off Salvation Road, Opebi, Ikeja, Lagos. The Opebi, Ikeja area is the reference point for directions, ride-hailing pins and nearby errands \u2014 confirm the exact gate or reception point with the property before you set out.",
+        ],
+      },
+      {
+        heading: "Apartments & living space",
+        paragraphs: [
+          "A long-running aparthotel on the Awuse Estate side of Opebi, close to Allen Avenue, offering studio and room-and-parlour units for guests who want apartment space with hotel services such as a restaurant, bar and gym. No pool is listed. Indicative from-price \u20a6100,000 a night \u2014 re-check the current rate and what it includes before booking.",
+        ],
+      },
+      {
+        heading: "Eating & drinking",
+        paragraphs: [
+          "Self-catering is the norm here, with a fitted kitchen for longer stays; confirm any housekeeping or meal arrangements with the host before arrival.",
+        ],
+      },
+      {
+        heading: "Facilities & good to know",
+        paragraphs: [
+          "Air conditioning, TV, Refrigerator, Sitting area, Restaurant, Bar, Gym, Wi-Fi, Fitted kitchen, Parking are listed for this property. This is an unclaimed RoomFinder directory listing \u2014 not yet bookable here until the owner claims it and RoomFinder verifies it in person.",
+        ],
+      },
+    ],
+  },
+  {
+    id: 1319,
+    slug: "apartment-royale-hotel-and-suite-opebi-ikeja",
+    name: "Apartment Royale Hotel & Suite",
+    city: "Lagos",
+    area: "Opebi, Ikeja",
+    address: "Wole Ogunjimi Street, off Agbaoku Street, Opebi, Ikeja, Lagos",
+    stars: 0,
+    starsConfirmed: false,
+    rating: 0,
+    reviewsCount: 0,
+    pricePerNight: 180000,
+    image: "/images/hotels/apartment-royale-hotel-and-suite-opebi-ikeja.jpg",
+    type: "Apartment",
+    facilities: ["Swimming pool", "Gym", "Restaurant", "Bar", "Wi-Fi", "24-hour reception", "24-hour room service", "Games room", "Fitted kitchen", "Elevator", "Parking", "Event facilities"],
+    description:
+      "A large aparthotel off Agbaoku Street with one- to three-bedroom apartments and a presidential suite, positioned for Allen Avenue and Opebi stays, with a pool, gym, restaurant and round-the-clock reception and room service.",
+    verificationStatus: "unclaimed",
+    hotelId: "HTL-QWIDUZ",
+    phone: "08100088800",
+    website: "http://www.apartmentroyale.com/",
+    metaTitle: "Apartment Royale Hotel & Suite, Opebi, Ikeja, Lagos",
+    metaDescription:
+      "Apartment Royale Hotel & Suite in Opebi, Ikeja, Lagos \u2014 swimming pool, gym, restaurant, from \u20a6180,000 a night. Unclaimed RoomFinder directory listing.",
+    priceNote: PRICE_NOTE,
+    guide: [
+      {
+        heading: "Where it is",
+        paragraphs: [
+          "Wole Ogunjimi Street, off Agbaoku Street, Opebi, Ikeja, Lagos. The Opebi, Ikeja area is the reference point for directions, ride-hailing pins and nearby errands \u2014 confirm the exact gate or reception point with the property before you set out.",
+        ],
+      },
+      {
+        heading: "Apartments & living space",
+        paragraphs: [
+          "A large aparthotel off Agbaoku Street with one- to three-bedroom apartments and a presidential suite, positioned for Allen Avenue and Opebi stays, with a pool, gym, restaurant and round-the-clock reception and room service. Indicative from-price \u20a6180,000 a night \u2014 re-check the current rate and what it includes before booking.",
+        ],
+      },
+      {
+        heading: "Eating & drinking",
+        paragraphs: [
+          "Self-catering is the norm here, with a fitted kitchen for longer stays; confirm any housekeeping or meal arrangements with the host before arrival.",
+        ],
+      },
+      {
+        heading: "Facilities & good to know",
+        paragraphs: [
+          "Swimming pool, Gym, Restaurant, Bar, Wi-Fi, 24-hour reception, 24-hour room service, Games room, Fitted kitchen, Elevator, Parking, Event facilities are listed for this property. This is an unclaimed RoomFinder directory listing \u2014 not yet bookable here until the owner claims it and RoomFinder verifies it in person.",
+        ],
+      },
+    ],
+  },
+  {
+    id: 1320,
+    slug: "dinero-apartments-surulere",
+    name: "Dinero Apartments",
+    city: "Lagos",
+    area: "Lawanson, Surulere",
+    address: "48 Olatilewa Street, Lawanson, Surulere, Lagos",
+    stars: 0,
+    starsConfirmed: false,
+    rating: 0,
+    reviewsCount: 0,
+    pricePerNight: 80000,
+    image: "/images/hotels/dinero-apartments-surulere.jpg",
+    type: "Apartment",
+    facilities: ["24-hour power", "Wi-Fi", "Smart TV", "Fitted kitchen", "Air conditioning", "Washing machine", "Parking", "Security"],
+    description:
+      "A Surulere serviced-apartment operator running several named one- and two-bedroom units from one Lawanson address, aimed at short stays and small meetings, with round-the-clock power and Wi-Fi. No pool. Host-let style named units; rates vary by unit.",
+    verificationStatus: "unclaimed",
+    hotelId: "HTL-F1Z1JY",
+    metaTitle: "Dinero Apartments, Lawanson, Surulere, Lagos",
+    metaDescription:
+      "Dinero Apartments in Lawanson, Surulere, Lagos \u2014 24-hour power, wi-fi, smart tv, from \u20a680,000 a night. Unclaimed RoomFinder directory listing.",
+    priceNote: PRICE_NOTE,
+    guide: [
+      {
+        heading: "Where it is",
+        paragraphs: [
+          "48 Olatilewa Street, Lawanson, Surulere, Lagos. The Lawanson, Surulere area is the reference point for directions, ride-hailing pins and nearby errands \u2014 confirm the exact gate or reception point with the property before you set out.",
+        ],
+      },
+      {
+        heading: "Apartments & living space",
+        paragraphs: [
+          "A Surulere serviced-apartment operator running several named one- and two-bedroom units from one Lawanson address, aimed at short stays and small meetings, with round-the-clock power and Wi-Fi. No pool. Host-let style named units; rates vary by unit. Indicative from-price \u20a680,000 a night \u2014 re-check the current rate and what it includes before booking.",
+        ],
+      },
+      {
+        heading: "Eating & drinking",
+        paragraphs: [
+          "Self-catering is the norm here, with a fitted kitchen for longer stays; confirm any housekeeping or meal arrangements with the host before arrival.",
+        ],
+      },
+      {
+        heading: "Facilities & good to know",
+        paragraphs: [
+          "24-hour power, Wi-Fi, Smart TV, Fitted kitchen, Air conditioning, Washing machine, Parking, Security are listed for this property. This is an unclaimed RoomFinder directory listing \u2014 not yet bookable here until the owner claims it and RoomFinder verifies it in person.",
+        ],
+      },
+    ],
+  },
+  {
+    id: 1321,
+    slug: "cloud-9-apartments-gbagada",
+    name: "Cloud 9 Apartments",
+    city: "Lagos",
+    area: "Millennium Estate, Gbagada",
+    address: "Millennium Estate, Gbagada, Lagos",
+    stars: 0,
+    starsConfirmed: false,
+    rating: 0,
+    reviewsCount: 0,
+    pricePerNight: 150000,
+    image: "/images/hotels/cloud-9-apartments-gbagada.jpg",
+    type: "Apartment",
+    facilities: ["Secured estate", "Starlink Wi-Fi", "24-hour power", "24-hour security", "En-suite rooms", "Parking", "Fitted kitchen", "Washing machine", "Smart TV", "Netflix"],
+    description:
+      "A single three-bedroom short-let inside Millennium Estate, Gbagada, marketed to business and leisure guests wanting estate security, fast Starlink internet and backup power within easy reach of Maryland Mall and the airport road. No pool. Host-let single unit, minimum two nights.",
+    verificationStatus: "unclaimed",
+    hotelId: "HTL-VUUL0T",
+    metaTitle: "Cloud 9 Apartments, Millennium Estate, Gbagada, Lagos",
+    metaDescription:
+      "Cloud 9 Apartments in Millennium Estate, Gbagada, Lagos \u2014 secured estate, starlink wi-fi, 24-hour power, from \u20a6150,000 a night. Unclaimed RoomFinder directory listing.",
+    priceNote: PRICE_NOTE,
+    guide: [
+      {
+        heading: "Where it is",
+        paragraphs: [
+          "Millennium Estate, Gbagada, Lagos. The Millennium Estate, Gbagada area is the reference point for directions, ride-hailing pins and nearby errands \u2014 confirm the exact gate or reception point with the property before you set out.",
+        ],
+      },
+      {
+        heading: "Apartments & living space",
+        paragraphs: [
+          "A single three-bedroom short-let inside Millennium Estate, Gbagada, marketed to business and leisure guests wanting estate security, fast Starlink internet and backup power within easy reach of Maryland Mall and the airport road. No pool. Host-let single unit, minimum two nights. Indicative from-price \u20a6150,000 a night \u2014 re-check the current rate and what it includes before booking.",
+        ],
+      },
+      {
+        heading: "Eating & drinking",
+        paragraphs: [
+          "Self-catering is the norm here, with a fitted kitchen for longer stays; confirm any housekeeping or meal arrangements with the host before arrival.",
+        ],
+      },
+      {
+        heading: "Facilities & good to know",
+        paragraphs: [
+          "Secured estate, Starlink Wi-Fi, 24-hour power, 24-hour security, En-suite rooms, Parking, Fitted kitchen, Washing machine, Smart TV, Netflix are listed for this property. This is an unclaimed RoomFinder directory listing \u2014 not yet bookable here until the owner claims it and RoomFinder verifies it in person.",
+        ],
+      },
+    ],
+  },
+  {
+    id: 1322,
+    slug: "perfect360-snohs-shortlets-sangotedo",
+    name: "Perfect360 Snoh's Shortlets",
+    city: "Lagos",
+    area: "Sangotedo, Ajah",
+    address: "Olive Park Estate, 19 Kayode Oni Animasaun Street, Sangotedo, Lagos",
+    stars: 0,
+    starsConfirmed: false,
+    rating: 0,
+    reviewsCount: 0,
+    pricePerNight: 29999,
+    image: "/images/hotels/perfect360-snohs-shortlets-sangotedo.jpg",
+    type: "Apartment",
+    facilities: ["Secured estate", "24-hour power", "CCTV/security", "Parking", "Bar/kitchen", "Fitted kitchen", "DStv/Netflix", "Wi-Fi", "Laundry"],
+    description:
+      "Newly built short-let units inside Olive Park Estate in Sangotedo, a short drive from the expressway, aimed at guests who want a self-contained base on the Ajah axis with round-the-clock power, Wi-Fi and on-site food and drink. No pool. Per-unit pricing varies by unit size.",
+    verificationStatus: "unclaimed",
+    hotelId: "HTL-C7D9KP",
+    phone: "+234 806 880 0694",
+    website: "https://perfect360snohsshortlets.godaddysites.com/",
+    metaTitle: "Perfect360 Snoh's Shortlets, Sangotedo, Ajah, Lagos",
+    metaDescription:
+      "Perfect360 Snoh's Shortlets in Sangotedo, Ajah, Lagos \u2014 secured estate, 24-hour power, cctv/security, from \u20a629,999 a night. Unclaimed RoomFinder directory listing.",
+    priceNote: PRICE_NOTE,
+    guide: [
+      {
+        heading: "Where it is",
+        paragraphs: [
+          "Olive Park Estate, 19 Kayode Oni Animasaun Street, Sangotedo, Lagos. The Sangotedo, Ajah area is the reference point for directions, ride-hailing pins and nearby errands \u2014 confirm the exact gate or reception point with the property before you set out.",
+        ],
+      },
+      {
+        heading: "Apartments & living space",
+        paragraphs: [
+          "Newly built short-let units inside Olive Park Estate in Sangotedo, a short drive from the expressway, aimed at guests who want a self-contained base on the Ajah axis with round-the-clock power, Wi-Fi and on-site food and drink. No pool. Per-unit pricing varies by unit size. Indicative from-price \u20a629,999 a night \u2014 re-check the current rate and what it includes before booking.",
+        ],
+      },
+      {
+        heading: "Eating & drinking",
+        paragraphs: [
+          "Self-catering is the norm here, with a fitted kitchen for longer stays; confirm any housekeeping or meal arrangements with the host before arrival.",
+        ],
+      },
+      {
+        heading: "Facilities & good to know",
+        paragraphs: [
+          "Secured estate, 24-hour power, CCTV/security, Parking, Bar/kitchen, Fitted kitchen, DStv/Netflix, Wi-Fi, Laundry are listed for this property. This is an unclaimed RoomFinder directory listing \u2014 not yet bookable here until the owner claims it and RoomFinder verifies it in person.",
+        ],
+      },
+    ],
+  },
+  {
+    id: 1323,
+    slug: "deluxebyova-sangotedo",
+    name: "DeluxebyOVA",
+    city: "Lagos",
+    area: "Sangotedo, Ajah",
+    address: "Vintage Estate, Sangotedo, Ajah, Lagos",
+    stars: 0,
+    starsConfirmed: false,
+    rating: 0,
+    reviewsCount: 0,
+    pricePerNight: 100000,
+    image: "/images/hotels/deluxebyova-sangotedo.jpg",
+    type: "Apartment",
+    facilities: ["En-suite rooms", "Wi-Fi", "Smart TV", "Fitted kitchen", "24-hour power", "Secured estate", "Private chef on request"],
+    description:
+      "A one-bedroom serviced unit in Vintage Estate, a short drive from Novare Mall, set up for staycations and short work trips on the Sangotedo axis, with a fitted kitchen and an optional private chef. No pool is listed for this branch.",
+    verificationStatus: "unclaimed",
+    hotelId: "HTL-B1H7SN",
+    website: "https://www.deluxebyova.com/",
+    metaTitle: "DeluxebyOVA, Sangotedo, Ajah, Lagos",
+    metaDescription:
+      "DeluxebyOVA in Sangotedo, Ajah, Lagos \u2014 en-suite rooms, wi-fi, smart tv, from \u20a6100,000 a night. Unclaimed RoomFinder directory listing.",
+    priceNote: PRICE_NOTE,
+    guide: [
+      {
+        heading: "Where it is",
+        paragraphs: [
+          "Vintage Estate, Sangotedo, Ajah, Lagos. The Sangotedo, Ajah area is the reference point for directions, ride-hailing pins and nearby errands \u2014 confirm the exact gate or reception point with the property before you set out.",
+        ],
+      },
+      {
+        heading: "Apartments & living space",
+        paragraphs: [
+          "A one-bedroom serviced unit in Vintage Estate, a short drive from Novare Mall, set up for staycations and short work trips on the Sangotedo axis, with a fitted kitchen and an optional private chef. No pool is listed for this branch. Indicative from-price \u20a6100,000 a night \u2014 re-check the current rate and what it includes before booking.",
+        ],
+      },
+      {
+        heading: "Eating & drinking",
+        paragraphs: [
+          "Self-catering is the norm here, with a fitted kitchen for longer stays; confirm any housekeeping or meal arrangements with the host before arrival.",
+        ],
+      },
+      {
+        heading: "Facilities & good to know",
+        paragraphs: [
+          "En-suite rooms, Wi-Fi, Smart TV, Fitted kitchen, 24-hour power, Secured estate, Private chef on request are listed for this property. This is an unclaimed RoomFinder directory listing \u2014 not yet bookable here until the owner claims it and RoomFinder verifies it in person.",
+        ],
+      },
+    ],
+  },
 ];
 
 /** One real hotel by slug, from the data file. */

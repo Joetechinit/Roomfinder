@@ -368,6 +368,35 @@
 | 296 | Residence 22 | Ikorodu | residence-22-ikorodu | listed |
 | 297 | Abode Havens Luxurious Apartment | Mende, Maryland | abode-havens-apartment-mende-maryland | listed |
 | 298 | Triple Joy Apartments | Magodo | triple-joy-apartments-magodo | listed |
+## Batch 14 — researched 17 Dec 2026, listed 17 Dec 2026 (15 hotels + 10 apartments = 25 listings)
+
+| # | Property | Area | Suggested slug | Status |
+|---|---|---|---|---|
+| 299 | Oakspring Hotel & Luxury Suites | Gbagada Phase 2 | oakspring-hotel-luxury-suites-gbagada | listed |
+| 300 | Golden Wolly Hotel and Sport Bar | Egbeda | golden-wolly-hotel-egbeda | listed |
+| 301 | White Royal Lodge, Bar & Suites | Idimu | white-royal-lodge-idimu | listed |
+| 302 | 38 Hotels & Suites | Surulere (Masha) | 38-hotels-and-suites-surulere | listed |
+| 303 | Nakoyinks Global Hotel & Suites | Surulere (Akerele/Shitta) | nakoyinks-global-hotel-surulere | listed |
+| 304 | Apno Hotel & Suites | Awoyaya, Ibeju-Lekki | apno-hotel-and-suites-awoyaya | listed |
+| 305 | Oakland Suites | Allen, Ikeja | oakland-suites-allen-ikeja | listed |
+| 306 | Oasis Hotel and Suites | Ajao Estate | oasis-hotel-and-suites-ajao-estate | listed |
+| 307 | Garden Top Hotel Festac | Festac Town | garden-top-hotel-festac | listed |
+| 308 | Paris Suites Hotel | Festac Town | paris-suites-hotel-festac | listed |
+| 309 | Sparklyn Hotels & Suites | Lekki Phase 1 | sparklyn-hotels-and-suites-lekki | listed |
+| 310 | Homegate Resort | Lekki Phase 1 | homegate-resort-lekki | listed |
+| 311 | The Montrose Hotel Lekki | Lekki Phase 1 | the-montrose-hotel-lekki | listed |
+| 312 | Ai-Royal Hotel & Suites | Ikorodu (Aga) | ai-royal-hotel-and-suites-aga-ikorodu | listed |
+| 313 | Podium Empire Guesthouse & Lounge | Ikota, Lekki | podium-empire-ikota-lekki | listed |
+| 314 | Emcel Apartments | Ikate, Lekki | emcel-apartments-ikate | listed |
+| 315 | Cappuccino Apartment by Siaca Royalle | Ikate, Lekki | cappuccino-apartment-siaca-royalle-ikate | listed |
+| 316 | Hendrison Stays | Victoria Island | hendrison-stays-victoria-island | listed |
+| 317 | SAE Apartments | Victoria Island | sae-apartments-victoria-island | listed |
+| 318 | Erith Apartments and Suites | Opebi, Ikeja | erith-apartments-and-suites-opebi-ikeja | listed |
+| 319 | Apartment Royale Hotel & Suite | Opebi, Ikeja | apartment-royale-hotel-and-suite-opebi-ikeja | listed |
+| 320 | Dinero Apartments | Lawanson, Surulere | dinero-apartments-surulere | listed |
+| 321 | Cloud 9 Apartments | Millennium Estate, Gbagada | cloud-9-apartments-gbagada | listed |
+| 322 | Perfect360 Snoh's Shortlets | Sangotedo, Ajah | perfect360-snohs-shortlets-sangotedo | listed |
+| 323 | DeluxebyOVA | Sangotedo, Ajah | deluxebyova-sangotedo | listed |
 ## Names to AVOID (collisions / confusion)
 
 - **Lagos Continental Hotel** — was held back in batch 1 because the invented demo "Lagos Continental Suites" was confusingly similar. The demo was retired with migration 003, so the real hotel is now listed (row 11). Remove this warning when the demo is gone from all live copies — it is.
@@ -587,6 +616,9 @@
 - **Batch 13 notes (16 Dec 2026):** Mayhill house-number 12 vs 14; The Art Hotel self-described 5-star (hidden); Sabara's Egbe shortlet is separate; Atican pool unconfirmed + official images 402 (stand-in); The Domain official site thin — verify operator; Tangerin ≠ Tangerin–Terracotta House, price ₦22k vs ₦27.5k; New Travellers Iyana-Ipaja ≠ Sangotedo namesake, pool conflict omitted; Kelin Court Bola Shadipe namesake may be another branch; H53 house-number 53 vs 65; Paradise Ogba ≠ Paradise Magodo/Paradise Beach, ₦18k corroborated floor used over ₦10k single-source; Our Home Suites ₦45,540 indicative (cheaper category unverified); Dublina gym conflict omitted; Suncity pool conflict omitted.
 - **Batch 13 apartments are mostly host-let buildings** (Oxygen Condo, Eagle Heights, Citadel Views, MIJL, Novabase, Camberwall Advantage 2): per-unit from-prices vary by host; developer/agent contacts never published as reservations. Triple Joy Magodo is NPC-only evidence — thinnest in batch. Abode Havens identity match probable, not conclusive.
 - **Batch 13 reserves/held:** African Garden Lodge Omole (price 353 days old), Mitos Johnson St, Aquatic Surulere, Handsworth Sangotedo (sealed Dec 2024 — status unconfirmed, do not list until cleared), Delsam Ikorodu, Toll Plaza Continental Badagry (address conflict), G51 Surulere/Fashoro (GE18 identity confusion — never merge branches), Magnanimous Ogudu (monthly caveat).
+- **Batch 14 notes (17 Dec 2026):** Oakspring house-number 5 vs 7, official domains dead; Golden Wolly Egbeda ≠ Golden Wolly Ado-Odo/Ota (Ogun), pool claim templated/omitted; White Royal Idimu ≠ D White Royalty Place Ikeja GRA; 38 Hotels Executive-only price, ≠ Lounge 38 Bode Thomas; Nakoyinks Standard/Executive price inversion; Apno is Awoyaya not Lekki Phase 1, pool unconfirmed; Oakland 31 vs 58 Ogundana rename question; Oasis Ajao ≠ Oasis Akoka/Ile-Ife; Garden Top self-described 4-star (hidden), breakfast conflict omitted; Paris Suites pool to verify operational; Sparklyn Lagos ≠ Port Harcourt sister, never borrow rates/photos; Homegate = Home Gate Resort Limited one row, price ₦73,750 vs ₦60,500; Montrose ≠ Monty Suites, ₦70k is an average not a quote, pool single-source omitted; Ai-Royal Aga ≠ Igbogbo branch, ₦50k may not be branch-specific, ₦15k guide figure rejected; Podium Empire is a guesthouse/lounge, present honestly.
+- **Batch 14 apartments:** Emcel pool host-ticked/unphotographed, per-lister prices; Cappuccino ₦160k/170k/180k conflict; Hendrison VI unit has no pool (their Lekki studio does — separate unit); SAE VI no street address published; Apartment Royale house number 4 vs 13, ₦180k is a 2-bed unit price; Dinero named units are ONE property row; Cloud 9 Gbagada ≠ Cloud Nine Studio Yaba; Perfect360 per-unit pricing, ≠ operator's United Estate units; DeluxebyOVA Sangotedo weaker verification, branches never merged, no facilities transferred from Oniru/Ogba/Ikotun.
+- **Batch 14 reserves/held:** Allure Suites Surulere, The Traffic Light Opebi, Oriki City Epe, Divic Exclusive Festac (two branches), Rockview Festac (≠ Rockview Apapa), Soketta Badagry, Vicmike Villa Festac, Sylva Link Maryland, Wingate/ABVIC Ikorodu, More Care Badagry (no second source), Deluxe by Ova Oniru, San Pietro Haven Mende (single-source), House 10 Ikorodu (NPC-only).
 ## Batch log
 
 - **Batch 1** — 4 Dec 2026 — 10 hotels (above). Research: `docs/lagos-batch-1-research.md`.
@@ -603,3 +635,4 @@
 - **Batch 11** — 14 Dec 2026 — 15 hotels + 10 apartments (25 listings, rows 224–248 above). Research: `docs/lagos-batch-11-research.md`. Badagry covered (Rollykings, Debra's Suites); Agege, Festac, Ikotun, Oshodi-Isolo, Egbeda, Ogudu added. No confirmed star rating. Stand-in images generated for 17 properties with no usable official photo; 8 official photos downloaded and hosted in-repo. No new `remotePatterns` hosts. Migrations 007–015 will ALL await manual Supabase SQL Editor runs once pushed — DB still 35 rows. Listed 15 Dec 2026 (batches 5–12 pushed together on Joel's go-ahead).
 - **Batch 12** — 15 Dec 2026 — 15 hotels + 10 apartments (25 listings, rows 249–273 above). Research: `docs/lagos-batch-12-research.md`. Badagry, Epe, Isolo, Surulere, Lekki, Ikoyi, Ipaja, Oshodi, Ogba, Yaba, Ikotun, Ikeja, VI, Ajah covered. No confirmed star rating. Stand-in images generated for 20 properties with no usable official photo; 5 official photos downloaded and hosted in-repo. No new `remotePatterns` hosts. Migrations 007–016 will ALL await manual Supabase SQL Editor runs once pushed — DB still 35 rows. Listed 15 Dec 2026 (batches 5–12 pushed together on Joel's go-ahead).
 - **Batch 13** — 16 Dec 2026 — 15 hotels + 10 apartments (25 listings, rows 274–298 above). Research: `docs/lagos-batch-13-research.md`. Osapa, Oniru, Ikorodu, Ikotun, Okun-Ajah, VI, Lekki Phase 1, Iyana-Ipaja, Epe, Surulere, Ikeja GRA, Ogba, Allen, Festac, Gbagada, Sangotedo, Ikate, Mende, Magodo covered. No confirmed star rating. Stand-in images generated for 17 properties with no usable official photo; 8 official photos downloaded and hosted in-repo. No new `remotePatterns` hosts. Migration 018 joins 007–017 awaiting manual Supabase SQL Editor runs — DB still 35 rows unless automation lands.
+- **Batch 14** — 17 Dec 2026 — 15 hotels + 10 apartments (25 listings, rows 299–323 above). Research: `docs/lagos-batch-14-research.md`. Gbagada, Egbeda, Idimu, Surulere, Awoyaya, Allen, Ajao Estate, Festac, Lekki Phase 1, Ikorodu, Ikota, Ikate, Victoria Island, Opebi, Millennium Estate, Sangotedo covered. No confirmed star rating. Stand-in images generated for 16 properties with no usable official photo; 9 official photos downloaded and hosted in-repo. No new `remotePatterns` hosts. Migration 019 joins 007–018 awaiting manual Supabase SQL Editor runs — DB still 35 rows unless automation lands. Event-halls batch 2 draft must be renumbered 020 (it also used 019 locally).
