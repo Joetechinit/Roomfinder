@@ -397,6 +397,40 @@
 | 321 | Cloud 9 Apartments | Millennium Estate, Gbagada | cloud-9-apartments-gbagada | listed |
 | 322 | Perfect360 Snoh's Shortlets | Sangotedo, Ajah | perfect360-snohs-shortlets-sangotedo | listed |
 | 323 | DeluxebyOVA | Sangotedo, Ajah | deluxebyova-sangotedo | listed |
+## Batch 15 - researched 19 Dec 2026, listed 19 Dec 2026 (15 hotels + 10 apartments = 25 listings)
+
+| # | Property | Area | Suggested slug | Status |
+|---|---|---|---|---|
+| 324 | Royal Kakas Suites and Hotel | Satellite Town | royal-kakas-suites-and-hotel | listed |
+| 325 | The AHI Residence | Yaba (Jibowu) | the-ahi-residence | listed |
+| 326 | De Dreams Hotel & Apartments | Sangotedo, Ajah | de-dreams-hotel-sangotedo | listed |
+| 327 | Jaftel Hotels & Suites | Odogunyan, Ikorodu | jaftel-hotels-and-suites-ikorodu | listed |
+| 328 | First Colony Creek Hotel | Ikosi Ketu | first-colony-creek-hotel-ketu | listed |
+| 329 | African Garden Lodge | Omole Phase 1, Ikeja | african-garden-lodge | listed |
+| 330 | Aquatic Suites and Lounge | Surulere | aquatic-suites-and-lounge | listed |
+| 331 | Delsam Hotel | Odogunyan, Ikorodu | delsam-hotel | listed |
+| 332 | Hotel Ibis Royale | Ajao Estate | hotel-ibis-royale-ajao-estate | listed |
+| 333 | Ikeja Central Hotel | Adeniyi Jones, Ikeja | ikeja-central-hotel | listed |
+| 334 | Crownedge Hotels | Allen Avenue, Ikeja | crownedge-hotels-ikeja | listed |
+| 335 | Choice Luxe Lagos | Opebi, Ikeja | choice-luxe-lagos | listed |
+| 336 | Executive Hotel and Suites | Ogba, Ikeja | executive-hotel-and-suites-ogba | listed |
+| 337 | Weena Resort | Lekki Phase 1 | weena-resort-lekki | listed |
+| 338 | Flora Suites | Maryland, Ikeja | flora-suites-maryland | listed |
+| 339 | UGV Exclusive Studio Suite | Ajah / Sangotedo | ugv-exclusive-studio-suite-sangotedo | listed |
+| 340 | Deluxe by Ova Oniru | Oniru, Victoria Island | deluxe-by-ova-oniru | listed |
+| 341 | Adele by Siaca Royalle | Lekki Phase 1 | adele-by-siaca-royalle-lekki-phase-1 | listed |
+| 342 | Whispering Palm Villa | Lekki (Chevron side) | whispering-palm-villa-lekki | listed |
+| 343 | Clay Stay | Ikoyi | clay-stay-ikoyi | listed |
+| 344 | The Duch Apartments | Aguda, Surulere | the-duch-apartments-surulere | listed |
+| 345 | Hayat Apartments & Homes | Maryland, Ikeja | hayat-apartments-and-homes-maryland | listed |
+| 346 | Goshen Luxury Apartments & Suites | Ago Palace Way | goshen-luxury-apartments-and-suites-ago-palace-way | listed |
+| 347 | RBZ Apartments | Mende, Maryland | rbz-apartments-mende-maryland | listed |
+| 348 | PeaceSpace | Sabo, Yaba | peacespace-yaba | listed |
+
+- **Batch 15 notes (19 Dec 2026):** Hotel Ibis Royale 41 Airport Road is independent, NOT ibis Lagos Airport 35/37 (listed) - never merge; De Dreams = De Dream Hotel one row; Choice Luxe sister properties never merged; Executive Ogba/African Garden/Weena no pool listed; Crownedge self-described 5-star hidden; AHI Executive-rate floor; First Colony price ~29 Nov crawl; Aquatic verified name is Aquatic Suites and Lounge.
+- **Batch 15 apartments:** Deluxe by Ova Oniru December seasonal 280,000, separate from listed Sangotedo branch; Adele late-Nov 400,000, operator-level corroboration; Clay Stay 470k vs 480k two NPC agents, Banana Island Road not inside estate, distinct from Clayhall; UGV operator-site only; RBZ 70k floor vs 120k named unit; Whispering Palm Villa Lekki is NOT Whispering Palms Badagry (listed).
+- **Batch 15 reserves/held:** Allure Surulere, Bana Apapa, Sena Ajao, Oriki Epe, Harmony Castle Ikorodu, Dees Isolo, G51 Surulere; Divic/Rockview Festac/Vicmike/Sylva Link/Wingate/ABVIC/Soketta/Traffic Light rejected this round; Handsworth still not used.
+
 ## Names to AVOID (collisions / confusion)
 
 - **Lagos Continental Hotel** — was held back in batch 1 because the invented demo "Lagos Continental Suites" was confusingly similar. The demo was retired with migration 003, so the real hotel is now listed (row 11). Remove this warning when the demo is gone from all live copies — it is.
@@ -636,3 +670,4 @@
 - **Batch 12** — 15 Dec 2026 — 15 hotels + 10 apartments (25 listings, rows 249–273 above). Research: `docs/lagos-batch-12-research.md`. Badagry, Epe, Isolo, Surulere, Lekki, Ikoyi, Ipaja, Oshodi, Ogba, Yaba, Ikotun, Ikeja, VI, Ajah covered. No confirmed star rating. Stand-in images generated for 20 properties with no usable official photo; 5 official photos downloaded and hosted in-repo. No new `remotePatterns` hosts. Migrations 007–016 will ALL await manual Supabase SQL Editor runs once pushed — DB still 35 rows. Listed 15 Dec 2026 (batches 5–12 pushed together on Joel's go-ahead).
 - **Batch 13** — 16 Dec 2026 — 15 hotels + 10 apartments (25 listings, rows 274–298 above). Research: `docs/lagos-batch-13-research.md`. Osapa, Oniru, Ikorodu, Ikotun, Okun-Ajah, VI, Lekki Phase 1, Iyana-Ipaja, Epe, Surulere, Ikeja GRA, Ogba, Allen, Festac, Gbagada, Sangotedo, Ikate, Mende, Magodo covered. No confirmed star rating. Stand-in images generated for 17 properties with no usable official photo; 8 official photos downloaded and hosted in-repo. No new `remotePatterns` hosts. Migration 018 joins 007–017 awaiting manual Supabase SQL Editor runs — DB still 35 rows unless automation lands.
 - **Batch 14** — 17 Dec 2026 — 15 hotels + 10 apartments (25 listings, rows 299–323 above). Research: `docs/lagos-batch-14-research.md`. Gbagada, Egbeda, Idimu, Surulere, Awoyaya, Allen, Ajao Estate, Festac, Lekki Phase 1, Ikorodu, Ikota, Ikate, Victoria Island, Opebi, Millennium Estate, Sangotedo covered. No confirmed star rating. Stand-in images generated for 16 properties with no usable official photo; 9 official photos downloaded and hosted in-repo. No new `remotePatterns` hosts. Migration 019 joins 007–018 awaiting manual Supabase SQL Editor runs — DB still 35 rows unless automation lands. Event-halls batch 2 draft must be renumbered 020 (it also used 019 locally).
+- **Batch 15** - 19 Dec 2026 - 15 hotels + 10 apartments (25 listings, rows 324-348 above). Research: `docs/lagos-batch-15-research.md`. Satellite Town, Yaba, Sangotedo, Ikorodu, Ketu, Omole, Surulere, Ajao Estate, Ikeja, Opebi, Ogba, Lekki Phase 1, Maryland, Oniru, Ikoyi, Aguda, Ago Palace Way, Mende covered. No confirmed star rating. Stand-in images generated for 20 properties with no usable official photo; 5 official photos downloaded and hosted in-repo. No new `remotePatterns` hosts. Migration 021 joins 007-020 awaiting manual Supabase SQL Editor runs - DB still 35 rows unless automation lands. Event-halls batch 3 draft also used 021 locally; whichever lands second renumbers.
